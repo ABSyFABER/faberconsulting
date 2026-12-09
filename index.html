@@ -133,9 +133,348 @@
     .nav-link-active {
       color: #E5B85B !important;
     }
+
+    .gate-backdrop {
+      background-color: #0B1220;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(229, 184, 91, 0.085) 0%, transparent 72%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 56px 56px, 56px 56px;
+    }
+
+    .role-card {
+      background-color: #131D31;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .role-card:hover,
+    .role-card:focus-visible {
+      border-color: rgba(229, 184, 91, 0.5);
+      background-color: #162238;
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.55);
+      outline: none;
+    }
+
+    .role-card:focus-visible {
+      box-shadow: 0 0 0 2px rgba(229, 184, 91, 0.65), 0 20px 44px -18px rgba(0, 0, 0, 0.55);
+    }
+
+    .role-card:hover .role-arrow,
+    .role-card:focus-visible .role-arrow {
+      transform: translateX(4px);
+    }
+
+    @keyframes gateFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .gate-animate {
+      animation: gateFadeIn 0.35s ease-out both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gate-animate {
+        animation: none;
+      }
+      .role-card,
+      .role-arrow {
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-gold-light/30 selection:text-white">
+
+  <!-- ==================== 0. INITIAL ROLE-SELECTION COVER GATE ==================== -->
+  <div id="role-gate" class="min-h-screen flex flex-col justify-between gate-backdrop text-white relative overflow-hidden">
+
+    <!-- Cover Header -->
+    <header class="border-b border-white/10 bg-navy-950/75 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="flex items-center justify-between h-20">
+          <button
+            id="gate-brand-btn"
+            type="button"
+            class="flex items-center gap-3.5 group text-left focus:outline-none cursor-pointer"
+            aria-label="A-B-Sy FABER Consulting — Return to role selection"
+          >
+            <img
+              src="./faber-emblem.png"
+              alt="A-B-Sy FABER Consulting Emblem"
+              class="w-11 h-11 rounded-full object-cover ring-1 ring-gold-light/50 shadow-sm"
+            />
+            <div class="flex flex-col leading-none">
+              <span class="font-serif-display text-white text-lg sm:text-[1.18rem] font-semibold tracking-wide group-hover:text-gold-light transition-colors">
+                A-B-Sy FABER
+              </span>
+              <span class="text-[0.62rem] font-medium tracking-[0.26em] text-gold-light/90 uppercase mt-1">
+                CONSULTING
+              </span>
+            </div>
+          </button>
+
+          <div class="hidden sm:flex items-center gap-2.5 text-[0.7rem] font-semibold tracking-[0.15em] uppercase text-slate-300">
+            <span class="text-gold-light">Based in Germany</span>
+            <span class="text-white/25" aria-hidden="true">&middot;</span>
+            <span>AML/KYC &amp; OECD-Aligned</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cover Center Stage -->
+    <div class="flex-1 flex items-center py-8 sm:py-10 lg:py-10">
+      <div class="max-w-6xl mx-auto w-full px-5 sm:px-8 lg:px-10">
+
+        <!-- STEP 1: Role Selection -->
+        <section id="gate-step-roles" class="gate-animate" aria-labelledby="gate-heading">
+          <div class="text-center max-w-2xl mx-auto mb-9 sm:mb-11">
+            <div class="eyebrow-dark justify-center mb-4">
+              Gold Trade Representation &amp; Due Diligence
+            </div>
+            <h1 id="gate-heading" class="font-serif-display text-3xl sm:text-5xl lg:text-[3.1rem] font-medium leading-[1.12] tracking-tight text-white">
+              Please select who you are to
+              <span class="italic text-gold-light font-normal">continue.</span>
+            </h1>
+            <p class="mt-4 text-base sm:text-[1.05rem] leading-relaxed text-slate-300 max-w-xl mx-auto">
+              Choose the profile that best describes you so we can direct you to the right onboarding process, representation services, or active offer channel.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <!-- Role 01: Buyer -->
+            <a
+              id="role-buyer"
+              href="https://faberonboarding.netlify.app/"
+              class="role-card group rounded-lg p-7 flex flex-col text-left"
+            >
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-md border border-gold-light/30 bg-navy-900 flex items-center justify-center text-gold-light group-hover:border-gold-light/60 transition-colors">
+                  <i data-lucide="briefcase" class="w-5 h-5"></i>
+                </div>
+                <span class="font-serif-display text-xl text-gold-light/70">01</span>
+              </div>
+              <h2 class="font-serif-display text-2xl font-medium text-white group-hover:text-gold-light transition-colors leading-snug">
+                Buyer
+              </h2>
+              <p class="mt-2 text-xs font-semibold tracking-[0.12em] uppercase text-gold-light/90">
+                Gold Sourcing &amp; Onboarding
+              </p>
+              <p class="mt-3.5 text-sm text-slate-300 leading-relaxed flex-1">
+                For corporate buyers and institutions looking to source verified gold through our structured, compliant onboarding portal.
+              </p>
+              <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-sm font-semibold text-gold-light">
+                <span>Proceed to Buyer Onboarding</span>
+                <span class="role-arrow inline-block transition-transform duration-200" aria-hidden="true">&rarr;</span>
+              </div>
+            </a>
+
+            <!-- Role 02: Miner or Gold Owner or Refinery -->
+            <button
+              id="role-seller"
+              type="button"
+              class="role-card group rounded-lg p-7 flex flex-col text-left cursor-pointer"
+            >
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-md border border-gold-light/30 bg-navy-900 flex items-center justify-center text-gold-light group-hover:border-gold-light/60 transition-colors">
+                  <i data-lucide="building-2" class="w-5 h-5"></i>
+                </div>
+                <span class="font-serif-display text-xl text-gold-light/70">02</span>
+              </div>
+              <h2 class="font-serif-display text-2xl font-medium text-white group-hover:text-gold-light transition-colors leading-snug">
+                Miner, Gold Owner or Refinery
+              </h2>
+              <p class="mt-2 text-xs font-semibold tracking-[0.12em] uppercase text-gold-light/90">
+                Seller Representation &amp; Due Diligence
+              </p>
+              <p class="mt-3.5 text-sm text-slate-300 leading-relaxed flex-1">
+                For gold miners, gold owners, refineries, and testing facilities seeking structured sales representation and buyer screening.
+              </p>
+              <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-sm font-semibold text-gold-light">
+                <span>Enter Faber Consulting</span>
+                <span class="role-arrow inline-block transition-transform duration-200" aria-hidden="true">&rarr;</span>
+              </div>
+            </button>
+
+            <!-- Role 03: Mandate or Facilitator -->
+            <button
+              id="role-mandate"
+              type="button"
+              class="role-card group rounded-lg p-7 flex flex-col text-left cursor-pointer"
+            >
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-md border border-gold-light/30 bg-navy-900 flex items-center justify-center text-gold-light group-hover:border-gold-light/60 transition-colors">
+                  <i data-lucide="handshake" class="w-5 h-5"></i>
+                </div>
+                <span class="font-serif-display text-xl text-gold-light/70">03</span>
+              </div>
+              <h2 class="font-serif-display text-2xl font-medium text-white group-hover:text-gold-light transition-colors leading-snug">
+                Mandate or Facilitator
+              </h2>
+              <p class="mt-2 text-xs font-semibold tracking-[0.12em] uppercase text-gold-light/90">
+                Offers &amp; Services Catalogue
+              </p>
+              <p class="mt-3.5 text-sm text-slate-300 leading-relaxed flex-1">
+                For mandates and facilitators wishing to access our current gold offers or explore our full Services Catalogue.
+              </p>
+              <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-sm font-semibold text-gold-light">
+                <span>Choose Your Destination</span>
+                <span class="role-arrow inline-block transition-transform duration-200" aria-hidden="true">&rarr;</span>
+              </div>
+            </button>
+
+          </div>
+        </section>
+
+        <!-- STEP 2: Mandate or Facilitator Choice -->
+        <section id="gate-step-mandate" class="hidden gate-animate max-w-4xl mx-auto" aria-labelledby="mandate-heading">
+          <div class="mb-6 flex justify-center sm:justify-start">
+            <button
+              id="gate-back-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-gold-light hover:bg-white/5 border border-white/10 hover:border-gold-light/30 transition-colors cursor-pointer"
+            >
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Back to role selection</span>
+            </button>
+          </div>
+
+          <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <div class="eyebrow-dark justify-center mb-3.5">
+              Mandate or Facilitator
+            </div>
+            <h2 id="mandate-heading" class="font-serif-display text-3xl sm:text-4xl lg:text-[2.7rem] font-medium leading-[1.15] tracking-tight text-white">
+              How would you like to
+              <span class="italic text-gold-light font-normal">proceed?</span>
+            </h2>
+            <p class="mt-3.5 text-base text-slate-300 leading-relaxed">
+              Choose whether you would like to view our active offers on the Gold Processing Taskforce WhatsApp channel or explore our Services Catalogue.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Mandate Option A: See Our Offers (Gold Processing Taskforce WhatsApp Channel) -->
+            <a
+              id="mandate-offers-link"
+              href="https://whatsapp.com/channel/0029Vb6W8BeGE56qMc1mJ21k"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="role-card group rounded-lg p-7 sm:p-8 flex flex-col items-center text-center"
+            >
+              <div class="w-28 h-28 rounded-full bg-navy-950 ring-1 ring-gold-light/45 shadow-xl shadow-black/45 mb-5 overflow-hidden">
+                <img
+                  src="./gold-processing-taskforce-logo.jpg"
+                  alt="Gold Processing Taskforce Logo"
+                  class="w-full h-full rounded-full object-cover scale-[1.03]"
+                />
+              </div>
+              <div class="text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-gold-light">
+                WhatsApp Channel
+              </div>
+              <h3 class="mt-2 font-serif-display text-2xl font-medium text-white group-hover:text-gold-light transition-colors">
+                See Our Offers
+              </h3>
+              <p class="mt-1 text-sm font-medium text-gold-light/90">
+                Gold Processing Taskforce
+              </p>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed flex-1">
+                Join our official Gold Processing Taskforce WhatsApp channel to receive current gold offers and structured trade updates.
+              </p>
+              <div class="mt-6 w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-gold-light group-hover:bg-gold text-navy-950 text-sm font-semibold transition-colors shadow-lg shadow-black/20">
+                <span>Open WhatsApp Channel</span>
+                <span class="role-arrow inline-block transition-transform duration-200" aria-hidden="true">&rarr;</span>
+              </div>
+            </a>
+
+            <!-- Mandate Option B: Services Catalogue -->
+            <a
+              id="mandate-services-link"
+              href="https://faberonboarding.netlify.app/"
+              class="role-card group rounded-lg p-7 sm:p-8 flex flex-col items-center text-center"
+            >
+              <div class="w-28 h-28 rounded-full bg-navy-950 ring-1 ring-gold-light/45 shadow-xl shadow-black/45 mb-5 overflow-hidden">
+                <img
+                  src="./faber-emblem.png"
+                  alt="A-B-Sy FABER Consulting Emblem"
+                  class="w-full h-full rounded-full object-cover"
+                />
+              </div>
+              <div class="text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-gold-light">
+                Faber Onboarding
+              </div>
+              <h3 class="mt-2 font-serif-display text-2xl font-medium text-white group-hover:text-gold-light transition-colors">
+                Services Catalogue
+              </h3>
+              <p class="mt-1 text-sm font-medium text-gold-light/90">
+                A-B-Sy FABER Consulting
+              </p>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed flex-1">
+                Browse our full Services Catalogue covering gold sales representation, buyer onboarding, verification, and corporate due diligence.
+              </p>
+              <div class="mt-6 w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-navy-800/90 group-hover:bg-gold-light text-white group-hover:text-navy-950 border border-gold-light/35 group-hover:border-gold-light text-sm font-semibold transition-colors shadow-lg shadow-black/20">
+                <span>View Services Catalogue</span>
+                <span class="role-arrow inline-block transition-transform duration-200" aria-hidden="true">&rarr;</span>
+              </div>
+            </a>
+
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Cover Trust & Legal Footer -->
+    <footer class="border-t border-white/10 bg-navy-950/75">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-5">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs text-slate-400">
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-slate-300">
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="building-2" class="w-3.5 h-3.5 text-gold-light"></i>
+              <span>German-registered business</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gold-light"></i>
+              <span>AML/KYC-aligned</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-gold-light"></i>
+              <span>OECD-aligned due diligence</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-gold-light"></i>
+              <span>Strict confidentiality</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span>&copy; 2026 A-B-Sy FABER Consulting</span>
+            <span class="text-white/20" aria-hidden="true">|</span>
+            <button
+              id="gate-privacy-btn"
+              type="button"
+              class="text-slate-300 hover:text-gold-light underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MAIN SITE (MINER / GOLD OWNER / REFINERY) ==================== -->
+  <div id="main-site" class="hidden">
 
   <!-- ==================== 1. STICKY HEADER ==================== -->
   <header class="sticky top-0 z-50 bg-navy-950/95 backdrop-blur-md border-b border-white/10">
@@ -159,15 +498,23 @@
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
           <a href="#services" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Services</a>
           <a href="#outcomes" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Outcomes</a>
           <a href="#due-diligence" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Due Diligence</a>
           <a href="#about" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">About</a>
           <a href="#how-we-work" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">How We Work</a>
+          <button
+            id="change-role-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium text-slate-300 hover:text-gold-light border border-white/15 hover:border-gold-light/40 transition-colors cursor-pointer"
+          >
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Change Role</span>
+          </button>
           <a
             href="#contact"
-            class="ml-2 inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-gold-light hover:bg-gold text-navy-950 text-sm font-semibold transition-colors shadow-sm"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-gold-light hover:bg-gold text-navy-950 text-sm font-semibold transition-colors shadow-sm"
           >
             Contact
           </a>
@@ -196,6 +543,14 @@
         <a href="#due-diligence" class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-medium text-slate-200 hover:text-gold-light hover:bg-white/5">Due Diligence</a>
         <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-medium text-slate-200 hover:text-gold-light hover:bg-white/5">About</a>
         <a href="#how-we-work" class="mobile-nav-link block px-3 py-2.5 rounded-md text-sm font-medium text-slate-200 hover:text-gold-light hover:bg-white/5">How We Work</a>
+        <button
+          id="mobile-change-role-btn"
+          type="button"
+          class="w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-md text-sm font-medium text-gold-light hover:bg-white/5 cursor-pointer"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Change Role</span>
+        </button>
         <div class="pt-3">
           <a
             href="#contact"
@@ -1025,6 +1380,8 @@
     </div>
   </footer>
 
+  </div><!-- /#main-site -->
+
   <!-- ==================== PRIVACY POLICY MODAL ==================== -->
   <div
     id="privacy-modal"
@@ -1079,6 +1436,128 @@
         window.lucide.createIcons();
       }
 
+      // Role-Selection Cover Gate & View Switching
+      var roleGate = document.getElementById('role-gate');
+      var mainSite = document.getElementById('main-site');
+      var stepRoles = document.getElementById('gate-step-roles');
+      var stepMandate = document.getElementById('gate-step-mandate');
+      var roleSellerBtn = document.getElementById('role-seller');
+      var roleMandateBtn = document.getElementById('role-mandate');
+      var gateBackBtn = document.getElementById('gate-back-btn');
+      var gateBrandBtn = document.getElementById('gate-brand-btn');
+      var changeRoleBtn = document.getElementById('change-role-btn');
+      var mobileChangeRoleBtn = document.getElementById('mobile-change-role-btn');
+
+      var mainSiteHashes = ['#sellers', '#top', '#services', '#outcomes', '#due-diligence', '#about', '#how-we-work', '#contact'];
+
+      function restartAnimation(el) {
+        if (!el) return;
+        el.classList.remove('gate-animate');
+        void el.offsetWidth;
+        el.classList.add('gate-animate');
+      }
+
+      function showRoleSelection(updateHash) {
+        if (roleGate) roleGate.classList.remove('hidden');
+        if (mainSite) mainSite.classList.add('hidden');
+        if (stepRoles) {
+          stepRoles.classList.remove('hidden');
+          restartAnimation(stepRoles);
+        }
+        if (stepMandate) stepMandate.classList.add('hidden');
+        setMobileMenuOpen(false);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        if (updateHash && window.location.hash) {
+          history.pushState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+
+      function showMandateChoices(updateHash) {
+        if (roleGate) roleGate.classList.remove('hidden');
+        if (mainSite) mainSite.classList.add('hidden');
+        if (stepRoles) stepRoles.classList.add('hidden');
+        if (stepMandate) {
+          stepMandate.classList.remove('hidden');
+          restartAnimation(stepMandate);
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        if (updateHash && window.location.hash !== '#mandate') {
+          history.pushState(null, '', '#mandate');
+        }
+      }
+
+      function showMainSite(updateHash, targetHash) {
+        if (roleGate) roleGate.classList.add('hidden');
+        if (mainSite) mainSite.classList.remove('hidden');
+        if (updateHash) {
+          var nextHash = targetHash || '#sellers';
+          if (window.location.hash !== nextHash) {
+            history.pushState(null, '', nextHash);
+          }
+        }
+        if (targetHash && targetHash !== '#sellers' && targetHash !== '#top') {
+          var targetEl = document.querySelector(targetHash);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'auto' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          }
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        updateActiveNav();
+      }
+
+      function syncViewFromLocation() {
+        var hash = window.location.hash;
+        if (hash === '#mandate') {
+          showMandateChoices(false);
+        } else if (mainSiteHashes.indexOf(hash) !== -1) {
+          showMainSite(false, hash);
+        } else {
+          showRoleSelection(false);
+        }
+      }
+
+      if (roleSellerBtn) {
+        roleSellerBtn.addEventListener('click', function () {
+          showMainSite(true, '#sellers');
+        });
+      }
+
+      if (roleMandateBtn) {
+        roleMandateBtn.addEventListener('click', function () {
+          showMandateChoices(true);
+        });
+      }
+
+      if (gateBackBtn) {
+        gateBackBtn.addEventListener('click', function () {
+          showRoleSelection(true);
+        });
+      }
+
+      if (gateBrandBtn) {
+        gateBrandBtn.addEventListener('click', function () {
+          showRoleSelection(true);
+        });
+      }
+
+      if (changeRoleBtn) {
+        changeRoleBtn.addEventListener('click', function () {
+          showRoleSelection(true);
+        });
+      }
+
+      if (mobileChangeRoleBtn) {
+        mobileChangeRoleBtn.addEventListener('click', function () {
+          showRoleSelection(true);
+        });
+      }
+
+      window.addEventListener('popstate', syncViewFromLocation);
+      window.addEventListener('hashchange', syncViewFromLocation);
+
       // Mobile Menu Toggle
       var menuBtn = document.getElementById('mobile-menu-btn');
       var mobileMenu = document.getElementById('mobile-menu');
@@ -1127,11 +1606,14 @@
       }
 
       window.addEventListener('scroll', updateActiveNav, { passive: true });
-      updateActiveNav();
+
+      // Initialise correct view on page load
+      syncViewFromLocation();
 
       // Privacy Policy Modal
       var privacyModal = document.getElementById('privacy-modal');
       var openPrivacyBtn = document.getElementById('open-privacy-btn');
+      var gatePrivacyBtn = document.getElementById('gate-privacy-btn');
       var closePrivacyBtn = document.getElementById('close-privacy-btn');
       var closePrivacyFooterBtn = document.getElementById('close-privacy-footer-btn');
 
@@ -1148,6 +1630,7 @@
       }
 
       if (openPrivacyBtn) openPrivacyBtn.addEventListener('click', openPrivacyModal);
+      if (gatePrivacyBtn) gatePrivacyBtn.addEventListener('click', openPrivacyModal);
       if (closePrivacyBtn) closePrivacyBtn.addEventListener('click', closePrivacyModal);
       if (closePrivacyFooterBtn) closePrivacyFooterBtn.addEventListener('click', closePrivacyModal);
 
@@ -1158,8 +1641,12 @@
       }
 
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && privacyModal && !privacyModal.classList.contains('hidden')) {
-          closePrivacyModal();
+        if (e.key === 'Escape') {
+          if (privacyModal && !privacyModal.classList.contains('hidden')) {
+            closePrivacyModal();
+          } else if (roleGate && !roleGate.classList.contains('hidden') && stepMandate && !stepMandate.classList.contains('hidden')) {
+            showRoleSelection(true);
+          }
         }
       });
     });
