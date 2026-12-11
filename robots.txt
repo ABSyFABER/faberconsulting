@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://faberconsulting.netlify.app/sitemap.xml
