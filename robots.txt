@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://faberconsulting.netlify.app/sitemap.xml
+Sitemap: https://faberconsulting.buildandprotect.workers.dev/sitemap.xml
