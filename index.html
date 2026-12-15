@@ -409,10 +409,10 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
             <!-- Role 01: Buyer -->
-            <a
+            <button
               id="role-buyer"
-              href="https://faberonboarding.buildandprotect.workers.dev"
-              class="role-card group rounded-lg p-7 flex flex-col text-left"
+              type="button"
+              class="role-card group rounded-lg p-7 flex flex-col text-left cursor-pointer"
             >
               <div class="flex items-center justify-between mb-5">
                 <div class="w-11 h-11 rounded-md border border-gold-light/30 bg-navy-900 flex items-center justify-center text-gold-light group-hover:border-gold-light/60 transition-colors">
@@ -424,16 +424,16 @@
                 Buyer
               </h2>
               <p class="mt-2 text-xs font-semibold tracking-[0.12em] uppercase text-gold-light/90">
-                Gold Sourcing &amp; Onboarding
+                Services Catalogue &amp; Offer Generator
               </p>
               <p class="mt-3.5 text-sm text-slate-300 leading-relaxed flex-1">
-                For corporate buyers and institutions looking to source verified gold through our structured, compliant onboarding portal.
+                For corporate buyers and institutions looking to explore our Services Catalogue or structure a Gold Dor&eacute; offer with our Offer Generator.
               </p>
               <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-sm font-semibold text-gold-light">
-                <span>Proceed to Buyer Onboarding</span>
+                <span>Choose Your Destination</span>
                 <span class="role-arrow inline-block transition-transform duration-200" aria-hidden="true">&rarr;</span>
               </div>
-            </a>
+            </button>
 
             <!-- Role 02: Miner or Gold Owner or Refinery -->
             <button
@@ -492,7 +492,100 @@
           </div>
         </section>
 
-        <!-- STEP 2: Mandate or Facilitator Choice -->
+        <!-- STEP 2A: Buyer Choice -->
+        <section id="gate-step-buyer" class="hidden gate-animate max-w-4xl mx-auto" aria-labelledby="buyer-heading">
+          <div class="mb-6 flex justify-center sm:justify-start">
+            <button
+              id="gate-buyer-back-btn"
+              type="button"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-sm font-medium text-slate-300 hover:text-gold-light hover:bg-white/5 border border-white/10 hover:border-gold-light/30 transition-colors cursor-pointer"
+            >
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Back to role selection</span>
+            </button>
+          </div>
+
+          <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <div class="eyebrow-dark justify-center mb-3.5">
+              Buyer
+            </div>
+            <h2 id="buyer-heading" class="font-serif-display text-3xl sm:text-4xl lg:text-[2.7rem] font-medium leading-[1.15] tracking-tight text-white">
+              How would you like to
+              <span class="italic text-gold-light font-normal">proceed?</span>
+            </h2>
+            <p class="mt-3.5 text-base text-slate-300 leading-relaxed">
+              Choose whether you would like to explore our Services Catalogue or prepare a structured offer using our Gold Dor&eacute; Offer Generator.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Buyer Option A: Services Catalogue -->
+            <a
+              id="buyer-services-link"
+              href="https://faberonboarding.buildandprotect.workers.dev"
+              class="role-card group rounded-lg p-7 sm:p-8 flex flex-col items-center text-center"
+            >
+              <div class="w-28 h-28 rounded-full bg-navy-950 ring-1 ring-gold-light/45 shadow-xl shadow-black/45 mb-5 overflow-hidden">
+                <img
+                  src="./faber-emblem.png"
+                  alt="A-B-Sy FABER Consulting Emblem"
+                  class="w-full h-full rounded-full object-cover"
+                />
+              </div>
+              <div class="text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-gold-light">
+                Faber Onboarding
+              </div>
+              <h3 class="mt-2 font-serif-display text-2xl font-medium text-white group-hover:text-gold-light transition-colors">
+                Services Catalogue
+              </h3>
+              <p class="mt-1 text-sm font-medium text-gold-light/90">
+                A-B-Sy FABER Consulting
+              </p>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed flex-1">
+                Browse our full Services Catalogue covering buyer onboarding, gold sourcing representation, verification, and corporate due diligence.
+              </p>
+              <div class="mt-6 w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-gold-light group-hover:bg-gold text-navy-950 text-sm font-semibold transition-colors shadow-lg shadow-black/20">
+                <span>View Services Catalogue</span>
+                <span class="role-arrow inline-block transition-transform duration-200" aria-hidden="true">&rarr;</span>
+              </div>
+            </a>
+
+            <!-- Buyer Option B: Gold Doré Offer Generator -->
+            <a
+              id="buyer-offer-generator-link"
+              href="https://gold-dore-offer-generator.buildandprotect.workers.dev/"
+              class="role-card group rounded-lg p-7 sm:p-8 flex flex-col items-center text-center"
+            >
+              <div class="w-28 h-28 rounded-full bg-navy-950 ring-1 ring-gold-light/45 shadow-xl shadow-black/45 mb-5 overflow-hidden">
+                <img
+                  src="./hero-gold-bars.jpg"
+                  alt="Gold Doré Offer Generator"
+                  class="w-full h-full rounded-full object-cover"
+                />
+              </div>
+              <div class="text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-gold-light">
+                Offer Tool
+              </div>
+              <h3 class="mt-2 font-serif-display text-2xl font-medium text-white group-hover:text-gold-light transition-colors">
+                Gold Dor&eacute; Offer Generator
+              </h3>
+              <p class="mt-1 text-sm font-medium text-gold-light/90">
+                Structured Purchase Offer
+              </p>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed flex-1">
+                Configure and generate a structured Gold Dor&eacute; purchase offer aligned with your transaction parameters and sourcing requirements.
+              </p>
+              <div class="mt-6 w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-navy-800/90 group-hover:bg-gold-light text-white group-hover:text-navy-950 border border-gold-light/35 group-hover:border-gold-light text-sm font-semibold transition-colors shadow-lg shadow-black/20">
+                <span>Open Offer Generator</span>
+                <span class="role-arrow inline-block transition-transform duration-200" aria-hidden="true">&rarr;</span>
+              </div>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- STEP 2B: Mandate or Facilitator Choice -->
         <section id="gate-step-mandate" class="hidden gate-animate max-w-4xl mx-auto" aria-labelledby="mandate-heading">
           <div class="mb-6 flex justify-center sm:justify-start">
             <button
@@ -1604,9 +1697,12 @@
       var roleGate = document.getElementById('role-gate');
       var mainSite = document.getElementById('main-site');
       var stepRoles = document.getElementById('gate-step-roles');
+      var stepBuyer = document.getElementById('gate-step-buyer');
       var stepMandate = document.getElementById('gate-step-mandate');
+      var roleBuyerBtn = document.getElementById('role-buyer');
       var roleSellerBtn = document.getElementById('role-seller');
       var roleMandateBtn = document.getElementById('role-mandate');
+      var gateBuyerBackBtn = document.getElementById('gate-buyer-back-btn');
       var gateBackBtn = document.getElementById('gate-back-btn');
       var gateBrandBtn = document.getElementById('gate-brand-btn');
       var changeRoleBtn = document.getElementById('change-role-btn');
@@ -1628,6 +1724,7 @@
           stepRoles.classList.remove('hidden');
           restartAnimation(stepRoles);
         }
+        if (stepBuyer) stepBuyer.classList.add('hidden');
         if (stepMandate) stepMandate.classList.add('hidden');
         setMobileMenuOpen(false);
         window.scrollTo({ top: 0, behavior: 'auto' });
@@ -1636,10 +1733,26 @@
         }
       }
 
+      function showBuyerChoices(updateHash) {
+        if (roleGate) roleGate.classList.remove('hidden');
+        if (mainSite) mainSite.classList.add('hidden');
+        if (stepRoles) stepRoles.classList.add('hidden');
+        if (stepMandate) stepMandate.classList.add('hidden');
+        if (stepBuyer) {
+          stepBuyer.classList.remove('hidden');
+          restartAnimation(stepBuyer);
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        if (updateHash && window.location.hash !== '#buyer') {
+          history.pushState(null, '', '#buyer');
+        }
+      }
+
       function showMandateChoices(updateHash) {
         if (roleGate) roleGate.classList.remove('hidden');
         if (mainSite) mainSite.classList.add('hidden');
         if (stepRoles) stepRoles.classList.add('hidden');
+        if (stepBuyer) stepBuyer.classList.add('hidden');
         if (stepMandate) {
           stepMandate.classList.remove('hidden');
           restartAnimation(stepMandate);
@@ -1674,13 +1787,21 @@
 
       function syncViewFromLocation() {
         var hash = window.location.hash;
-        if (hash === '#mandate') {
+        if (hash === '#buyer') {
+          showBuyerChoices(false);
+        } else if (hash === '#mandate') {
           showMandateChoices(false);
         } else if (mainSiteHashes.indexOf(hash) !== -1) {
           showMainSite(false, hash);
         } else {
           showRoleSelection(false);
         }
+      }
+
+      if (roleBuyerBtn) {
+        roleBuyerBtn.addEventListener('click', function () {
+          showBuyerChoices(true);
+        });
       }
 
       if (roleSellerBtn) {
@@ -1692,6 +1813,12 @@
       if (roleMandateBtn) {
         roleMandateBtn.addEventListener('click', function () {
           showMandateChoices(true);
+        });
+      }
+
+      if (gateBuyerBackBtn) {
+        gateBuyerBackBtn.addEventListener('click', function () {
+          showRoleSelection(true);
         });
       }
 
@@ -1808,7 +1935,12 @@
         if (e.key === 'Escape') {
           if (privacyModal && !privacyModal.classList.contains('hidden')) {
             closePrivacyModal();
-          } else if (roleGate && !roleGate.classList.contains('hidden') && stepMandate && !stepMandate.classList.contains('hidden')) {
+          } else if (
+            roleGate &&
+            !roleGate.classList.contains('hidden') &&
+            ((stepBuyer && !stepBuyer.classList.contains('hidden')) ||
+              (stepMandate && !stepMandate.classList.contains('hidden')))
+          ) {
             showRoleSelection(true);
           }
         }
