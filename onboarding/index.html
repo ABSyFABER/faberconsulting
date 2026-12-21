@@ -1482,7 +1482,7 @@
        ========================================================================= -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#top" class="brand-link" id="brand-home-link" aria-label="A-B-Sy FABER Consulting — Return to start">
+      <a href="/" class="brand-link" id="brand-home-link" aria-label="A-B-Sy FABER Consulting — Return to homepage">
         <!-- Primary Logo Image (place logo.png in the same folder as index.html) -->
         <img
           src="/onboarding/logo.png"
@@ -3202,11 +3202,6 @@
         if (card) card.classList.remove("selected");
       });
 
-      goToStep(1);
-    });
-
-    document.getElementById("brand-home-link").addEventListener("click", (e) => {
-      e.preventDefault();
       goToStep(1);
     });
 
