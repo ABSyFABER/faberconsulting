@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A-B-Sy FABER Consulting — Gold Sales Representation &amp; Due Diligence | #buildandprotect</title>
   <meta name="description" content="Structured gold sales representation and due diligence for miners, gold owners, refineries, and buyers." />
+  <meta name="theme-color" content="#0B1220" />
   <!-- Open Graph / WhatsApp & Social Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_US" />
@@ -32,8 +33,10 @@
   <meta name="author" content="Abû Bakr Sy Faber (Christof Johannes Joachim Faber) — A-B-Sy FABER Consulting" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://faberconsulting.buildandprotect.workers.dev/" />
-  <link rel="icon" type="image/png" href="./faber-emblem.png" />
-  <link rel="apple-touch-icon" href="./og-faber-logo.jpg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/onboarding/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/onboarding/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/onboarding/apple-touch-icon.png" />
   <!-- Structured Data (JSON-LD) for Search Engines -->
   <script type="application/ld+json">
     {
@@ -55,9 +58,25 @@
           "description": "Structured gold sales representation and due diligence for miners, gold owners, refineries, and buyers across Africa, Dubai, Abu Dhabi, UAE, Oman, and Europe. Gold Dore and Bullion advisory. #buildandprotect #buybackafrica",
           "email": "info@absyfaberconsulting.de",
           "telephone": "+49-1521-8486040",
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "email": "info@absyfaberconsulting.de",
+              "telephone": "+49-1521-8486040",
+              "availableLanguage": ["en", "de"]
+            },
+            {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "email": "gold@absyfaberconsulting.de",
+              "telephone": "+49-1521-8486040",
+              "availableLanguage": ["en", "de"]
+            }
+          ],
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Friedhof Straße 13",
+            "streetAddress": "Friedhofstraße 13",
             "addressLocality": "Neu-Isenburg",
             "postalCode": "63263",
             "addressCountry": "DE"
@@ -495,8 +514,10 @@
             aria-label="A-B-Sy FABER Consulting — Return to role selection"
           >
             <img
-              src="./faber-emblem.png"
+              src="/faber-emblem.png"
               alt="A-B-Sy FABER Consulting Emblem"
+              width="44"
+              height="44"
               class="w-11 h-11 rounded-full object-cover ring-1 ring-gold-light/50 shadow-sm"
             />
             <div class="flex flex-col leading-none">
@@ -659,8 +680,10 @@
             >
               <div class="w-28 h-28 rounded-full bg-navy-950 ring-1 ring-gold-light/45 shadow-xl shadow-black/45 mb-5 overflow-hidden">
                 <img
-                  src="./faber-emblem.png"
+                  src="/faber-emblem.png"
                   alt="A-B-Sy FABER Consulting Emblem"
+                  width="112"
+                  height="112"
                   class="w-full h-full rounded-full object-cover"
                 />
               </div>
@@ -690,8 +713,10 @@
             >
               <div class="w-28 h-28 rounded-full bg-navy-950 ring-1 ring-gold-light/45 shadow-xl shadow-black/45 mb-5 overflow-hidden">
                 <img
-                  src="./gold-dore-offer-generator-logo.jpg"
+                  src="/gold-dore-offer-generator-logo.jpg"
                   alt="Gold Doré Offer Generator Logo"
+                  width="112"
+                  height="112"
                   class="w-full h-full rounded-full object-cover"
                 />
               </div>
@@ -754,8 +779,10 @@
             >
               <div class="w-28 h-28 rounded-full bg-navy-950 ring-1 ring-gold-light/45 shadow-xl shadow-black/45 mb-5 overflow-hidden">
                 <img
-                  src="./gold-processing-taskforce-logo.jpg"
+                  src="/gold-processing-taskforce-logo.jpg"
                   alt="Gold Processing Taskforce Logo"
+                  width="112"
+                  height="112"
                   class="w-full h-full rounded-full object-cover scale-[1.03]"
                 />
               </div>
@@ -785,8 +812,10 @@
             >
               <div class="w-28 h-28 rounded-full bg-navy-950 ring-1 ring-gold-light/45 shadow-xl shadow-black/45 mb-5 overflow-hidden">
                 <img
-                  src="./faber-emblem.png"
+                  src="/faber-emblem.png"
                   alt="A-B-Sy FABER Consulting Emblem"
+                  width="112"
+                  height="112"
                   class="w-full h-full rounded-full object-cover"
                 />
               </div>
@@ -836,8 +865,15 @@
               <span>Strict confidentiality</span>
             </span>
           </div>
-          <div class="flex items-center gap-4">
-            <span>&copy; 2026 A-B-Sy FABER Consulting</span>
+          <div class="flex flex-wrap items-center gap-4">
+            <span>&copy; <span class="footer-year">2026</span> A-B-Sy FABER Consulting</span>
+            <span class="text-white/20" aria-hidden="true">|</span>
+            <a
+              href="/onboarding/account/"
+              class="text-slate-300 hover:text-gold-light underline underline-offset-4 transition-colors"
+            >
+              Client Account
+            </a>
             <span class="text-white/20" aria-hidden="true">|</span>
             <a
               href="/privacy/"
@@ -861,8 +897,10 @@
         <!-- Brand Logo -->
         <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
           <img
-            src="./faber-emblem.png"
+            src="/faber-emblem.png"
             alt="A-B-Sy FABER Consulting Emblem"
+            width="44"
+            height="44"
             class="w-11 h-11 rounded-full object-cover ring-1 ring-gold-light/50 shadow-sm"
           />
           <div class="flex flex-col leading-none">
@@ -988,8 +1026,10 @@
             <div class="relative pb-10 sm:pb-12">
               <div class="p-2.5 rounded-lg border border-gold-light/30 bg-navy-900/70 shadow-2xl shadow-black/50" data-reveal="scale" style="--reveal-delay: 140ms">
                 <img
-                  src="./hero-gold-bars.jpg"
+                  src="/hero-gold-bars.jpg"
                   alt="Stacked gold bullion bars surrounded by raw gold nuggets on dark slate"
+                  width="1100"
+                  height="825"
                   class="w-full h-auto aspect-[4/3] object-cover rounded"
                 />
               </div>
@@ -1460,8 +1500,10 @@
               <!-- Portrait Container -->
               <div class="relative rounded-lg overflow-hidden bg-navy-900 shadow-xl border border-navy-800">
                 <img
-                  src="./founder-portrait-web.jpg"
+                  src="/founder-portrait-web.jpg"
                   alt="Abû Bakr Sy Faber"
+                  width="699"
+                  height="1024"
                   class="w-full aspect-[4/5] object-cover object-center"
                 />
 
@@ -1669,7 +1711,7 @@
                     Office
                   </div>
                   <p class="mt-0.5 text-sm sm:text-base font-medium text-slate-900">
-                    Friedhof Straße 13, 63263 Neu-Isenburg, Germany
+                    Friedhofstraße 13, 63263 Neu-Isenburg, Germany
                   </p>
                 </div>
               </div>
@@ -1691,8 +1733,10 @@
         <div class="md:col-span-5">
           <a href="#top" class="inline-flex items-center gap-3.5">
             <img
-              src="./faber-emblem.png"
+              src="/faber-emblem.png"
               alt="A-B-Sy FABER Consulting Emblem"
+              width="44"
+              height="44"
               class="w-11 h-11 rounded-full object-cover ring-1 ring-gold-light/50"
             />
             <div class="flex flex-col leading-none">
@@ -1720,6 +1764,8 @@
             <li><a href="#due-diligence" class="text-slate-300 hover:text-gold-light transition-colors">Due Diligence</a></li>
             <li><a href="#about" class="text-slate-300 hover:text-gold-light transition-colors">About</a></li>
             <li><a href="#how-we-work" class="text-slate-300 hover:text-gold-light transition-colors">How We Work</a></li>
+            <li><a href="/onboarding/" class="text-slate-300 hover:text-gold-light transition-colors">Service Recommender &amp; Onboarding</a></li>
+            <li><a href="/onboarding/account/" class="text-slate-300 hover:text-gold-light transition-colors">Client Account</a></li>
           </ul>
         </div>
 
@@ -1730,7 +1776,7 @@
           </div>
           <address class="not-italic space-y-1.5 text-sm text-slate-300">
             <p class="font-medium text-white">A-B-Sy FABER Consulting</p>
-            <p>Friedhof Straße 13</p>
+            <p>Friedhofstraße 13</p>
             <p>63263 Neu-Isenburg</p>
             <p>Germany</p>
             <p class="pt-2">
@@ -1752,7 +1798,7 @@
 
       <!-- Bottom Legal Bar -->
       <div class="pt-7 border-t border-white/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs text-slate-400">
-        <div>&copy; 2026 A-B-Sy FABER Consulting. All rights reserved.</div>
+        <div>&copy; <span class="footer-year">2026</span> A-B-Sy FABER Consulting. All rights reserved.</div>
         <div class="lg:text-center">
           Identity verification and due diligence services are provided for risk-mitigation purposes only.
         </div>
@@ -1769,54 +1815,6 @@
   </footer>
 
   </div><!-- /#main-site -->
-
-  <!-- ==================== PRIVACY POLICY MODAL ==================== -->
-  <div
-    id="privacy-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="privacy-modal-title"
-  >
-    <div class="bg-white rounded-xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-cream-200 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-4 pb-4 border-b border-cream-200">
-        <div>
-          <div class="eyebrow-light mb-1.5">Legal &amp; Confidentiality</div>
-          <h3 id="privacy-modal-title" class="font-serif-display text-2xl font-medium text-slate-900">
-            Privacy Policy
-          </h3>
-        </div>
-        <button
-          id="close-privacy-btn"
-          type="button"
-          class="p-2 rounded-md text-slate-500 hover:text-slate-900 hover:bg-cream-100 transition-colors"
-          aria-label="Close privacy policy"
-        >
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="mt-5 space-y-4 text-sm text-slate-600 leading-relaxed">
-        <p>
-          <strong class="text-slate-900">Responsible Entity:</strong> A-B-Sy FABER Consulting, Friedhof Straße 13, 63263 Neu-Isenburg, Germany. Email: <a href="mailto:info@absyfaberconsulting.de" class="text-gold-deep underline">info@absyfaberconsulting.de</a>, Phone: <a href="tel:+4915218486040" class="text-gold-deep underline">+49 1521 8486040</a>.
-        </p>
-        <p>
-          <strong class="text-slate-900">Confidential Handling of Enquiries:</strong> Any personal or corporate details shared via email or telephone are processed solely to respond to your enquiry, assess a potential mandate, and comply with statutory AML/KYC and commercial record-keeping obligations under applicable German and EU law (GDPR).
-        </p>
-        <p>
-          <strong class="text-slate-900">Disclaimer:</strong> Identity verification and due diligence services are provided for risk-mitigation purposes only and do not constitute legal or financial advice.
-        </p>
-      </div>
-      <div class="mt-6 pt-4 border-t border-cream-200 flex justify-end">
-        <button
-          id="close-privacy-footer-btn"
-          type="button"
-          class="px-5 py-2.5 rounded-md bg-navy-950 hover:bg-navy-800 text-white text-sm font-medium transition-colors"
-        >
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -2136,41 +2134,15 @@
       // Initialise correct view on page load
       syncViewFromLocation();
 
-      // Privacy Policy Modal
-      var privacyModal = document.getElementById('privacy-modal');
-      var openPrivacyBtn = document.getElementById('open-privacy-btn');
-      var gatePrivacyBtn = document.getElementById('gate-privacy-btn');
-      var closePrivacyBtn = document.getElementById('close-privacy-btn');
-      var closePrivacyFooterBtn = document.getElementById('close-privacy-footer-btn');
-
-      function openPrivacyModal() {
-        if (!privacyModal) return;
-        privacyModal.classList.remove('hidden');
-        privacyModal.classList.add('flex');
-      }
-
-      function closePrivacyModal() {
-        if (!privacyModal) return;
-        privacyModal.classList.add('hidden');
-        privacyModal.classList.remove('flex');
-      }
-
-      if (openPrivacyBtn) openPrivacyBtn.addEventListener('click', openPrivacyModal);
-      if (gatePrivacyBtn) gatePrivacyBtn.addEventListener('click', openPrivacyModal);
-      if (closePrivacyBtn) closePrivacyBtn.addEventListener('click', closePrivacyModal);
-      if (closePrivacyFooterBtn) closePrivacyFooterBtn.addEventListener('click', closePrivacyModal);
-
-      if (privacyModal) {
-        privacyModal.addEventListener('click', function (e) {
-          if (e.target === privacyModal) closePrivacyModal();
-        });
-      }
+      // Dynamic copyright year across cover and main footers
+      var currentYearStr = String(new Date().getFullYear());
+      document.querySelectorAll('.footer-year').forEach(function (el) {
+        el.textContent = currentYearStr;
+      });
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
-          if (privacyModal && !privacyModal.classList.contains('hidden')) {
-            closePrivacyModal();
-          } else if (
+          if (
             roleGate &&
             !roleGate.classList.contains('hidden') &&
             ((stepBuyer && !stepBuyer.classList.contains('hidden')) ||

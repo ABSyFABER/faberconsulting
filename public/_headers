@@ -1,0 +1,11 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/onboarding/account/*
+  X-Robots-Tag: noindex, nofollow
+
+/onboarding/admin/*
+  X-Robots-Tag: noindex, nofollow
