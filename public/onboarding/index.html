@@ -1434,6 +1434,40 @@
       line-height: 1.45;
     }
 
+    .cta-account-note {
+      max-width: 640px;
+      margin: 0 auto 18px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 18, 32, 0.78);
+      border: 1px solid var(--gold-border);
+      font-size: 0.85rem;
+      color: var(--gold-champagne);
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .cta-account-note strong {
+      color: var(--gold-primary);
+    }
+
+    .newsletter-box {
+      margin-top: 14px;
+      background: rgba(229, 184, 91, 0.08);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+    }
+
+    .newsletter-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 6px;
+    }
+
     .account-auto-box {
       margin-top: 16px;
       padding: 16px 18px;
@@ -1874,6 +1908,9 @@
         <div class="cta-block">
           <h3>Ready to #buildandprotect?</h3>
           <p>Proceed to our confidential, OECD &amp; KYC-aligned onboarding intake, or reach our desk directly for immediate scheduling.</p>
+          <div class="cta-account-note">
+            <strong>Automatic Client Account &amp; Call Credits:</strong> When you request onboarding or book this service, a private A-B-Sy FABER Consulting account is automatically set up for you. Your account keeps your profile up to date and is used to <strong>credit calls booked against larger packages</strong> where mentioned in the offer.
+          </div>
           <div class="cta-buttons">
             <button type="button" class="btn btn-gold" id="btn-go-onboarding">Request Onboarding / Book This Service →</button>
             <a href="mailto:gold@absyfaberconsulting.de" class="btn btn-outline" id="cta-email-link">Email Us</a>
@@ -2003,8 +2040,8 @@
 
               <div class="field-group full-width">
                 <div class="account-auto-box">
-                  <h4>Automatic Client Portal Account</h4>
-                  <p>Submitting your onboarding automatically creates your private A-B-Sy FABER Consulting account so you can verify your email address(es) and update your contact or compliance information at any time.</p>
+                  <h4>Automatic Client Portal Account &amp; Call Credits</h4>
+                  <p>Submitting your onboarding automatically sets up your private A-B-Sy FABER Consulting account so you can verify your email address(es), update your contact or compliance information at any time, and <strong>credit calls booked against larger packages</strong> where mentioned in the offer.</p>
                   <div class="field-group">
                     <label class="field-label" for="accountPassword">Create an account password <span class="optional-tag">(optional — min. 8 characters; you can also sign in anytime via email code)</span></label>
                     <input class="field-input" type="password" id="accountPassword" name="accountPassword" autocomplete="new-password" placeholder="Optional password (8+ characters)">
@@ -2221,9 +2258,9 @@
             </div>
           </div>
 
-          <!-- D. MANDATORY GDPR CONSENT -->
+          <!-- D. MANDATORY GDPR CONSENT & OPTIONAL NEWSLETTER OPT-IN -->
           <div class="form-section">
-            <h3 class="form-section-title">3. Data Protection &amp; GDPR Consent</h3>
+            <h3 class="form-section-title">3. Data Protection, Newsletter &amp; GDPR Consent</h3>
             <div class="gdpr-box">
               <label class="choice-item">
                 <input type="checkbox" id="gdprConsent" name="gdprConsent" required>
@@ -2233,6 +2270,14 @@
               <p class="privacy-note">
                 Controller: A-B-Sy FABER Consulting, Friedhofstraße 13, 63263 Neu-Isenburg, Germany. You may request access, rectification, or erasure of your data at any time. Read our full <a href="/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy (Datenschutzerklärung)</a>.
               </p>
+            </div>
+
+            <div class="newsletter-box">
+              <div class="newsletter-kicker">Optional Updates · Strategic Partnerships &amp; Offers</div>
+              <label class="choice-item">
+                <input type="checkbox" id="newsletterOptIn" name="newsletterOptIn">
+                <span>Yes, I would like to receive the A-B-Sy FABER Consulting newsletter informing me about <strong>new strategic partnerships and exclusive offers</strong>. <span class="optional-tag">(Optional — you can opt out anytime in your Client Account.)</span></span>
+              </label>
             </div>
           </div>
 
@@ -3211,6 +3256,7 @@
         complianceEmail: isInstitutional ? document.getElementById("complianceEmail").value.trim() : "",
 
         gdprConsent: `Consented (${nowIso})`,
+        newsletterOptIn: Boolean(document.getElementById("newsletterOptIn")?.checked),
         source: "Website Recommender"
       };
     }
@@ -3389,6 +3435,7 @@
         <div><span>Selected Service</span><span>${escapeHtml(payload.recommendedTier)}</span></div>
         <div><span>Fee Structure</span><span>${escapeHtml(payload.tierPrice)}</span></div>
         <div><span>Priority (24–48 h)</span><span>${escapeHtml(payload.urgent)}</span></div>
+        <div><span>Newsletter (Partnerships &amp; Offers)</span><span>${payload.newsletterOptIn ? "Subscribed" : "Not subscribed"}</span></div>
         <div><span>Submitted (UTC)</span><span>${escapeHtml(payload.timestamp.replace("T", " ").slice(0, 19))} UTC</span></div>
       `;
       if (account) {
@@ -3413,7 +3460,8 @@
         `Company/Entity: ${payload.company}`,
         `Country/Jurisdiction: ${payload.country}`,
         `PEP Declaration: ${payload.pep}`,
-        `GDPR Consent: ${payload.gdprConsent}`
+        `GDPR Consent: ${payload.gdprConsent}`,
+        `Newsletter (Strategic Partnerships & Offers): ${payload.newsletterOptIn ? "Opted In" : "No"}`
       ];
       document.getElementById("fallback-email-link").href =
         `mailto:gold@absyfaberconsulting.de?subject=${subject}&body=${encodeURIComponent(bodyLines.join("\n"))}`;

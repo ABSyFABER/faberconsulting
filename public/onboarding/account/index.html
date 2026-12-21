@@ -385,7 +385,7 @@
     <div class="hero">
       <div class="kicker">Client Portal &amp; Verification</div>
       <h1>Your Onboarding Account</h1>
-      <p>Verify your corporate and Gmail addresses and keep your contact, transaction, and compliance details up to date.</p>
+      <p>Verify your corporate and Gmail addresses, keep your compliance details up to date, and track your account used to credit booked calls against larger packages where stated in your offer.</p>
     </div>
 
     <div class="banner" id="global-banner" role="status"></div>
@@ -623,6 +623,15 @@
           </div>
 
           <div class="section-divider">
+            <h3>Newsletter Preferences</h3>
+            <p>Stay informed about new strategic partnerships and exclusive offers from A-B-Sy FABER Consulting.</p>
+            <label style="display:flex; align-items:flex-start; gap:10px; padding:13px 15px; border-radius:8px; background:rgba(229,184,91,0.08); border:1px solid var(--gold-border); cursor:pointer; font-size:0.9rem;">
+              <input type="checkbox" id="p-newsletterOptIn" style="accent-color:var(--gold-primary); width:18px; height:18px; margin-top:2px; flex-shrink:0;">
+              <span>Yes, subscribe me to the A-B-Sy FABER Consulting newsletter for updates on <strong>new strategic partnerships and offers</strong>.</span>
+            </label>
+          </div>
+
+          <div class="section-divider">
             <h3>Account Security</h3>
             <p id="pw-status-note">Set or change a password for faster sign-in (optional — 6-digit email codes always remain available).</p>
             <div class="form-grid">
@@ -844,6 +853,7 @@
       document.getElementById("p-company").value = acc.company || "";
       document.getElementById("p-country").value = acc.country || "";
       document.getElementById("p-pep").value = acc.pep || "I am not a PEP";
+      document.getElementById("p-newsletterOptIn").checked = Boolean(acc.newsletterOptIn);
       document.getElementById("p-newPassword").value = "";
 
       document.getElementById("pw-status-note").textContent = acc.hasPassword
@@ -997,6 +1007,7 @@
         entityJurisdiction: document.getElementById("p-entityJurisdiction").value.trim(),
         complianceOfficer: document.getElementById("p-complianceOfficer").value.trim(),
         complianceEmail: document.getElementById("p-complianceEmail").value.trim(),
+        newsletterOptIn: document.getElementById("p-newsletterOptIn").checked,
         newPassword: document.getElementById("p-newPassword").value
       };
 

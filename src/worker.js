@@ -303,7 +303,7 @@ async function handleOnboardingSubmit(request, env, ctx) {
         oecd_armed_groups = ?, oecd_child_labour = ?, oecd_forced_labour = ?, oecd_bribery = ?, oecd_smuggling = ?,
         industry_sector = ?, project_country = ?, request_nature = ?,
         entity_jurisdiction = ?, compliance_officer = ?, compliance_email = ?,
-        gdpr_consent = ?, updated_at = ?
+        gdpr_consent = ?, newsletter_opt_in = ?, newsletter_opt_in_at = ?, updated_at = ?
       WHERE id = ?`
     ).bind(
       gmailEmail,
@@ -317,7 +317,7 @@ async function handleOnboardingSubmit(request, env, ctx) {
       fields.oecdArmedGroups, fields.oecdChildLabour, fields.oecdForcedLabour, fields.oecdBribery, fields.oecdSmuggling,
       fields.industrySector, fields.projectCountry, fields.requestNature,
       fields.entityJurisdiction, fields.complianceOfficer, fields.complianceEmail,
-      fields.gdprConsent, now, accountId
+      fields.gdprConsent, fields.newsletterOptIn ? 1 : 0, fields.newsletterOptIn ? now : existing.newsletter_opt_in_at, now, accountId
     ).run();
   } else {
     isNewAccount = true;
@@ -332,7 +332,7 @@ async function handleOnboardingSubmit(request, env, ctx) {
         oecd_armed_groups, oecd_child_labour, oecd_forced_labour, oecd_bribery, oecd_smuggling,
         industry_sector, project_country, request_nature,
         entity_jurisdiction, compliance_officer, compliance_email,
-        gdpr_consent, status, source, created_at, updated_at, last_login_at
+        gdpr_consent, newsletter_opt_in, newsletter_opt_in_at, status, source, created_at, updated_at, last_login_at
       ) VALUES (
         ?, ?, ?, 0, 0, ?,
         ?, ?, ?, ?, ?, ?,
@@ -342,7 +342,7 @@ async function handleOnboardingSubmit(request, env, ctx) {
         ?, ?, ?, ?, ?,
         ?, ?, ?,
         ?, ?, ?,
-        ?, 'submitted', ?, ?, ?, ?
+        ?, ?, ?, 'submitted', ?, ?, ?, ?
       )`
     ).bind(
       accountId, corporateEmail, gmailEmail, passwordHash,
@@ -353,7 +353,7 @@ async function handleOnboardingSubmit(request, env, ctx) {
       fields.oecdArmedGroups, fields.oecdChildLabour, fields.oecdForcedLabour, fields.oecdBribery, fields.oecdSmuggling,
       fields.industrySector, fields.projectCountry, fields.requestNature,
       fields.entityJurisdiction, fields.complianceOfficer, fields.complianceEmail,
-      fields.gdprConsent, fields.source, now, now, now
+      fields.gdprConsent, fields.newsletterOptIn ? 1 : 0, fields.newsletterOptIn ? now : null, fields.source, now, now, now
     ).run();
   }
 
@@ -772,6 +772,8 @@ async function handleUpdateMyProfile(request, env, ctx) {
   const country = cleanStr(body.country, 120);
   const pep = cleanStr(body.pep ?? existing.pep, 120);
   const newPassword = typeof body.newPassword === "string" ? body.newPassword : "";
+  const hasNewsletterField = typeof body.newsletterOptIn === "boolean";
+  const nextNewsletterOptIn = hasNewsletterField ? (body.newsletterOptIn ? 1 : 0) : (existing.newsletter_opt_in ? 1 : 0);
 
   if (!fullName || !role || !isValidEmail(corporateEmail) || !phone || !company || !country) {
     return json({ ok: false, error: "Full name, role, valid corporate email, phone, company, and country are required." }, 400);
@@ -815,6 +817,7 @@ async function handleUpdateMyProfile(request, env, ctx) {
       oecd_armed_groups = ?, oecd_child_labour = ?, oecd_forced_labour = ?, oecd_bribery = ?, oecd_smuggling = ?,
       industry_sector = ?, project_country = ?, request_nature = ?,
       entity_jurisdiction = ?, compliance_officer = ?, compliance_email = ?,
+      newsletter_opt_in = ?, newsletter_opt_in_at = ?,
       updated_at = ?
     WHERE id = ?`
   ).bind(
@@ -840,6 +843,8 @@ async function handleUpdateMyProfile(request, env, ctx) {
     cleanStr(body.entityJurisdiction ?? existing.entity_jurisdiction, 200),
     cleanStr(body.complianceOfficer ?? existing.compliance_officer, 160),
     normalizeEmail(body.complianceEmail ?? existing.compliance_email ?? ""),
+    nextNewsletterOptIn,
+    nextNewsletterOptIn ? (existing.newsletter_opt_in_at || now) : null,
     now, existing.id
   ).run();
 
@@ -1009,7 +1014,8 @@ async function handleAdminOverview(request, env) {
     verifiedGmail: accounts.filter((a) => a.gmailEmailVerified).length,
     awaitingVerification: accounts.filter((a) => !a.corporateEmailVerified).length,
     totalAttempts: attempts.length,
-    partialAttempts: attempts.filter((a) => a.status === "started" || a.status === "partial").length
+    partialAttempts: attempts.filter((a) => a.status === "started" || a.status === "partial").length,
+    newsletterSubscribers: accounts.filter((a) => a.newsletterOptIn).length
   };
 
   return json({
@@ -1129,7 +1135,8 @@ async function sendAdminNewOnboardingEmail(env, { isNewAccount, corporateEmail, 
           <tr><td style="padding:8px 0;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.08);">Phone / WhatsApp</td><td style="padding:8px 0;color:#FAF8F4;border-bottom:1px solid rgba(255,255,255,0.08);">${escapeHtml(fields.phone)}</td></tr>
           <tr><td style="padding:8px 0;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.08);">Profile</td><td style="padding:8px 0;color:#FAF8F4;border-bottom:1px solid rgba(255,255,255,0.08);">${escapeHtml(fields.persona)}</td></tr>
           <tr><td style="padding:8px 0;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.08);">Selected Tier</td><td style="padding:8px 0;color:#E5B85B;font-weight:600;border-bottom:1px solid rgba(255,255,255,0.08);">${escapeHtml(fields.recommendedTier)} (${escapeHtml(fields.tierPrice)})</td></tr>
-          <tr><td style="padding:8px 0;color:#94A3B8;">Priority / Urgent</td><td style="padding:8px 0;color:#FAF8F4;">${escapeHtml(fields.urgent)}</td></tr>
+          <tr><td style="padding:8px 0;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.08);">Priority / Urgent</td><td style="padding:8px 0;color:#FAF8F4;border-bottom:1px solid rgba(255,255,255,0.08);">${escapeHtml(fields.urgent)}</td></tr>
+          <tr><td style="padding:8px 0;color:#94A3B8;">Newsletter (Partnerships &amp; Offers)</td><td style="padding:8px 0;color:#E5B85B;">${fields.newsletterOptIn ? "Opted In" : "Not subscribed"}</td></tr>
         </table>
         <p style="margin:24px 0 0;">
           <a href="${siteUrl}/onboarding/admin/" style="display:inline-block;padding:12px 22px;background:#E5B85B;color:#0B1220;font-weight:700;text-decoration:none;border-radius:6px;font-size:14px;">
@@ -1402,6 +1409,7 @@ function extractAccountFields(body, now) {
     complianceOfficer: cleanStr(body.complianceOfficer, 160),
     complianceEmail: normalizeEmail(body.complianceEmail || ""),
     gdprConsent: cleanStr(body.gdprConsent, 120) || `Consented (${now})`,
+    newsletterOptIn: Boolean(body.newsletterOptIn),
     source: cleanStr(body.source, 120) || "Website Recommender"
   };
 }
@@ -1448,6 +1456,8 @@ function sanitizeAccount(row) {
     complianceOfficer: row.compliance_officer,
     complianceEmail: row.compliance_email,
     gdprConsent: row.gdpr_consent,
+    newsletterOptIn: row.newsletter_opt_in === 1,
+    newsletterOptInAt: row.newsletter_opt_in_at || null,
     status: row.status,
     adminNotes: row.admin_notes || "",
     source: row.source,

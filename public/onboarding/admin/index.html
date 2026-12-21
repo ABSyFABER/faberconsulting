@@ -412,6 +412,11 @@
           <div class="kpi-value" id="kpi-partial">0</div>
           <div class="kpi-sub">Started / partial drop-offs</div>
         </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Newsletter Opt-In</div>
+          <div class="kpi-value" id="kpi-newsletter">0</div>
+          <div class="kpi-sub">Partnerships &amp; offers</div>
+        </div>
       </div>
 
       <section class="panel">
@@ -633,7 +638,7 @@
               <div style="color:var(--gold-champagne); font-weight:600;">${esc(a.recommendedTier || "—")}</div>
               <div style="color:var(--text-muted); font-size:0.8rem;">${esc(a.persona || "—")} ${a.urgent === "Yes" ? '· <strong style="color:#E5B85B;">URGENT</strong>' : ""}</div>
             </td>
-            <td>${statusBadge(a.status)}</td>
+            <td>${statusBadge(a.status)}${a.newsletterOptIn ? '<div style="margin-top:4px;"><span class="badge ok">Newsletter</span></div>' : ''}</td>
             <td style="white-space:nowrap; color:var(--text-muted); font-size:0.8rem;">${esc(fmtDate(a.updatedAt))}</td>
             <td><button type="button" class="btn btn-outline" style="padding:6px 11px; min-height:32px; font-size:0.8rem;" data-inspect-account="${esc(a.id)}">Inspect</button></td>
           </tr>
@@ -717,6 +722,7 @@
         ["Request / Engagement Reason", a.requestNature],
         ["Institutional Entity", a.entityJurisdiction],
         ["Compliance Officer", [a.complianceOfficer, a.complianceEmail].filter(Boolean).join(" · ")],
+        ["Newsletter (Partnerships & Offers)", a.newsletterOptIn ? `Subscribed (${fmtDate(a.newsletterOptInAt)})` : "Not subscribed"],
         ["GDPR Consent", a.gdprConsent],
         ["Created / Last Updated", `${fmtDate(a.createdAt)} / ${fmtDate(a.updatedAt)}`]
       ].filter(([, val]) => val);
@@ -802,7 +808,7 @@
       const rows = isAcc ? overviewData.accounts : overviewData.attempts;
       if (!rows || !rows.length) return;
       const headers = isAcc
-        ? ["fullName", "role", "company", "country", "corporateEmail", "corporateEmailVerified", "gmailEmail", "gmailEmailVerified", "phone", "persona", "recommendedTier", "tierPrice", "urgent", "status", "adminNotes", "createdAt", "updatedAt"]
+        ? ["fullName", "role", "company", "country", "corporateEmail", "corporateEmailVerified", "gmailEmail", "gmailEmailVerified", "phone", "persona", "recommendedTier", "tierPrice", "urgent", "newsletterOptIn", "status", "adminNotes", "createdAt", "updatedAt"]
         : ["status", "step_reached", "full_name", "company", "country", "corporate_email", "gmail_email", "phone", "persona", "recommended_tier", "ip_country", "created_at", "updated_at"];
 
       const csv = [
@@ -831,6 +837,7 @@
       document.getElementById("kpi-gmail-verified").textContent = data.stats.verifiedGmail;
       document.getElementById("kpi-unverified").textContent = data.stats.awaitingVerification;
       document.getElementById("kpi-partial").textContent = data.stats.partialAttempts;
+      document.getElementById("kpi-newsletter").textContent = data.stats.newsletterSubscribers || 0;
       document.getElementById("count-accounts").textContent = data.accounts.length;
       document.getElementById("count-attempts").textContent = data.attempts.length;
       renderTables();
