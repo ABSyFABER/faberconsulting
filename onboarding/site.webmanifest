@@ -1,0 +1,21 @@
+{
+  "name": "A-B-Sy FABER Consulting | Service Recommender & Client Onboarding",
+  "short_name": "FABER Consulting",
+  "description": "Service Recommender & OECD/KYC-Aligned Client Onboarding for Physical Gold Procurement, Cross-Border Trade, Corporate Cyber Due Diligence, and Industrial Market Acquisition.",
+  "start_url": "/onboarding/",
+  "display": "standalone",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
+  "icons": [
+    {
+      "src": "/onboarding/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/onboarding/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

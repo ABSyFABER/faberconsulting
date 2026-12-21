@@ -1,0 +1,3239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A-B-Sy FABER Consulting | Service Recommender &amp; Client Onboarding</title>
+  <meta name="description" content="A-B-Sy FABER Consulting — Service Recommender &amp; OECD/KYC-Aligned Client Onboarding for Physical Gold Procurement, Cross-Border Trade, Corporate Cyber Due Diligence, and Industrial Market Acquisition.">
+  <meta name="theme-color" content="#0B1220">
+  <link rel="canonical" href="https://faberconsulting.buildandprotect.workers.dev/onboarding/">
+
+  <!-- Browser Favicons & App Icons -->
+  <link rel="icon" href="/onboarding/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/onboarding/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/onboarding/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/onboarding/apple-touch-icon.png">
+  <link rel="manifest" href="/onboarding/site.webmanifest">
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="A-B-Sy FABER Consulting">
+  <meta property="og:url" content="https://faberconsulting.buildandprotect.workers.dev/onboarding/">
+  <meta property="og:title" content="A-B-Sy FABER Consulting | Service Recommender &amp; Client Onboarding">
+  <meta property="og:description" content="Discreet, compliance-first advisory &amp; OECD/KYC-aligned client onboarding for Physical Gold Procurement, Cross-Border Trade, Corporate Cyber Due Diligence, and Industrial Market Acquisition.">
+  <meta property="og:image" content="https://faberconsulting.buildandprotect.workers.dev/onboarding/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://faberconsulting.buildandprotect.workers.dev/onboarding/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A-B-Sy FABER Consulting — Heraldic Raven Emblem &amp; Brand Logo">
+  <meta property="og:locale" content="en_US">
+  <link rel="image_src" href="https://faberconsulting.buildandprotect.workers.dev/onboarding/og-image.jpg">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A-B-Sy FABER Consulting | Service Recommender &amp; Client Onboarding">
+  <meta name="twitter:description" content="Discreet, compliance-first advisory &amp; OECD/KYC-aligned client onboarding for Physical Gold Procurement, Cross-Border Trade, Corporate Cyber Due Diligence, and Industrial Market Acquisition.">
+  <meta name="twitter:image" content="https://faberconsulting.buildandprotect.workers.dev/onboarding/og-image.jpg">
+  <meta name="twitter:image:alt" content="A-B-Sy FABER Consulting — Heraldic Raven Emblem &amp; Brand Logo">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       A-B-Sy FABER CONSULTING — DESIGN SYSTEM
+       Palette matched to heraldic emblem: Deep Navy & Metallic Gold
+       WCAG-AA verified contrast ratios across all text, inputs, and controls.
+       ========================================================================= */
+    :root {
+      --navy-deep: #0B1220;
+      --navy-panel: #131D31;
+      --navy-elevated: #162238;
+      --navy-input: #0D1526;
+      --gold-primary: #E5B85B;
+      --gold-hover: #D9A74A;
+      --gold-champagne: #F7EEDB;
+      --gold-glow: rgba(229, 184, 91, 0.16);
+      --gold-border: rgba(229, 184, 91, 0.30);
+      --gold-border-strong: rgba(229, 184, 91, 0.65);
+      --text-body: #FAF8F4;
+      --text-muted: #CBD5E1;
+      --text-slate: #94A3B8;
+      --line-fine: #EAE6DF;
+      --line-subtle: rgba(255, 255, 255, 0.10);
+      --error-bg: rgba(196, 69, 69, 0.16);
+      --error-border: #E07070;
+      --error-text: #FFB4B4;
+      --success-bg: rgba(56, 152, 108, 0.16);
+      --success-border: #5EC293;
+
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.48), 0 0 0 1px var(--gold-border);
+      --shadow-gold: 0 0 28px rgba(229, 184, 91, 0.14), 0 16px 40px rgba(0, 0, 0, 0.55);
+      --transition: 220ms cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-body);
+      background-color: var(--navy-deep);
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(229, 184, 91, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 86% 18%, rgba(229, 184, 91, 0.05) 0%, transparent 36%),
+        linear-gradient(180deg, #0B1220 0%, #0D1526 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--gold-champagne);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color var(--transition);
+    }
+
+    a:hover, a:focus-visible {
+      color: var(--gold-primary);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--gold-primary);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       STICKY HEADER
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 18, 32, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-body);
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 0 12px rgba(229, 184, 91, 0.25);
+      background: var(--navy-panel);
+      flex-shrink: 0;
+    }
+
+    /* Fallback gold-ring monogram placeholder (shown only if logo.png fails to load) */
+    .logo-fallback {
+      display: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-primary);
+      box-shadow: inset 0 0 0 2px rgba(229, 184, 91, 0.25), 0 0 14px rgba(229, 184, 91, 0.22);
+      background: radial-gradient(circle at 50% 35%, #1E2D47 0%, #0B1220 72%);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .logo-fallback::before {
+      content: "✦";
+      font-size: 8px;
+      color: var(--gold-champagne);
+      line-height: 1;
+      margin-bottom: 1px;
+    }
+
+    .logo-fallback span {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--gold-primary);
+      line-height: 1;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-champagne);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       BUTTONS
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.94rem;
+      line-height: 1.2;
+      padding: 12px 22px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #E5B85B 0%, #D9A74A 100%);
+      color: #0B1220;
+      border-color: #F7EEDB;
+      box-shadow: 0 4px 16px rgba(229, 184, 91, 0.24);
+    }
+
+    .btn-gold:hover:not(:disabled),
+    .btn-gold:focus-visible:not(:disabled) {
+      background: linear-gradient(135deg, #D9A74A 0%, #B4882E 100%);
+      color: #0B1220;
+      box-shadow: 0 6px 22px rgba(229, 184, 91, 0.36);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-champagne);
+      border-color: var(--gold-border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled),
+    .btn-outline:focus-visible:not(:disabled) {
+      background: rgba(229, 184, 91, 0.12);
+      color: var(--text-body);
+      border-color: var(--gold-primary);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-body);
+      border-color: var(--line-subtle);
+    }
+
+    .btn-ghost:hover:not(:disabled),
+    .btn-ghost:focus-visible:not(:disabled) {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--gold-border);
+    }
+
+    .btn-sm {
+      padding: 8px 15px;
+      min-height: 38px;
+      font-size: 0.86rem;
+    }
+
+    /* =========================================================================
+       MAIN CONTAINER & HERO
+       ========================================================================= */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .emblem-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-primary);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .emblem-accent::before,
+    .emblem-accent::after {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      margin-top: 0;
+      color: var(--text-body);
+      letter-spacing: 0.01em;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.8vw, 2.55rem);
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 .gold-highlight {
+      color: var(--gold-primary);
+    }
+
+    .hero-sub {
+      max-width: 680px;
+      margin: 0 auto 18px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 18px;
+      font-size: 0.82rem;
+      color: var(--gold-champagne);
+    }
+
+    .hero-meta-bar span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* =========================================================================
+       PROGRESS BAR
+       ========================================================================= */
+    .progress-wrapper {
+      margin: 0 auto 24px;
+      max-width: 760px;
+    }
+
+    .progress-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .progress-step {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .progress-step .step-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-border);
+      background: var(--navy-panel);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin: 0 auto 5px;
+      transition: all var(--transition);
+    }
+
+    .progress-step.active {
+      color: var(--gold-champagne);
+      font-weight: 600;
+    }
+
+    .progress-step.active .step-dot {
+      border-color: var(--gold-primary);
+      background: var(--gold-primary);
+      color: var(--navy-deep);
+      box-shadow: 0 0 12px rgba(229, 184, 91, 0.45);
+    }
+
+    .progress-step.completed {
+      color: var(--text-body);
+    }
+
+    .progress-step.completed .step-dot {
+      border-color: var(--gold-primary);
+      background: rgba(229, 184, 91, 0.18);
+      color: var(--gold-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-hover), var(--gold-primary), var(--gold-champagne));
+      transition: width 340ms ease;
+    }
+
+    /* =========================================================================
+       CARDS & WIZARD PANELS
+       ========================================================================= */
+    .panel {
+      background: var(--navy-panel);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 30px 28px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold-primary) 50%, transparent 100%);
+      opacity: 0.75;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeSlideUp 320ms ease forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .step-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: clamp(1.32rem, 2.6vw, 1.72rem);
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0 0 22px;
+    }
+
+    /* Option Selection Cards (Step 1, 2, 3) */
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .option-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 18, 32, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    .option-card:hover {
+      border-color: var(--gold-border-strong);
+      background: rgba(22, 34, 56, 0.65);
+    }
+
+    .option-card.selected {
+      border-color: var(--gold-primary);
+      background: linear-gradient(135deg, rgba(229, 184, 91, 0.14) 0%, rgba(19, 29, 49, 0.92) 100%);
+      box-shadow: 0 0 18px rgba(229, 184, 91, 0.16);
+    }
+
+    .option-card input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .option-card:has(input:focus-visible) {
+      outline: 2px solid var(--gold-primary);
+      outline-offset: 2px;
+    }
+
+    .option-indicator {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-border-strong);
+      margin-top: 2px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .option-indicator.checkbox-shape {
+      border-radius: 5px;
+    }
+
+    .option-card.selected .option-indicator {
+      border-color: var(--gold-primary);
+      background: var(--gold-primary);
+    }
+
+    .option-card.selected .option-indicator::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--navy-deep);
+    }
+
+    .option-card.selected .option-indicator.checkbox-shape::after {
+      content: "✓";
+      width: auto;
+      height: auto;
+      background: none;
+      color: var(--navy-deep);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .option-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .option-title {
+      display: block;
+      font-weight: 600;
+      color: var(--text-body);
+      font-size: 0.98rem;
+      line-height: 1.4;
+    }
+
+    .option-sub {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .wizard-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .inline-alert {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .inline-alert.visible {
+      display: block;
+    }
+
+    /* =========================================================================
+       RESULTS SCREEN
+       ========================================================================= */
+    .recommended-card {
+      background: linear-gradient(155deg, #162238 0%, #0D1526 65%, #131D31 100%);
+      border: 2px solid var(--gold-primary);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-gold);
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .rec-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(229, 184, 91, 0.16);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-champagne);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .rec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .rec-title {
+      font-size: clamp(1.35rem, 2.8vw, 1.82rem);
+      color: var(--text-body);
+      margin: 0;
+      flex: 1 1 320px;
+    }
+
+    .rec-price {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      font-weight: 700;
+      color: var(--gold-primary);
+      white-space: nowrap;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid var(--line-subtle);
+      font-size: 0.85rem;
+      color: var(--gold-champagne);
+    }
+
+    .meta-pill strong {
+      color: var(--text-body);
+      font-weight: 600;
+    }
+
+    .rec-why {
+      background: rgba(229, 184, 91, 0.09);
+      border-left: 3px solid var(--gold-primary);
+      padding: 13px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 20px;
+      font-size: 0.93rem;
+      color: var(--text-body);
+    }
+
+    .rec-why strong {
+      color: var(--gold-champagne);
+    }
+
+    .inclusions-heading {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    .inclusions-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .inclusions-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 0.95rem;
+      color: var(--text-body);
+    }
+
+    .inclusions-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      color: var(--gold-primary);
+      font-size: 0.78rem;
+    }
+
+    /* Sub-packages for Track 10B */
+    .subpackage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .subpackage-box {
+      background: rgba(11, 18, 32, 0.65);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .subpackage-box h4 {
+      color: var(--gold-champagne);
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+
+    .subpackage-price {
+      font-weight: 700;
+      color: var(--gold-primary);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    /* Add-on alert cards (Urgent & Extra Passports) */
+    .addon-panel {
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid var(--gold-border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .addon-panel h3 {
+      font-size: 1.08rem;
+      color: var(--gold-champagne);
+      margin-bottom: 8px;
+    }
+
+    .addon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .addon-chip {
+      background: var(--navy-panel);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.87rem;
+    }
+
+    .addon-chip strong {
+      color: var(--gold-primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Complementary Next-Step Services */
+    .section-label {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      color: var(--gold-champagne);
+      margin: 26px 0 12px;
+    }
+
+    .complementary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .comp-card {
+      background: rgba(11, 18, 32, 0.56);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .comp-card h4 {
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+      color: var(--text-body);
+    }
+
+    .comp-price {
+      font-weight: 700;
+      color: var(--gold-primary);
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+    }
+
+    .comp-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* CTA Block */
+    .cta-block {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(229, 184, 91, 0.12) 0%, rgba(11, 18, 32, 0.85) 100%);
+      border: 1px solid var(--gold-border-strong);
+      border-radius: var(--radius-md);
+      padding: 26px 20px;
+      margin-top: 22px;
+    }
+
+    .cta-block h3 {
+      font-size: 1.38rem;
+      color: var(--gold-champagne);
+      margin-bottom: 8px;
+    }
+
+    .cta-block p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin: 0 auto 18px;
+      max-width: 580px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .small-print-box {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--line-subtle);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* =========================================================================
+       ONBOARDING FORM (STEP 4)
+       ========================================================================= */
+    .selected-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      background: rgba(229, 184, 91, 0.1);
+      border: 1px solid var(--gold-border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .selected-summary-bar .summary-tier {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--gold-champagne);
+      font-size: 1.02rem;
+    }
+
+    .selected-summary-bar .summary-meta {
+      font-size: 0.86rem;
+      color: var(--text-body);
+    }
+
+    .security-notice {
+      background: rgba(11, 18, 32, 0.78);
+      border-left: 3px solid var(--gold-primary);
+      border-top: 1px solid var(--line-subtle);
+      border-right: 1px solid var(--line-subtle);
+      border-bottom: 1px solid var(--line-subtle);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 13px 16px;
+      margin-bottom: 24px;
+      font-size: 0.89rem;
+      color: var(--gold-champagne);
+    }
+
+    .form-section {
+      margin-bottom: 26px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .form-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 12px;
+      padding-bottom: 0;
+    }
+
+    .form-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--gold-champagne);
+      margin: 0 0 6px;
+    }
+
+    .form-section-note {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+
+    .req-star {
+      color: var(--gold-primary);
+      margin-left: 2px;
+    }
+
+    .optional-tag {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background-color: var(--navy-input);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .field-select option {
+      background-color: var(--navy-deep);
+      color: var(--text-body);
+    }
+
+    .field-input::placeholder {
+      color: #94A3B8;
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(229, 184, 91, 0.16);
+    }
+
+    .field-input.invalid,
+    .field-select.invalid {
+      border-color: var(--error-border);
+    }
+
+    .field-error {
+      font-size: 0.82rem;
+      color: var(--error-text);
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    /* Radio & Checkbox groups inside form */
+    .choice-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 2px;
+    }
+
+    .choice-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 2px;
+    }
+
+    .choice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-body);
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    .choice-item input[type="radio"],
+    .choice-item input[type="checkbox"] {
+      accent-color: var(--gold-primary);
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* OECD Annex II Matrix */
+    .oecd-block {
+      background: rgba(11, 18, 32, 0.62);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-top: 8px;
+    }
+
+    .oecd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .oecd-row:last-of-type {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .oecd-question {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      flex: 1;
+    }
+
+    .yesno-pills {
+      display: inline-flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .yesno-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: var(--navy-panel);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .yesno-pill input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .yesno-pill:has(input:checked) {
+      background: var(--gold-primary);
+      border-color: var(--gold-champagne);
+      color: var(--navy-deep);
+    }
+
+    .yesno-pill:has(input:focus-visible) {
+      outline: 2px solid var(--gold-primary);
+      outline-offset: 2px;
+    }
+
+    .gdpr-box {
+      background: rgba(11, 18, 32, 0.65);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .privacy-note {
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .persona-fields {
+      display: none;
+    }
+
+    .persona-fields.active {
+      display: block;
+    }
+
+    .submit-fallback {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--text-body);
+      font-size: 0.92rem;
+    }
+
+    .submit-fallback.visible {
+      display: block;
+    }
+
+    /* =========================================================================
+       CONFIRMATION SCREEN
+       ========================================================================= */
+    .confirm-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .confirm-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--gold-primary);
+      background: rgba(229, 184, 91, 0.14);
+      color: var(--gold-primary);
+      font-size: 1.85rem;
+      box-shadow: 0 0 24px rgba(229, 184, 91, 0.25);
+    }
+
+    .confirm-details {
+      max-width: 540px;
+      margin: 20px auto 26px;
+      padding: 16px 20px;
+      background: rgba(11, 18, 32, 0.68);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .confirm-details div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .confirm-details div:last-child {
+      border-bottom: none;
+    }
+
+    .confirm-details span:first-child {
+      color: var(--text-muted);
+    }
+
+    .confirm-details span:last-child {
+      color: var(--gold-champagne);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* =========================================================================
+       VIEW ALL SERVICES EXPANDABLE LADDER
+       ========================================================================= */
+    .catalog-toggle-wrap {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .catalog-drawer {
+      display: none;
+      margin-top: 22px;
+      animation: fadeSlideUp 280ms ease forwards;
+    }
+
+    .catalog-drawer.open {
+      display: block;
+    }
+
+    .catalog-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .catalog-item {
+      background: rgba(11, 18, 32, 0.62);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .catalog-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-weight: 600;
+      color: var(--text-body);
+      transition: background-color var(--transition);
+    }
+
+    .catalog-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .catalog-item summary:hover {
+      background: rgba(229, 184, 91, 0.08);
+    }
+
+    .catalog-item-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--text-body);
+    }
+
+    .catalog-item-price {
+      color: var(--gold-primary);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .catalog-item-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--line-subtle);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .catalog-item-body p {
+      margin: 12px 0;
+      color: var(--text-body);
+    }
+
+    /* =========================================================================
+       FOOTER
+       ========================================================================= */
+    .site-footer {
+      margin-top: auto;
+      background: #0B1220;
+      border-top: 1px solid var(--gold-border);
+      padding: 34px 20px 38px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .footer-contact {
+      color: var(--text-body);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .footer-contact strong {
+      color: var(--gold-champagne);
+      font-family: var(--font-serif);
+    }
+
+    .footer-compliance {
+      padding-top: 12px;
+      border-top: 1px solid var(--line-subtle);
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-subtle);
+      font-size: 0.8rem;
+    }
+
+    .hashtag {
+      color: var(--gold-primary);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (MOBILE / WHATSAPP TRAFFIC PRIORITY)
+       ========================================================================= */
+    @media (max-width: 720px) {
+      .header-inner {
+        padding: 10px 14px;
+      }
+
+      .brand-logo,
+      .logo-fallback {
+        width: 42px;
+        height: 42px;
+      }
+
+      .brand-name {
+        font-size: 0.95rem;
+      }
+
+      .brand-sub {
+        font-size: 0.68rem;
+      }
+
+      .main-wrap {
+        padding: 22px 14px 48px;
+      }
+
+      .panel {
+        padding: 22px 16px;
+      }
+
+      .recommended-card {
+        padding: 20px 16px;
+      }
+
+      .progress-step span.step-label {
+        display: none;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .oecd-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .wizard-nav {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .wizard-nav .btn {
+        width: 100%;
+      }
+
+      .cta-buttons .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       STICKY HEADER
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-link" id="brand-home-link" aria-label="A-B-Sy FABER Consulting — Return to start">
+        <!-- Primary Logo Image (place logo.png in the same folder as index.html) -->
+        <img
+          src="/onboarding/logo.png"
+          alt="A-B-Sy FABER Consulting"
+          class="brand-logo"
+          onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
+        >
+        <!-- Fallback: Gold-ring monogram placeholder displayed automatically if logo.png fails to load -->
+        <div id="logo-fallback" class="logo-fallback" role="img" aria-label="A-B-Sy FABER Consulting Monogram">
+          <span>FABER</span>
+        </div>
+
+        <div class="brand-text">
+          <span class="brand-name">A-B-Sy FABER Consulting</span>
+          <span class="brand-sub">Advisory &amp; Due Diligence · #buildandprotect</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="mailto:gold@absyfaberconsulting.de?subject=Advisory%20Inquiry%20%E2%80%94%20A-B-Sy%20FABER%20Consulting" class="btn btn-gold btn-sm">
+          Book Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN APPLICATION SHELL
+       ========================================================================= -->
+  <main class="main-wrap" id="top">
+    <section class="hero">
+      <div class="emblem-accent" aria-hidden="true">
+        <span>✦</span>
+        <span>Service Recommender &amp; Client Onboarding</span>
+        <span>✦</span>
+      </div>
+      <h1>Discreet, Compliance-First Advisory for <span class="gold-highlight">Physical Gold &amp; Cross-Border Trade</span></h1>
+      <p class="hero-sub">
+        Answer three focused questions to identify the exact advisory, due-diligence, or commercial mandate tier suited to your transaction — followed by streamlined OECD &amp; KYC-aligned intake.
+      </p>
+      <div class="hero-meta-bar">
+        <span>✦ AML / KYC &amp; German GwG/AWV</span>
+        <span>✦ OECD Annex II &amp; ICGLR Aligned</span>
+        <span>✦ UN · EU · US OFAC · UK HMT Screening</span>
+      </div>
+    </section>
+
+    <!-- Progress Indicator -->
+    <nav class="progress-wrapper" aria-label="Onboarding progress">
+      <ol class="progress-steps" id="progress-steps">
+        <li class="progress-step active" data-step="1">
+          <div class="step-dot">1</div>
+          <span class="step-label">Profile</span>
+        </li>
+        <li class="progress-step" data-step="2">
+          <div class="step-dot">2</div>
+          <span class="step-label">Challenge</span>
+        </li>
+        <li class="progress-step" data-step="3">
+          <div class="step-dot">3</div>
+          <span class="step-label">Refinement</span>
+        </li>
+        <li class="progress-step" data-step="4">
+          <div class="step-dot">4</div>
+          <span class="step-label">Recommendation</span>
+        </li>
+        <li class="progress-step" data-step="5">
+          <div class="step-dot">5</div>
+          <span class="step-label">Onboarding</span>
+        </li>
+      </ol>
+      <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </nav>
+
+    <!-- Main Interactive Card -->
+    <div class="panel">
+
+      <!-- =====================================================================
+           STEP 1: WHO ARE YOU?
+           ===================================================================== -->
+      <section class="screen active" id="screen-1" aria-labelledby="step1-heading">
+        <div class="step-kicker">Step 1 of 3</div>
+        <h2 class="step-title" id="step1-heading">Who are you?</h2>
+        <p class="step-desc">Select the profile that best reflects your role or organization. Both your service options and onboarding disclosures adapt automatically.</p>
+
+        <div class="option-grid" id="persona-options" role="radiogroup" aria-labelledby="step1-heading">
+          <label class="option-card">
+            <input type="radio" name="persona" value="buyer">
+            <span class="option-indicator" aria-hidden="true"></span>
+            <span class="option-content">
+              <span class="option-title">Gold buyer / trading company</span>
+              <span class="option-sub">Evaluating physical gold offers, verifying sellers, or building a compliant African sourcing corridor.</span>
+            </span>
+          </label>
+
+          <label class="option-card">
+            <input type="radio" name="persona" value="family_office">
+            <span class="option-indicator" aria-hidden="true"></span>
+            <span class="option-content">
+              <span class="option-title">Family office / investor</span>
+              <span class="option-sub">Principal capital protection, counterparty integrity checks, and structured bullion/doré acquisition oversight.</span>
+            </span>
+          </label>
+
+          <label class="option-card">
+            <input type="radio" name="persona" value="producer">
+            <span class="option-indicator" aria-hidden="true"></span>
+            <span class="option-content">
+              <span class="option-title">Producer, cooperative, refinery, or testing facility</span>
+              <span class="option-sub">Seeking exclusive European commercial representation, industrial/process optimization, or forensic verification.</span>
+            </span>
+          </label>
+
+          <label class="option-card">
+            <input type="radio" name="persona" value="industrial">
+            <span class="option-indicator" aria-hidden="true"></span>
+            <span class="option-content">
+              <span class="option-title">Industrial company / manufacturer / project developer</span>
+              <span class="option-sub">B2B market acquisition, German Mittelstand sales execution, cost-reduction engineering, or corporate counterparty vetting.</span>
+            </span>
+          </label>
+
+          <label class="option-card">
+            <input type="radio" name="persona" value="institutional">
+            <span class="option-indicator" aria-hidden="true"></span>
+            <span class="option-content">
+              <span class="option-title">Institutional buyer (bank-grade compliance needs)</span>
+              <span class="option-sub">Multi-jurisdictional corporate forensics, board-ready due diligence, threat intelligence, and physical site verification.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="inline-alert" id="err-step-1" role="alert">Please select your profile to continue.</div>
+
+        <div class="wizard-nav">
+          <span></span>
+          <button type="button" class="btn btn-gold" id="btn-step1-next">Continue to Step 2 →</button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           STEP 2: WHAT CHALLENGE ARE YOU FACING RIGHT NOW?
+           ===================================================================== -->
+      <section class="screen" id="screen-2" aria-labelledby="step2-heading">
+        <div class="step-kicker">Step 2 of 3</div>
+        <h2 class="step-title" id="step2-heading">What challenge are you facing right now?</h2>
+        <p class="step-desc" id="step2-desc">Select the single priority that requires immediate advisory clarity.</p>
+
+        <!-- Populated dynamically based on Step 1 persona -->
+        <div class="option-grid" id="challenge-options" role="radiogroup" aria-labelledby="step2-heading"></div>
+
+        <div class="inline-alert" id="err-step-2" role="alert">Please select the challenge that best matches your current situation.</div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-ghost" id="btn-step2-back">← Back</button>
+          <button type="button" class="btn btn-gold" id="btn-step2-next">Continue to Step 3 →</button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           STEP 3: OPTIONAL REFINEMENT
+           ===================================================================== -->
+      <section class="screen" id="screen-3" aria-labelledby="step3-heading">
+        <div class="step-kicker">Step 3 of 3 · Optional</div>
+        <h2 class="step-title" id="step3-heading">Any operational constraints or add-on needs?</h2>
+        <p class="step-desc">Check any that apply, or skip directly to your tailored recommendation.</p>
+
+        <div class="option-grid" id="refinement-options">
+          <label class="option-card">
+            <input type="checkbox" name="refinement" value="urgent" id="ref-urgent">
+            <span class="option-indicator checkbox-shape" aria-hidden="true"></span>
+            <span class="option-content">
+              <span class="option-title">Urgent (need results within 24–48 hours)</span>
+              <span class="option-sub">Flags priority scheduling and surfaces rush-processing options on your recommendation.</span>
+            </span>
+          </label>
+
+          <label class="option-card">
+            <input type="checkbox" name="refinement" value="budget" id="ref-budget">
+            <span class="option-indicator checkbox-shape" aria-hidden="true"></span>
+            <span class="option-content">
+              <span class="option-title">Budget-conscious screening only</span>
+              <span class="option-sub">Where multiple tiers fit your scenario, prioritizes the most cost-efficient entry tier first.</span>
+            </span>
+          </label>
+
+          <label class="option-card">
+            <input type="checkbox" name="refinement" value="extra_passports" id="ref-passports">
+            <span class="option-indicator checkbox-shape" aria-hidden="true"></span>
+            <span class="option-content">
+              <span class="option-title">Additional individual passport verifications needed</span>
+              <span class="option-sub">Includes à-la-carte individual / passport screening tiers and volume-discount pricing.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-ghost" id="btn-step3-back">← Back</button>
+          <button type="button" class="btn btn-gold" id="btn-step3-next">View My Recommendation →</button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 4: RESULTS SCREEN
+           ===================================================================== -->
+      <section class="screen" id="screen-4" aria-labelledby="results-heading">
+        <div class="step-kicker">Your Tailored Advisory Match</div>
+        <h2 class="step-title" id="results-heading">Recommended Engagement</h2>
+
+        <!-- Primary Recommended Tier Card (populated via JS) -->
+        <div id="primary-recommendation-mount"></div>
+
+        <!-- Conditional Rush Add-Ons (populated if urgent checked) -->
+        <div id="rush-addons-mount"></div>
+
+        <!-- Conditional Extra Passport Verifications (populated if extra_passports checked) -->
+        <div id="passport-addons-mount"></div>
+
+        <!-- Complementary Next-Step Services -->
+        <h3 class="section-label">Complementary Next-Step Services</h3>
+        <div class="complementary-grid" id="complementary-mount"></div>
+
+        <!-- CTA Block -->
+        <div class="cta-block">
+          <h3>Ready to #buildandprotect?</h3>
+          <p>Proceed to our confidential, OECD &amp; KYC-aligned onboarding intake, or reach our desk directly for immediate scheduling.</p>
+          <div class="cta-buttons">
+            <button type="button" class="btn btn-gold" id="btn-go-onboarding">Request Onboarding / Book This Service →</button>
+            <a href="mailto:gold@absyfaberconsulting.de" class="btn btn-outline" id="cta-email-link">Email Us</a>
+            <a href="https://wa.me/4915218486040" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="cta-whatsapp-link">WhatsApp / Phone (+49 1521 8486040)</a>
+          </div>
+        </div>
+
+        <!-- Mandatory Pricing & Engagement Small Print -->
+        <div class="small-print-box">
+          All prices net in EUR. German clients: 19% VAT applies. EU B2B with valid VAT ID and non-EU clients: reverse charge / net. Payment 100% in advance for Tiers 1–6 (Stripe or SEPA/SWIFT; 48 h ahead for Tiers 3–6). Tiers 7–8: 100% on engagement confirmation (50/50 split possible above €10,000). Sessions via Google Meet with cameras enabled; rescheduling free with ≥24 h notice.
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-ghost" id="btn-results-back">← Adjust Answers</button>
+          <button type="button" class="btn btn-gold" id="btn-results-onboard-bottom">Proceed to Onboarding →</button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 5: OECD / KYC-ALIGNED ONBOARDING FORM
+           ===================================================================== -->
+      <section class="screen" id="screen-5" aria-labelledby="onboarding-heading">
+        <div class="step-kicker">Confidential Client Intake</div>
+        <h2 class="step-title" id="onboarding-heading">Request Onboarding / Book This Service</h2>
+        <p class="step-desc">Complete the intake below to initiate compliance pre-screening and engagement confirmation.</p>
+
+        <!-- Active Selection Summary -->
+        <div class="selected-summary-bar" id="onboarding-summary-bar">
+          <div>
+            <div class="summary-tier" id="summary-tier-name"></div>
+            <div class="summary-meta" id="summary-meta-line"></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-change-tier">Change Selection</button>
+        </div>
+
+        <!-- Mandatory Document Security Notice -->
+        <div class="security-notice" role="note">
+          <strong>Security Notice:</strong> Please do NOT send passport copies, identity documents, or sensitive KYC files through this form. Document verification takes place through a secure channel after initial contact.
+        </div>
+
+        <form id="onboarding-form" novalidate>
+          <!-- Hidden Honeypot Field (Spam Protection — must remain empty) -->
+          <div style="display:none;" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <!-- B. COMMON FIELDS (ALL PERSONAS) -->
+          <div class="form-section">
+            <h3 class="form-section-title">1. Contact &amp; Principal Identification</h3>
+            <p class="form-section-note">Required for all onboarding inquiries in accordance with German GwG and AML/KYC standards.</p>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="fullName">Full name <span class="req-star">*</span></label>
+                <input class="field-input" type="text" id="fullName" name="fullName" required autocomplete="name" placeholder="e.g. Dr. Elena Weber">
+                <span class="field-error" id="err-fullName">Please enter your full name.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="role">Role / capacity in the transaction <span class="req-star">*</span></label>
+                <select class="field-select" id="role" name="role" required>
+                  <option value="">Select your capacity…</option>
+                  <option value="Principal">Principal</option>
+                  <option value="Buyer">Buyer</option>
+                  <option value="Seller representative">Seller representative</option>
+                  <option value="Mandate">Mandate</option>
+                  <option value="Facilitator">Facilitator</option>
+                  <option value="Compliance officer">Compliance officer</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="field-error" id="err-role">Please select your role or capacity.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="email">Business email address <span class="req-star">*</span></label>
+                <input class="field-input" type="email" id="email" name="email" required autocomplete="email" placeholder="name@company.com">
+                <span class="field-error" id="err-email">Please enter a valid business email address.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="phone">Phone / WhatsApp number <span class="req-star">*</span></label>
+                <input class="field-input" type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+49 … (include country code)">
+                <span class="field-error" id="err-phone">Please enter your phone or WhatsApp number.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="company">Company or entity name (or "private individual") <span class="req-star">*</span></label>
+                <input class="field-input" type="text" id="company" name="company" required autocomplete="organization" placeholder="Company GmbH or Private individual">
+                <span class="field-error" id="err-company">Please enter your company/entity name or "private individual".</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="country">Country of residence / company registration <span class="req-star">*</span></label>
+                <input class="field-input" type="text" id="country" name="country" required autocomplete="country-name" placeholder="e.g. Germany / Switzerland / UAE">
+                <span class="field-error" id="err-country">Please enter your country of residence or registration.</span>
+              </div>
+
+              <div class="field-group full-width">
+                <span class="field-label">PEP (Politically Exposed Person) self-declaration <span class="req-star">*</span></span>
+                <div class="choice-stack" role="radiogroup" aria-label="PEP self-declaration">
+                  <label class="choice-item">
+                    <input type="radio" name="pep" value="I am a Politically Exposed Person">
+                    <span>I am a Politically Exposed Person</span>
+                  </label>
+                  <label class="choice-item">
+                    <input type="radio" name="pep" value="I am not a PEP">
+                    <span>I am not a PEP</span>
+                  </label>
+                  <label class="choice-item">
+                    <input type="radio" name="pep" value="I prefer to discuss this privately">
+                    <span>I prefer to discuss this privately</span>
+                  </label>
+                </div>
+                <span class="field-error" id="err-pep">Please select one PEP declaration option.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- C1. CONDITIONAL: GOLD BUYER / TRADING COMPANY & FAMILY OFFICE / INVESTOR -->
+          <div class="form-section persona-fields" id="fields-buyer">
+            <h3 class="form-section-title">2. Transaction Profile &amp; Compliance Declarations</h3>
+            <p class="form-section-note">Standard pre-engagement disclosures for physical gold buyers, trading firms, and family offices.</p>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="transactionStage">Intended transaction stage <span class="req-star">*</span></label>
+                <select class="field-select" id="transactionStage" name="transactionStage">
+                  <option value="">Select current stage…</option>
+                  <option value="Researching">Researching</option>
+                  <option value="Live offer received">Live offer received</option>
+                  <option value="Negotiating">Negotiating</option>
+                  <option value="Ready to contract">Ready to contract</option>
+                </select>
+                <span class="field-error" id="err-transactionStage">Please select your intended transaction stage.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="approxVolume">Approximate transaction interest <span class="optional-tag">(optional)</span></label>
+                <select class="field-select" id="approxVolume" name="approxVolume">
+                  <option value="">Prefer not to specify</option>
+                  <option value="<50 kg">&lt;50 kg</option>
+                  <option value="50–100 kg">50–100 kg</option>
+                  <option value="100+ kg">100+ kg</option>
+                  <option value="Advisory only">Advisory only</option>
+                </select>
+              </div>
+
+              <div class="field-group full-width">
+                <div class="choice-stack">
+                  <label class="choice-item">
+                    <input type="checkbox" id="sanctionsDeclaration" name="sanctionsDeclaration">
+                    <span>Neither I, my company, nor any of its beneficial owners is subject to UN, EU, US OFAC, or UK HMT sanctions. <span class="req-star">*</span></span>
+                  </label>
+                  <span class="field-error" id="err-sanctionsDeclaration">Sanctions compliance confirmation is required to proceed.</span>
+
+                  <label class="choice-item">
+                    <input type="checkbox" id="fundsDeclaration" name="fundsDeclaration">
+                    <span>I confirm that all funds intended for advisory fees or any prospective gold transaction originate from lawful, verifiable sources in compliance with applicable AML/KYC regulations. <span class="req-star">*</span></span>
+                  </label>
+                  <span class="field-error" id="err-fundsDeclaration">Lawful origin of funds confirmation is required to proceed.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- C2. CONDITIONAL: PRODUCER, COOPERATIVE, REFINERY, OR TESTING FACILITY -->
+          <div class="form-section persona-fields" id="fields-producer">
+            <h3 class="form-section-title">2. Production Profile &amp; OECD Supply Chain Transparency</h3>
+            <p class="form-section-note">Structured baseline aligned with the OECD Due Diligence Guidance for Responsible Supply Chains of Minerals from Conflict-Affected and High-Risk Areas and the ICGLR Regional Certification Mechanism.</p>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="productionSiteRegion">Production site country / region <span class="req-star">*</span></label>
+                <input class="field-input" type="text" id="productionSiteRegion" name="productionSiteRegion" placeholder="e.g. Ghana (Ashanti) / Tanzania (Geita)">
+                <span class="field-error" id="err-productionSiteRegion">Please specify your production site country and region.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="annualProduction">Rough annual production volume <span class="optional-tag">(optional)</span></label>
+                <select class="field-select" id="annualProduction" name="annualProduction">
+                  <option value="">Prefer not to specify</option>
+                  <option value="<50 kg / year">&lt;50 kg / year</option>
+                  <option value="50–250 kg / year">50–250 kg / year</option>
+                  <option value="250–1,000 kg / year">250–1,000 kg / year</option>
+                  <option value="1,000+ kg / year">1,000+ kg / year</option>
+                  <option value="Refinery / testing facility (N/A)">Refinery / testing facility (N/A)</option>
+                </select>
+              </div>
+
+              <div class="field-group full-width">
+                <span class="field-label">Licence / permit status <span class="req-star">*</span> <span class="optional-tag">(select all that apply)</span></span>
+                <div class="choice-wrap" id="licences-group">
+                  <label class="choice-item"><input type="checkbox" name="licencesHeld" value="Mining licence"><span>Mining licence</span></label>
+                  <label class="choice-item"><input type="checkbox" name="licencesHeld" value="Export licence"><span>Export licence</span></label>
+                  <label class="choice-item"><input type="checkbox" name="licencesHeld" value="ICGLR certificate"><span>ICGLR certificate</span></label>
+                  <label class="choice-item"><input type="checkbox" name="licencesHeld" value="Refinery/testing permit"><span>Refinery / testing permit</span></label>
+                  <label class="choice-item"><input type="checkbox" name="licencesHeld" value="None yet"><span>None yet</span></label>
+                </div>
+                <span class="field-error" id="err-licencesHeld">Please select at least one licence/permit status option.</span>
+              </div>
+
+              <div class="field-group full-width">
+                <span class="field-label">Supply Chain Transparency — OECD Annex II Self-Declaration <span class="req-star">*</span></span>
+                <p class="form-section-note" style="margin-bottom:6px;">
+                  Per OECD Due Diligence Guidance, please indicate whether any of the following factors are currently known to be present at your site or in your immediate supply chain. Selecting "Yes" initiates a constructive review of compliance readiness and mitigation pathways.
+                </p>
+
+                <div class="oecd-block">
+                  <div class="oecd-row">
+                    <span class="oecd-question">1. Presence of non-state armed groups or public/private security forces at or near the site</span>
+                    <div class="yesno-pills" role="radiogroup" aria-label="OECD Annex II Armed Groups">
+                      <label class="yesno-pill"><input type="radio" name="oecdArmedGroups" value="No"><span>No</span></label>
+                      <label class="yesno-pill"><input type="radio" name="oecdArmedGroups" value="Yes"><span>Yes</span></label>
+                    </div>
+                  </div>
+
+                  <div class="oecd-row">
+                    <span class="oecd-question">2. Any known presence or risk of child labour in extraction, processing, or transport</span>
+                    <div class="yesno-pills" role="radiogroup" aria-label="OECD Annex II Child Labour">
+                      <label class="yesno-pill"><input type="radio" name="oecdChildLabour" value="No"><span>No</span></label>
+                      <label class="yesno-pill"><input type="radio" name="oecdChildLabour" value="Yes"><span>Yes</span></label>
+                    </div>
+                  </div>
+
+                  <div class="oecd-row">
+                    <span class="oecd-question">3. Any known presence or risk of forced or compulsory labour in operations</span>
+                    <div class="yesno-pills" role="radiogroup" aria-label="OECD Annex II Forced Labour">
+                      <label class="yesno-pill"><input type="radio" name="oecdForcedLabour" value="No"><span>No</span></label>
+                      <label class="yesno-pill"><input type="radio" name="oecdForcedLabour" value="Yes"><span>Yes</span></label>
+                    </div>
+                  </div>
+
+                  <div class="oecd-row">
+                    <span class="oecd-question">4. Any known irregularities, bribery, or misrepresentation in licensing, taxes, or royalties</span>
+                    <div class="yesno-pills" role="radiogroup" aria-label="OECD Annex II Bribery">
+                      <label class="yesno-pill"><input type="radio" name="oecdBribery" value="No"><span>No</span></label>
+                      <label class="yesno-pill"><input type="radio" name="oecdBribery" value="Yes"><span>Yes</span></label>
+                    </div>
+                  </div>
+
+                  <div class="oecd-row">
+                    <span class="oecd-question">5. Any known use of uncertified export routes, smuggling, or illicit transit channels</span>
+                    <div class="yesno-pills" role="radiogroup" aria-label="OECD Annex II Smuggling">
+                      <label class="yesno-pill"><input type="radio" name="oecdSmuggling" value="No"><span>No</span></label>
+                      <label class="yesno-pill"><input type="radio" name="oecdSmuggling" value="Yes"><span>Yes</span></label>
+                    </div>
+                  </div>
+                </div>
+                <span class="field-error" id="err-oecd">Please answer Yes or No for all five OECD Annex II transparency items.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- C3. CONDITIONAL: INDUSTRIAL COMPANY / PROJECT DEVELOPER -->
+          <div class="form-section persona-fields" id="fields-industrial">
+            <h3 class="form-section-title">2. Industrial Project &amp; Market Acquisition Details</h3>
+            <p class="form-section-note">Helps us prepare German Mittelstand B2B acquisition and engineering/process context before our call.</p>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="industrySector">Industry sector <span class="req-star">*</span></label>
+                <input class="field-input" type="text" id="industrySector" name="industrySector" placeholder="e.g. Mineral processing, Industrial manufacturing, Energy">
+                <span class="field-error" id="err-industrySector">Please specify your industry sector.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="projectCountry">Project country <span class="req-star">*</span></label>
+                <input class="field-input" type="text" id="projectCountry" name="projectCountry" placeholder="e.g. Germany / West Africa / East Africa">
+                <span class="field-error" id="err-projectCountry">Please enter the project country.</span>
+              </div>
+
+              <div class="field-group full-width">
+                <label class="field-label" for="industrialRequestNature">Nature of request <span class="req-star">*</span></label>
+                <select class="field-select" id="industrialRequestNature" name="industrialRequestNature">
+                  <option value="">Select nature of request…</option>
+                  <option value="Market acquisition">Market acquisition</option>
+                  <option value="Cost optimization">Cost optimization</option>
+                  <option value="Project structuring">Project structuring</option>
+                  <option value="Market entry">Market entry</option>
+                </select>
+                <span class="field-error" id="err-industrialRequestNature">Please select the nature of your request.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- C4. CONDITIONAL: INSTITUTIONAL BUYER -->
+          <div class="form-section persona-fields" id="fields-institutional">
+            <h3 class="form-section-title">2. Institutional Governance &amp; Compliance Desk</h3>
+            <p class="form-section-note">Used to align deliverable standards, legal certification requirements, and institutional compliance routing.</p>
+
+            <div class="form-grid">
+              <div class="field-group full-width">
+                <label class="field-label" for="entityJurisdiction">Legal entity name &amp; jurisdiction <span class="req-star">*</span></label>
+                <input class="field-input" type="text" id="entityJurisdiction" name="entityJurisdiction" placeholder="e.g. Example Capital AG — Zurich, Switzerland">
+                <span class="field-error" id="err-entityJurisdiction">Please enter the legal entity name and jurisdiction.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="complianceOfficer">Compliance officer name <span class="req-star">*</span></label>
+                <input class="field-input" type="text" id="complianceOfficer" name="complianceOfficer" placeholder="Full name of compliance lead">
+                <span class="field-error" id="err-complianceOfficer">Please enter the compliance officer's name.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="complianceEmail">Compliance officer email <span class="req-star">*</span></label>
+                <input class="field-input" type="email" id="complianceEmail" name="complianceEmail" placeholder="compliance@institution.com">
+                <span class="field-error" id="err-complianceEmail">Please enter a valid email address for the compliance officer.</span>
+              </div>
+
+              <div class="field-group full-width">
+                <label class="field-label" for="institutionalEngagementReason">Engagement reason <span class="req-star">*</span></label>
+                <select class="field-select" id="institutionalEngagementReason" name="institutionalEngagementReason">
+                  <option value="">Select engagement reason…</option>
+                  <option value="Counterparty onboarding">Counterparty onboarding</option>
+                  <option value="High-value shipment">High-value shipment</option>
+                  <option value="Forensic investigation">Forensic investigation</option>
+                  <option value="Threat intelligence">Threat intelligence</option>
+                  <option value="Physical site verification">Physical site verification</option>
+                </select>
+                <span class="field-error" id="err-institutionalEngagementReason">Please select your engagement reason.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- D. MANDATORY GDPR CONSENT -->
+          <div class="form-section">
+            <h3 class="form-section-title">3. Data Protection &amp; GDPR Consent</h3>
+            <div class="gdpr-box">
+              <label class="choice-item">
+                <input type="checkbox" id="gdprConsent" name="gdprConsent" required>
+                <span>I consent to the processing of my data for onboarding, KYC/AML screening, and communication purposes in accordance with the EU General Data Protection Regulation (GDPR). Data is stored securely and never shared with unauthorized third parties. <span class="req-star">*</span></span>
+              </label>
+              <span class="field-error" id="err-gdprConsent">Explicit GDPR consent is required before submitting your onboarding request.</span>
+              <p class="privacy-note">
+                Controller: A-B-Sy FABER Consulting, Friedhofstraße 13, 63263 Neu-Isenburg, Germany. You may request access, rectification, or erasure of your data at any time. Read our full <a href="https://faberconsulting.onhercules.app/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy (Datenschutzerklärung)</a>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Error / Fallback Block -->
+          <div class="submit-fallback" id="submit-fallback" role="alert">
+            <strong>We could not reach the onboarding server automatically.</strong>
+            <p style="margin:6px 0 12px;">Your details are preserved on this page. You can retry submission or transmit your onboarding inquiry directly via email.</p>
+            <a href="mailto:gold@absyfaberconsulting.de" id="fallback-email-link" class="btn btn-gold btn-sm">Email Us Instead</a>
+          </div>
+
+          <div class="wizard-nav">
+            <button type="button" class="btn btn-ghost" id="btn-form-back">← Back to Recommendation</button>
+            <button type="submit" class="btn btn-gold" id="btn-submit-onboarding">Submit Onboarding Request</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- =====================================================================
+           SCREEN 6: CONFIRMATION SCREEN
+           ===================================================================== -->
+      <section class="screen" id="screen-6" aria-labelledby="confirm-heading">
+        <div class="confirm-box">
+          <div class="confirm-seal" aria-hidden="true">✓</div>
+          <div class="step-kicker">Onboarding Request Logged</div>
+          <h2 class="step-title" id="confirm-heading">Thank you — your onboarding request has been received. We will contact you within 1 business day.</h2>
+          <p class="step-desc" style="max-width:580px; margin:0 auto;">
+            For urgent matters requiring immediate turnaround, reach our advisory desk directly via WhatsApp or email referencing your selected tier below.
+          </p>
+
+          <div class="confirm-details" id="confirm-details"></div>
+
+          <div class="cta-buttons">
+            <a href="https://wa.me/4915218486040" target="_blank" rel="noopener noreferrer" class="btn btn-gold">WhatsApp Desk (+49 1521 8486040)</a>
+            <button type="button" class="btn btn-outline" id="btn-start-over">Start a New Assessment</button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.panel -->
+
+    <!-- =========================================================================
+         EXPANDABLE FULL 10-TIER SERVICE LADDER
+         ========================================================================= -->
+    <div class="catalog-toggle-wrap">
+      <button type="button" class="btn btn-outline" id="btn-toggle-catalog" aria-expanded="false" aria-controls="catalog-drawer">
+        View All Services (Full 10-Tier Ladder &amp; Add-Ons)
+      </button>
+    </div>
+
+    <section class="panel catalog-drawer" id="catalog-drawer" aria-label="Full Service Catalog">
+      <div class="step-kicker">Complete Advisory Architecture</div>
+      <h2 class="step-title" style="margin-bottom:6px;">All 10 Service Tiers, Mandates &amp; À-La-Carte Verifications</h2>
+      <p class="step-desc" style="margin-bottom:14px;">Expand any tier below to inspect scope, pricing, and turnaround — or select a tier directly for onboarding.</p>
+      <div class="catalog-list" id="catalog-list-mount"></div>
+
+      <div class="addon-panel" style="margin-top:20px; margin-bottom:0;">
+        <h3>À-La-Carte Individual / Passport Verification &amp; Priority Surcharges</h3>
+        <div class="addon-grid">
+          <div class="addon-chip"><strong>Basic — €55</strong>24 h turnaround</div>
+          <div class="addon-chip"><strong>Standard — €140</strong>24–48 h turnaround</div>
+          <div class="addon-chip"><strong>Enhanced — €320</strong>2–3 days turnaround</div>
+          <div class="addon-chip"><strong>Premium Forensic — €580</strong>3–5 days turnaround</div>
+          <div class="addon-chip"><strong>Corporate Individual — €1,450</strong>5–7 days turnaround</div>
+          <div class="addon-chip"><strong>Enterprise Intel — €2,900</strong>7–10 days turnaround</div>
+          <div class="addon-chip"><strong>Elite Advisory — €5,800</strong>10–14 days turnaround (volume discounts for 10+)</div>
+          <div class="addon-chip"><strong>Priority &amp; Scope Surcharges</strong>Rush &lt;12 h: +€120/doc · Certified legal report: +€350 · Corporate DD rush &lt;48 h: +€2,300–€4,600 · Emergency rush &lt;24 h: +€3,500–€4,600 · Extra subsidiaries: +€580 each · Extended monitoring: €1,150/mo (individual) or €2,300–€4,000/mo (corporate).</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER & LEGAL DISCLAIMER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-contact">
+        <strong>A-B-Sy FABER Consulting</strong> · Friedhofstraße 13, 63263 Neu-Isenburg, Germany ·
+        <a href="mailto:gold@absyfaberconsulting.de">gold@absyfaberconsulting.de</a> ·
+        <a href="https://wa.me/4915218486040" target="_blank" rel="noopener noreferrer">+49 1521 8486040 (Phone/WhatsApp)</a>
+      </div>
+
+      <div class="footer-compliance">
+        <strong>Regulatory &amp; Advisory Disclaimer:</strong> A-B-Sy FABER Consulting provides independent commercial advisory, due-diligence coordination, and risk-control services strictly within the scope of its German trade registration (Gewerbeanmeldung). Nothing presented in this tool or during consultations constitutes legal, tax, or regulated investment advice. All onboarding and advisory engagements operate in strict alignment with AML/KYC standards, the OECD Due Diligence Guidance for Responsible Supply Chains of Minerals from Conflict-Affected and High-Risk Areas, the ICGLR Regional Certification Mechanism, German GwG/AWV, and UN/EU/US OFAC/UK HMT sanctions regimes. We strictly decline any engagement involving unlawful, sanctioned, conflict-mineral, or fraudulent schemes.
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footer-year">2026</span> A-B-Sy FABER Consulting · Neu-Isenburg, Germany</span>
+        <span>
+          <a href="https://faberconsulting.onhercules.app/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy (GDPR)</a> ·
+          <span class="hashtag">#buildandprotect</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       APPLICATION LOGIC (VANILLA JS — ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================= -->
+  <script>
+    "use strict";
+
+    // =========================================================================
+    // CONFIGURATION: Paste your deployed Google Apps Script Web App /exec URL
+    // =========================================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxv4ymo0OaLIr5eaQRHniYpGmtq3mw5R3ADF_7PBHSDFFePghlbOSsaE4Czl5HC3lrByQ/exec";
+
+    // =========================================================================
+    // SERVICE CATALOG DATA (Authoritative 10-Tier Ladder)
+    // =========================================================================
+    const SERVICES = {
+      tier1: {
+        id: "tier1",
+        badge: "Tier 1",
+        name: "Tier 1 — Quick Deal Triage & Red-Flag Reality Check",
+        price: "€50",
+        format: "20-minute live video call (Google Meet)",
+        turnaround: "Rapid scheduling",
+        summary: "Rapid review of one specific gold offer, seller claim, or procedure with a clear Go / Investigate Further / Walk Away verdict.",
+        inclusions: [
+          "20-minute live video call via Google Meet",
+          "Rapid review of one specific gold offer, seller claim, or transaction procedure",
+          "Instant screening against known fraud patterns (unrealistic LBMA discounts, \"fluid\" procedures, paper-only SKR/diplomatic cargo claims, predatory upfront fees)",
+          "Clear Go / Investigate Further / Walk Away verdict",
+          "€50 fully creditable toward a Tier 3 or Tier 4 booking within 14 days"
+        ],
+        complementary: ["tier2", "tier3"],
+        defaultPersona: "buyer"
+      },
+      tier2: {
+        id: "tier2",
+        badge: "Tier 2",
+        name: "Tier 2 — Rapid Counterparty & Identity Check",
+        price: "€190",
+        format: "AML/KYC individual screening + 20-minute debrief call",
+        turnaround: "24–48 h turnaround",
+        summary: "Passport bio-data & MRZ inspection, global PEP/sanctions screening, adverse media scan, and a 20-minute risk briefing call.",
+        inclusions: [
+          "AML/KYC individual screening with 24–48 h turnaround",
+          "Passport bio-data inspection, MRZ checksum validation, and template cross-referencing",
+          "PEP + sanctions screening across UN, EU, US OFAC, and UK HMT regimes",
+          "Adverse media scan on the individual counterparty",
+          "20-minute live risk briefing call"
+        ],
+        complementary: ["tier3", "tier5"],
+        defaultPersona: "buyer"
+      },
+      tier3: {
+        id: "tier3",
+        badge: "Tier 3",
+        name: "Tier 3 — Tactical Deal & Procedure Diagnostic",
+        price: "€275",
+        format: "45-minute strategy call + 1-page written Checklist",
+        turnaround: "Written checklist within 24 h",
+        summary: "Line-by-line procedural stress test, payment/POF security guidance, and export & cost realism check.",
+        inclusions: [
+          "45-minute live strategy call",
+          "1-page written Tactical Action & Red-Flag Checklist delivered within 24 h",
+          "Line-by-line procedural stress test (CIF, escrow, USDT settlement, cash-and-carry)",
+          "Payment and POF security guidance (crypto wallet-draining prevention, escrow vs DLC/SBLC realities)",
+          "Export & cost realism check"
+        ],
+        complementary: ["tier4", "tier5"],
+        defaultPersona: "buyer"
+      },
+      tier4: {
+        id: "tier4",
+        badge: "Tier 4 · Flagship",
+        name: "Tier 4 — \"Learning the Seller's Side\" — Flagship Executive Consultation",
+        price: "€500",
+        format: "90-minute private 1-on-1 intensive session",
+        turnaround: "Scheduled upon booking",
+        summary: "90-minute executive masterclass covering real African seller mechanics, financier constellations, Dubai spread dynamics, and fraud mastery.",
+        inclusions: [
+          "90-minute private 1-on-1 intensive executive session",
+          "Counterparty & seller due-diligence frameworks",
+          "Seller psychology & negotiation discipline",
+          "Transaction architecture & financier constellations (SBLC/DLC vs collateral financiers vs co-seller financiers, doré vs bullion, Dubai spread mechanics)",
+          "Risk, fraud & red-flag mastery",
+          "Licensed frameworks and checklists included"
+        ],
+        complementary: ["tier6", "tier5"],
+        defaultPersona: "buyer"
+      },
+      tier5: {
+        id: "tier5",
+        badge: "Tier 5",
+        name: "Tier 5 — Transaction Security, Cyber Hygiene & Document Integrity Audit",
+        price: "€890",
+        format: "Forensic ID/doc checks, cyber review + 60-min security briefing",
+        turnaround: "3–5 business days",
+        summary: "Pre-SPA, pre-wire, and pre-travel protection combining signatory forensics, deal-room cyber hygiene, and transaction-pack audit.",
+        inclusions: [
+          "Forensic document/ID checks for up to 2 signatories",
+          "Deal-room cyber security review (email spoofing, WhatsApp hygiene, BEC/phishing defense)",
+          "Commercial document integrity review of one full transaction pack",
+          "60-minute live security briefing",
+          "3–5 business days turnaround"
+        ],
+        complementary: ["tier7", "tier6"],
+        defaultPersona: "buyer"
+      },
+      tier6: {
+        id: "tier6",
+        badge: "Tier 6",
+        name: "Tier 6 — Verified Sourcing & Deal-Structuring Blueprint",
+        price: "€1,450",
+        format: "30-day buyer sprint (three 60-min sessions + written Playbook)",
+        turnaround: "30-day structured sprint",
+        summary: "Complete 30-day buyer readiness, supply corridor & landed-cost modeling, supplier prospect qualification, and bespoke playbook.",
+        inclusions: [
+          "Three 60-minute structured sessions over a 30-day buyer sprint",
+          "Session 1: Buyer readiness & compliance alignment",
+          "Session 2: Supply corridor & logistics design with landed-cost modeling",
+          "Session 3: Counterparty qualification for up to 2 supplier prospects",
+          "Includes one standard individual risk screening + baseline corporate pre-check",
+          "Bespoke written Buyer Sourcing & Risk Control Playbook"
+        ],
+        complementary: ["tier7", "tier5"],
+        defaultPersona: "buyer"
+      },
+      tier7: {
+        id: "tier7",
+        badge: "Tier 7",
+        name: "Tier 7 — Corporate Counterparty Integrity Dossier",
+        price: "€4,800 (per target entity)",
+        format: "Written Corporate Risk Summary Report + 60-min debrief",
+        turnaround: "3–5 business days",
+        summary: "Global registry, UBO, sanctions/PEP, multi-jurisdiction litigation/regulatory, financial health, and signatory passport screening.",
+        inclusions: [
+          "Global registry validation and Ultimate Beneficial Owner (UBO) verification",
+          "Sanctions and PEP screening of the corporate entity and officers (UN, EU, US OFAC, UK HMT)",
+          "Litigation and regulatory search across 2–3 jurisdictions",
+          "Financial health assessment & adverse media intelligence",
+          "Passport screening for up to 2 signatories",
+          "Written Corporate Risk Summary Report + 60-minute executive debrief (3–5 business days)"
+        ],
+        complementary: ["tier8", "tier5"],
+        defaultPersona: "institutional"
+      },
+      tier8: {
+        id: "tier8",
+        badge: "Tier 8",
+        name: "Tier 8 — Structural Forensics, Threat Intelligence & Live Transaction Oversight",
+        price: "€9,500",
+        format: "Board-ready Dossier + 30-day Live Risk Oversight Log + two 60-min calls",
+        turnaround: "5–7 business days + 30-day oversight window",
+        summary: "Full Tier 7 scope plus multi-tier offshore mapping, source-of-funds/wealth review, 5+ jurisdiction searches, forensic accounting, and 30-day live deal monitoring.",
+        inclusions: [
+          "Everything included in Tier 7 (Corporate Counterparty Integrity Dossier)",
+          "Multi-tier and offshore ownership structure mapping",
+          "Verified source-of-funds / source-of-wealth review",
+          "Litigation, regulatory & registry searches across 5+ jurisdictions",
+          "Forensic accounting review",
+          "30 days of live transaction oversight with early-warning deviation alerts",
+          "Two 60-minute compliance calls, Board-ready Executive Due Diligence Dossier & Live Risk Oversight Log"
+        ],
+        complementary: ["track10b", "tier7"],
+        defaultPersona: "institutional"
+      },
+      tier9: {
+        id: "tier9",
+        badge: "Tier 9",
+        name: "Tier 9 — Industrial Projects, Process Optimization & Market Acquisition Advisory",
+        price: "€2,500/month (min. 3 months) or €7,500 fixed-scope 6-week sprint",
+        format: "Retainer advisory or 6-week sprint + bi-weekly executive reporting",
+        turnaround: "Ongoing (3-month min.) or 6-week sprint",
+        summary: "German Mittelstand B2B market acquisition, industrial cost-reduction engineering, refinery/testing setup, and investor-grade SOPs.",
+        inclusions: [
+          "B2B market acquisition built on German Mittelstand sales discipline",
+          "Industrial project & process consulting (cost-reduction engineering, CNSL diesel substitution, tailings recovery)",
+          "Testing/refinery administrative setup and cooperative governance & community-aligned structures",
+          "Stakeholder and regulatory coordination",
+          "Investor-grade documentation, SOPs, and bi-weekly executive reporting"
+        ],
+        complementary: ["tier7", "track10a"],
+        defaultPersona: "industrial"
+      },
+      track10a: {
+        id: "track10a",
+        badge: "Track 10A · Sellers & Producers",
+        name: "Track 10A — Exclusive Commercial Mandate (Gold Sellers & Producers)",
+        price: "€2,000/month retainer + LBMA-aligned performance bonus",
+        format: "Exclusive commercial representation + compliance management",
+        turnaround: "Offer acknowledgment within 1 business day; buyer dossiers in 10 business days",
+        summary: "End-to-end European commercial mandate with vetted buyer KYC/sanctions dossiers, protected Buyer Register, and SPA negotiation.",
+        inclusions: [
+          "€2,000/month retainer + LBMA-aligned performance bonus per executed SPA (payable only when actual selling price meets/exceeds agreed threshold, e.g. ≥ 83% of adjusted LBMA price)",
+          "Structured offer process management with acknowledgment within 1 business day",
+          "Buyer KYC and sanctions dossiers delivered within 10 business days",
+          "Protected Buyer Register with strict non-circumvention clauses",
+          "SPA negotiation with 100% final approval retained by the client",
+          "Audit-ready OECD & ICGLR compliance records"
+        ],
+        complementary: ["tier9", "track10b"],
+        defaultPersona: "producer"
+      },
+      track10b: {
+        id: "track10b",
+        badge: "Track 10B · Enterprise",
+        name: "Track 10B — Enterprise Threat Intelligence & Comprehensive Forensic Advisory",
+        price: "€15,000 (Threat Intel) / €25,000–€55,000 (Forensic Advisory)",
+        format: "Dedicated lead analyst, notarized certification, board briefings & site verification",
+        turnaround: "7–10 business days (Threat Intel) / 10–20 business days (Forensic)",
+        summary: "Institutional-grade threat intelligence, dark web & ICIJ/Interpol correlation, forensic accounting audit, and on-ground physical site verification.",
+        inclusions: [
+          "Threat Intelligence Package (€15,000 · 7–10 business days): Everything in Tier 8 plus deep/dark web screening, PEP network link analysis, Interpol/ICIJ correlation, notarized certification, dedicated lead analyst, unlimited follow-ups, and 60 days of active monitoring",
+          "Comprehensive Forensic Advisory (€25,000–€55,000 · 10–20 business days): Full forensic accounting audit, physical site verification (on-ground capacity vs paper claims), integrated local counsel, 90-day monitoring, board briefings, and strategic advisory sessions"
+        ],
+        subpackages: [
+          {
+            title: "Threat Intelligence Package",
+            price: "€15,000 · 7–10 business days",
+            desc: "Everything in Tier 8 plus deep/dark web screening, PEP network link analysis, Interpol/ICIJ correlation, notarized certification, dedicated lead analyst, unlimited follow-ups, and 60 days of active monitoring."
+          },
+          {
+            title: "Comprehensive Forensic Advisory",
+            price: "€25,000–€55,000 · 10–20 business days",
+            desc: "Full forensic accounting audit, physical site verification (on-ground capacity vs paper claims), integrated local counsel, 90-day monitoring, board briefings, and strategic advisory sessions."
+          }
+        ],
+        complementary: ["tier8", "tier7"],
+        defaultPersona: "institutional"
+      }
+    };
+
+    const PERSONA_LABELS = {
+      buyer: "Gold buyer / trading company",
+      family_office: "Family office / investor",
+      producer: "Producer, cooperative, refinery, or testing facility",
+      industrial: "Industrial company / manufacturer / project developer",
+      institutional: "Institutional buyer (bank-grade compliance needs)"
+    };
+
+    // =========================================================================
+    // STEP 2 CHALLENGES & RECOMMENDATION MAPPING
+    // =========================================================================
+    const CHALLENGES = {
+      offer_triage: {
+        id: "offer_triage",
+        label: "I just received a gold offer (SCO, FCO, WhatsApp proposal, \"gold in Dubai free zone\", diplomatic cargo pitch) and need a fast reality check",
+        tier: "tier1",
+        budgetTier: null
+      },
+      identity_check: {
+        id: "identity_check",
+        label: "I'm about to meet/sign with a new contact and need their identity verified",
+        tier: "tier2",
+        budgetTier: null
+      },
+      stalled_negotiation: {
+        id: "stalled_negotiation",
+        label: "My negotiation is stalled or I'm comparing transaction procedures (CIF, escrow, USDT settlement, cash-and-carry)",
+        tier: "tier3",
+        budgetTier: "tier1"
+      },
+      learn_seller: {
+        id: "learn_seller",
+        label: "I keep chasing fake sellers and want to understand how real African producers actually operate",
+        tier: "tier4",
+        budgetTier: "tier3"
+      },
+      pre_spa_security: {
+        id: "pre_spa_security",
+        label: "I'm about to sign an SPA, wire funds, use escrow/crypto settlement, or travel for assay testing",
+        tier: "tier5",
+        budgetTier: "tier3"
+      },
+      sourcing_pipeline: {
+        id: "sourcing_pipeline",
+        label: "I want to build a repeatable, compliant gold sourcing pipeline",
+        tier: "tier6",
+        budgetTier: "tier4"
+      },
+      corporate_onboarding: {
+        id: "corporate_onboarding",
+        label: "I'm onboarding a new corporate supplier, logistics provider, or financier before issuing an LC or wire",
+        tier: "tier7",
+        budgetTier: "tier5"
+      },
+      high_value_deal: {
+        id: "high_value_deal",
+        label: "I'm handling a high-value shipment (50 kg+) or complex cross-border/offshore structure",
+        tier: "tier8",
+        budgetTier: "tier7"
+      },
+      industrial_consulting: {
+        id: "industrial_consulting",
+        label: "I need industrial project consulting or B2B market acquisition",
+        tier: "tier9",
+        budgetTier: null
+      },
+      producer_representation: {
+        id: "producer_representation",
+        label: "I'm a producer/seller and want exclusive European commercial representation",
+        tier: "track10a",
+        budgetTier: null
+      },
+      forensic_threat: {
+        id: "forensic_threat",
+        label: "I need deep forensic investigation, threat intelligence, or physical site verification",
+        tier: "track10b",
+        budgetTier: "tier8"
+      }
+    };
+
+    // Tailored Step 2 challenges per Step 1 persona
+    // Producer strictly skips buyer-centric options and sees ONLY Tier 9, Track 10A, and Track 10B.
+    const PERSONA_CHALLENGES = {
+      buyer: [
+        "offer_triage",
+        "identity_check",
+        "stalled_negotiation",
+        "learn_seller",
+        "pre_spa_security",
+        "sourcing_pipeline",
+        "corporate_onboarding",
+        "high_value_deal",
+        "forensic_threat"
+      ],
+      family_office: [
+        "offer_triage",
+        "identity_check",
+        "stalled_negotiation",
+        "learn_seller",
+        "pre_spa_security",
+        "sourcing_pipeline",
+        "corporate_onboarding",
+        "high_value_deal",
+        "industrial_consulting",
+        "forensic_threat"
+      ],
+      producer: [
+        "producer_representation",
+        "industrial_consulting",
+        "forensic_threat"
+      ],
+      industrial: [
+        "industrial_consulting",
+        "corporate_onboarding",
+        "high_value_deal",
+        "sourcing_pipeline",
+        "pre_spa_security",
+        "identity_check",
+        "forensic_threat"
+      ],
+      institutional: [
+        "forensic_threat",
+        "high_value_deal",
+        "corporate_onboarding",
+        "pre_spa_security",
+        "sourcing_pipeline",
+        "identity_check",
+        "stalled_negotiation"
+      ]
+    };
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      currentStep: 1,
+      persona: "",
+      challenge: "",
+      urgent: false,
+      budget: false,
+      extraPassports: false,
+      recommendedTierId: "",
+      originalTierId: "",
+      budgetDowngraded: false,
+      directCatalogSelection: false
+    };
+
+    // =========================================================================
+    // DOM REFERENCES
+    // =========================================================================
+    const screens = {
+      1: document.getElementById("screen-1"),
+      2: document.getElementById("screen-2"),
+      3: document.getElementById("screen-3"),
+      4: document.getElementById("screen-4"),
+      5: document.getElementById("screen-5"),
+      6: document.getElementById("screen-6")
+    };
+
+    const progressSteps = document.querySelectorAll(".progress-step");
+    const progressBar = document.getElementById("progress-bar");
+    const progressFill = document.getElementById("progress-fill");
+    const challengeOptionsEl = document.getElementById("challenge-options");
+    const step2DescEl = document.getElementById("step2-desc");
+    const onboardingForm = document.getElementById("onboarding-form");
+
+    // =========================================================================
+    // NAVIGATION & PROGRESS INDICATOR
+    // =========================================================================
+    function goToStep(stepNumber) {
+      state.currentStep = stepNumber;
+
+      Object.keys(screens).forEach((key) => {
+        screens[key].classList.toggle("active", Number(key) === stepNumber);
+      });
+
+      const cappedProgress = Math.min(stepNumber, 5);
+      progressSteps.forEach((el) => {
+        const s = Number(el.dataset.step);
+        el.classList.remove("active", "completed");
+        if (stepNumber === 6 || s < cappedProgress) {
+          el.classList.add("completed");
+        } else if (s === cappedProgress) {
+          el.classList.add("active");
+        }
+      });
+
+      const pct = stepNumber === 6 ? 100 : (cappedProgress / 5) * 100;
+      progressFill.style.width = pct + "%";
+      progressBar.setAttribute("aria-valuenow", String(cappedProgress));
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Helper: Sync selected class on custom radio/checkbox cards
+    function bindOptionCardStyles(container) {
+      const inputs = container.querySelectorAll("input[type='radio'], input[type='checkbox']");
+      inputs.forEach((input) => {
+        input.addEventListener("change", () => {
+          if (input.type === "radio") {
+            container.querySelectorAll(".option-card").forEach((c) => c.classList.remove("selected"));
+          }
+          const card = input.closest(".option-card");
+          if (card) {
+            card.classList.toggle("selected", input.checked);
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // STEP 1 & STEP 2 RENDERING
+    // =========================================================================
+    bindOptionCardStyles(document.getElementById("persona-options"));
+    bindOptionCardStyles(document.getElementById("refinement-options"));
+
+    function renderStep2Challenges() {
+      const allowedIds = PERSONA_CHALLENGES[state.persona] || Object.keys(CHALLENGES);
+
+      if (state.persona === "producer") {
+        step2DescEl.textContent = "Showing mandates and advisory services tailored specifically for producers, cooperatives, refineries, and testing facilities.";
+      } else {
+        step2DescEl.textContent = "Select the single priority that requires immediate advisory clarity for your profile.";
+      }
+
+      if (!allowedIds.includes(state.challenge)) {
+        state.challenge = "";
+      }
+
+      challengeOptionsEl.innerHTML = allowedIds.map((id) => {
+        const item = CHALLENGES[id];
+        const isChecked = state.challenge === id;
+        return `
+          <label class="option-card ${isChecked ? "selected" : ""}">
+            <input type="radio" name="challenge" value="${item.id}" ${isChecked ? "checked" : ""}>
+            <span class="option-indicator" aria-hidden="true"></span>
+            <span class="option-content">
+              <span class="option-title">${escapeHtml(item.label)}</span>
+            </span>
+          </label>
+        `;
+      }).join("");
+
+      bindOptionCardStyles(challengeOptionsEl);
+      challengeOptionsEl.querySelectorAll("input[name='challenge']").forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          state.challenge = e.target.value;
+          document.getElementById("err-step-2").classList.remove("visible");
+        });
+      });
+    }
+
+    // =========================================================================
+    // RECOMMENDATION ENGINE
+    // =========================================================================
+    function computeRecommendation() {
+      state.directCatalogSelection = false;
+      const challengeObj = CHALLENGES[state.challenge];
+      if (!challengeObj) return;
+
+      let chosenTier = challengeObj.tier;
+      state.originalTierId = chosenTier;
+      state.budgetDowngraded = false;
+
+      if (state.budget && challengeObj.budgetTier) {
+        chosenTier = challengeObj.budgetTier;
+        state.budgetDowngraded = true;
+      }
+
+      state.recommendedTierId = chosenTier;
+    }
+
+    function renderResultsScreen() {
+      const service = SERVICES[state.recommendedTierId];
+      if (!service) return;
+
+      const personaLabel = PERSONA_LABELS[state.persona] || "Client";
+      const challengeLabel = CHALLENGES[state.challenge] ? CHALLENGES[state.challenge].label : "Direct catalog selection";
+
+      let whyText = `Matched to your profile as a <strong>${escapeHtml(personaLabel)}</strong>`;
+      if (!state.directCatalogSelection && CHALLENGES[state.challenge]) {
+        whyText += ` addressing: <em>“${escapeHtml(challengeLabel)}”</em>.`;
+      } else {
+        whyText += ` via direct selection from our 10-tier service ladder.`;
+      }
+
+      if (state.budgetDowngraded) {
+        const fullService = SERVICES[state.originalTierId];
+        whyText += ` Because you selected <strong>Budget-conscious screening only</strong>, we prioritized this lower-priced entry tier first; you can seamlessly escalate to <strong>${escapeHtml(fullService.name)} (${escapeHtml(fullService.price)})</strong> below if deeper coverage is required.`;
+      } else if (state.budget && service.id === "tier9") {
+        whyText += ` For budget predictability, we recommend the <strong>€7,500 fixed-scope 6-week sprint</strong> option.`;
+      }
+
+      const subpackagesHtml = service.subpackages ? `
+        <div class="subpackage-grid">
+          ${service.subpackages.map((sp) => `
+            <div class="subpackage-box">
+              <h4>${escapeHtml(sp.title)}</h4>
+              <div class="subpackage-price">${escapeHtml(sp.price)}</div>
+              <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">${escapeHtml(sp.desc)}</p>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      document.getElementById("primary-recommendation-mount").innerHTML = `
+        <article class="recommended-card">
+          <div class="rec-badge-row">
+            <span class="badge-gold">✦ Primary Recommendation · ${escapeHtml(service.badge)}</span>
+            ${state.urgent ? `<span class="badge-gold">⚡ Priority / Urgent Requested</span>` : ""}
+          </div>
+          <div class="rec-header">
+            <h3 class="rec-title">${escapeHtml(service.name)}</h3>
+            <div class="rec-price">${escapeHtml(service.price)}</div>
+          </div>
+          <div class="meta-pills">
+            <span class="meta-pill"><strong>Format:</strong> ${escapeHtml(service.format)}</span>
+            <span class="meta-pill"><strong>Turnaround:</strong> ${escapeHtml(service.turnaround)}</span>
+          </div>
+          <div class="rec-why">
+            <strong>Why this was recommended:</strong> ${whyText}
+          </div>
+          <h4 class="inclusions-heading">Scope &amp; Deliverables Included</h4>
+          <ul class="inclusions-list">
+            ${service.inclusions.map((inc) => `<li>${escapeHtml(inc)}</li>`).join("")}
+          </ul>
+          ${subpackagesHtml}
+        </article>
+      `;
+
+      const rushMount = document.getElementById("rush-addons-mount");
+      if (state.urgent) {
+        rushMount.innerHTML = `
+          <div class="addon-panel">
+            <h3>⚡ Urgent Turnaround &amp; Rush-Processing Options (24–48 h Priority)</h3>
+            <p style="margin:0; font-size:0.89rem; color:var(--text-muted);">
+              Because you flagged urgency, the following expedited processing surcharges are available upon engagement confirmation:
+            </p>
+            <div class="addon-grid">
+              <div class="addon-chip"><strong>Document / ID Rush (&lt;12 h)</strong>+€120 per document</div>
+              <div class="addon-chip"><strong>Corporate DD Rush (&lt;48 h)</strong>+€2,300–€4,600</div>
+              <div class="addon-chip"><strong>Emergency Rush (&lt;24 h)</strong>+€3,500–€4,600</div>
+              <div class="addon-chip"><strong>Certified Legal Report</strong>+€350 (optional formalization)</div>
+            </div>
+          </div>
+        `;
+      } else {
+        rushMount.innerHTML = "";
+      }
+
+      const passportMount = document.getElementById("passport-addons-mount");
+      if (state.extraPassports) {
+        passportMount.innerHTML = `
+          <div class="addon-panel">
+            <h3>✦ À-La-Carte Individual &amp; Passport Verification Add-Ons</h3>
+            <p style="margin:0; font-size:0.89rem; color:var(--text-muted);">
+              Add standalone signatory or counterparty checks to any engagement. Volume discounts apply for 10+ verifications.
+            </p>
+            <div class="addon-grid">
+              <div class="addon-chip"><strong>Basic — €55</strong>24 h turnaround</div>
+              <div class="addon-chip"><strong>Standard — €140</strong>24–48 h turnaround</div>
+              <div class="addon-chip"><strong>Enhanced — €320</strong>2–3 days turnaround</div>
+              <div class="addon-chip"><strong>Premium Forensic — €580</strong>3–5 days turnaround</div>
+              <div class="addon-chip"><strong>Corporate Individual — €1,450</strong>5–7 days turnaround</div>
+              <div class="addon-chip"><strong>Enterprise Intel — €2,900</strong>7–10 days turnaround</div>
+              <div class="addon-chip"><strong>Elite Advisory — €5,800</strong>10–14 days turnaround</div>
+            </div>
+          </div>
+        `;
+      } else {
+        passportMount.innerHTML = "";
+      }
+
+      const compIds = [];
+      if (state.budgetDowngraded && state.originalTierId !== service.id) {
+        compIds.push(state.originalTierId);
+      }
+      (service.complementary || []).forEach((cid) => {
+        if (cid !== service.id && !compIds.includes(cid) && compIds.length < 2) {
+          if (state.persona === "producer" && !["tier9", "track10a", "track10b"].includes(cid)) {
+            return;
+          }
+          compIds.push(cid);
+        }
+      });
+
+      document.getElementById("complementary-mount").innerHTML = compIds.map((cid) => {
+        const comp = SERVICES[cid];
+        return `
+          <div class="comp-card">
+            <div>
+              <h4>${escapeHtml(comp.name)}</h4>
+              <div class="comp-price">${escapeHtml(comp.price)}</div>
+              <p class="comp-desc">${escapeHtml(comp.summary)}</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-outline btn-sm" data-switch-tier="${comp.id}">
+                Select This Tier Instead
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-switch-tier]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.recommendedTierId = btn.dataset.switchTier;
+          state.budgetDowngraded = false;
+          renderResultsScreen();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      const mailSubject = encodeURIComponent(`Advisory Inquiry: ${service.name}`);
+      const mailBody = encodeURIComponent(
+        `Hello A-B-Sy FABER Consulting,\n\nI completed the online service recommender and would like to discuss:\n- Recommended Service: ${service.name} (${service.price})\n- Profile: ${personaLabel}\n- Urgent (24-48h): ${state.urgent ? "Yes" : "No"}\n\nPlease advise on next steps.`
+      );
+      document.getElementById("cta-email-link").href = `mailto:gold@absyfaberconsulting.de?subject=${mailSubject}&body=${mailBody}`;
+
+      const waText = encodeURIComponent(`Hello A-B-Sy FABER Consulting, I am inquiring about ${service.name} (${service.price}). Profile: ${personaLabel}.`);
+      document.getElementById("cta-whatsapp-link").href = `https://wa.me/4915218486040?text=${waText}`;
+    }
+
+    // =========================================================================
+    // ONBOARDING FORM SETUP (PERSONA-CONDITIONAL FIELDS)
+    // =========================================================================
+    function prepareOnboardingScreen() {
+      const service = SERVICES[state.recommendedTierId] || SERVICES.tier1;
+      const personaLabel = PERSONA_LABELS[state.persona] || PERSONA_LABELS.buyer;
+
+      document.getElementById("summary-tier-name").textContent = `${service.name} — ${service.price}`;
+      document.getElementById("summary-meta-line").textContent =
+        `Profile: ${personaLabel}` + (state.urgent ? " · Priority / Urgent (24–48 h)" : "");
+
+      document.querySelectorAll(".persona-fields").forEach((sec) => sec.classList.remove("active"));
+
+      if (state.persona === "buyer" || state.persona === "family_office") {
+        document.getElementById("fields-buyer").classList.add("active");
+      } else if (state.persona === "producer") {
+        document.getElementById("fields-producer").classList.add("active");
+      } else if (state.persona === "industrial") {
+        document.getElementById("fields-industrial").classList.add("active");
+      } else if (state.persona === "institutional") {
+        document.getElementById("fields-institutional").classList.add("active");
+      }
+
+      clearAllFormErrors();
+      document.getElementById("submit-fallback").classList.remove("visible");
+    }
+
+    // =========================================================================
+    // FORM VALIDATION & SUBMISSION
+    // =========================================================================
+    function clearAllFormErrors() {
+      onboardingForm.querySelectorAll(".field-error").forEach((el) => el.classList.remove("visible"));
+      onboardingForm.querySelectorAll(".invalid").forEach((el) => {
+        el.classList.remove("invalid");
+        el.removeAttribute("aria-invalid");
+      });
+    }
+
+    function setFieldError(fieldId, errorId) {
+      const errEl = document.getElementById(errorId);
+      if (errEl) errEl.classList.add("visible");
+      if (fieldId) {
+        const inputEl = document.getElementById(fieldId);
+        if (inputEl) {
+          inputEl.classList.add("invalid");
+          inputEl.setAttribute("aria-invalid", "true");
+        }
+      }
+    }
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim());
+    }
+
+    function getRadioValue(name) {
+      const checked = onboardingForm.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : "";
+    }
+
+    function validateOnboardingForm() {
+      clearAllFormErrors();
+      let firstInvalidEl = null;
+
+      function markError(fieldId, errorId, focusTarget) {
+        setFieldError(fieldId, errorId);
+        if (!firstInvalidEl) {
+          firstInvalidEl = focusTarget || (fieldId ? document.getElementById(fieldId) : document.getElementById(errorId));
+        }
+      }
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const role = document.getElementById("role").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const company = document.getElementById("company").value.trim();
+      const country = document.getElementById("country").value.trim();
+      const pep = getRadioValue("pep");
+
+      if (!fullName) markError("fullName", "err-fullName");
+      if (!role) markError("role", "err-role");
+      if (!email || !isValidEmail(email)) markError("email", "err-email");
+      if (!phone) markError("phone", "err-phone");
+      if (!company) markError("company", "err-company");
+      if (!country) markError("country", "err-country");
+      if (!pep) markError(null, "err-pep", onboardingForm.querySelector("input[name='pep']"));
+
+      if (state.persona === "buyer" || state.persona === "family_office") {
+        if (!document.getElementById("transactionStage").value.trim()) {
+          markError("transactionStage", "err-transactionStage");
+        }
+        if (!document.getElementById("sanctionsDeclaration").checked) {
+          markError("sanctionsDeclaration", "err-sanctionsDeclaration");
+        }
+        if (!document.getElementById("fundsDeclaration").checked) {
+          markError("fundsDeclaration", "err-fundsDeclaration");
+        }
+      } else if (state.persona === "producer") {
+        if (!document.getElementById("productionSiteRegion").value.trim()) {
+          markError("productionSiteRegion", "err-productionSiteRegion");
+        }
+        const checkedLicences = onboardingForm.querySelectorAll("input[name='licencesHeld']:checked");
+        if (checkedLicences.length === 0) {
+          markError(null, "err-licencesHeld", document.getElementById("licences-group"));
+        }
+        const oecdFields = ["oecdArmedGroups", "oecdChildLabour", "oecdForcedLabour", "oecdBribery", "oecdSmuggling"];
+        const missingOecd = oecdFields.some((name) => !getRadioValue(name));
+        if (missingOecd) {
+          markError(null, "err-oecd", onboardingForm.querySelector("input[name='oecdArmedGroups']"));
+        }
+      } else if (state.persona === "industrial") {
+        if (!document.getElementById("industrySector").value.trim()) {
+          markError("industrySector", "err-industrySector");
+        }
+        if (!document.getElementById("projectCountry").value.trim()) {
+          markError("projectCountry", "err-projectCountry");
+        }
+        if (!document.getElementById("industrialRequestNature").value.trim()) {
+          markError("industrialRequestNature", "err-industrialRequestNature");
+        }
+      } else if (state.persona === "institutional") {
+        if (!document.getElementById("entityJurisdiction").value.trim()) {
+          markError("entityJurisdiction", "err-entityJurisdiction");
+        }
+        if (!document.getElementById("complianceOfficer").value.trim()) {
+          markError("complianceOfficer", "err-complianceOfficer");
+        }
+        const compEmail = document.getElementById("complianceEmail").value.trim();
+        if (!compEmail || !isValidEmail(compEmail)) {
+          markError("complianceEmail", "err-complianceEmail");
+        }
+        if (!document.getElementById("institutionalEngagementReason").value.trim()) {
+          markError("institutionalEngagementReason", "err-institutionalEngagementReason");
+        }
+      }
+
+      if (!document.getElementById("gdprConsent").checked) {
+        markError("gdprConsent", "err-gdprConsent");
+      }
+
+      if (firstInvalidEl) {
+        firstInvalidEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (typeof firstInvalidEl.focus === "function") {
+          firstInvalidEl.focus({ preventScroll: true });
+        }
+        return false;
+      }
+
+      return true;
+    }
+
+    function buildSubmissionPayload() {
+      const nowIso = new Date().toISOString();
+      const service = SERVICES[state.recommendedTierId] || SERVICES.tier1;
+      const isBuyerType = state.persona === "buyer" || state.persona === "family_office";
+      const isProducer = state.persona === "producer";
+      const isIndustrial = state.persona === "industrial";
+      const isInstitutional = state.persona === "institutional";
+
+      const licences = Array.from(onboardingForm.querySelectorAll("input[name='licencesHeld']:checked"))
+        .map((cb) => cb.value)
+        .join(", ");
+
+      return {
+        website: document.getElementById("website").value.trim(),
+
+        timestamp: nowIso,
+        persona: PERSONA_LABELS[state.persona] || state.persona,
+        challenge: CHALLENGES[state.challenge] ? CHALLENGES[state.challenge].label : "Direct catalog selection",
+        recommendedTier: service.name,
+        tierPrice: service.price,
+        urgent: state.urgent ? "Yes" : "No",
+
+        fullName: document.getElementById("fullName").value.trim(),
+        role: document.getElementById("role").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        company: document.getElementById("company").value.trim(),
+        country: document.getElementById("country").value.trim(),
+        pep: getRadioValue("pep"),
+
+        transactionStage: isBuyerType ? document.getElementById("transactionStage").value.trim() : "",
+        approxVolume: isBuyerType ? document.getElementById("approxVolume").value.trim() : "",
+        sanctionsDeclaration: isBuyerType && document.getElementById("sanctionsDeclaration").checked ? "Confirmed" : "",
+        fundsDeclaration: isBuyerType && document.getElementById("fundsDeclaration").checked ? "Confirmed" : "",
+
+        productionSiteRegion: isProducer ? document.getElementById("productionSiteRegion").value.trim() : "",
+        licencesHeld: isProducer ? licences : "",
+        annualProduction: isProducer ? document.getElementById("annualProduction").value.trim() : "",
+        oecdArmedGroups: isProducer ? getRadioValue("oecdArmedGroups") : "",
+        oecdChildLabour: isProducer ? getRadioValue("oecdChildLabour") : "",
+        oecdForcedLabour: isProducer ? getRadioValue("oecdForcedLabour") : "",
+        oecdBribery: isProducer ? getRadioValue("oecdBribery") : "",
+        oecdSmuggling: isProducer ? getRadioValue("oecdSmuggling") : "",
+
+        industrySector: isIndustrial ? document.getElementById("industrySector").value.trim() : "",
+        projectCountry: isIndustrial ? document.getElementById("projectCountry").value.trim() : "",
+        requestNature: isIndustrial
+          ? document.getElementById("industrialRequestNature").value.trim()
+          : (isInstitutional ? document.getElementById("institutionalEngagementReason").value.trim() : ""),
+
+        entityJurisdiction: isInstitutional ? document.getElementById("entityJurisdiction").value.trim() : "",
+        complianceOfficer: isInstitutional ? document.getElementById("complianceOfficer").value.trim() : "",
+        complianceEmail: isInstitutional ? document.getElementById("complianceEmail").value.trim() : "",
+
+        gdprConsent: `Consented (${nowIso})`,
+        source: "Website Recommender"
+      };
+    }
+
+    function renderConfirmation(payload) {
+      document.getElementById("confirm-details").innerHTML = `
+        <div><span>Applicant</span><span>${escapeHtml(payload.fullName)}</span></div>
+        <div><span>Entity</span><span>${escapeHtml(payload.company)}</span></div>
+        <div><span>Profile</span><span>${escapeHtml(payload.persona)}</span></div>
+        <div><span>Selected Service</span><span>${escapeHtml(payload.recommendedTier)}</span></div>
+        <div><span>Fee Structure</span><span>${escapeHtml(payload.tierPrice)}</span></div>
+        <div><span>Priority (24–48 h)</span><span>${escapeHtml(payload.urgent)}</span></div>
+        <div><span>Submitted (UTC)</span><span>${escapeHtml(payload.timestamp.replace("T", " ").slice(0, 19))} UTC</span></div>
+      `;
+      goToStep(6);
+    }
+
+    function populateFallbackMailto(payload) {
+      const subject = encodeURIComponent(`Client Onboarding Request — ${payload.recommendedTier}`);
+      const bodyLines = [
+        "A-B-Sy FABER Consulting — Client Onboarding Inquiry",
+        "--------------------------------------------------",
+        `Service: ${payload.recommendedTier} (${payload.tierPrice})`,
+        `Profile: ${payload.persona}`,
+        `Urgent (24-48h): ${payload.urgent}`,
+        `Name: ${payload.fullName}`,
+        `Role: ${payload.role}`,
+        `Email: ${payload.email}`,
+        `Phone/WhatsApp: ${payload.phone}`,
+        `Company/Entity: ${payload.company}`,
+        `Country/Jurisdiction: ${payload.country}`,
+        `PEP Declaration: ${payload.pep}`,
+        `GDPR Consent: ${payload.gdprConsent}`
+      ];
+      document.getElementById("fallback-email-link").href =
+        `mailto:gold@absyfaberconsulting.de?subject=${subject}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+    }
+
+    onboardingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateOnboardingForm()) return;
+
+      const payload = buildSubmissionPayload();
+      const submitBtn = document.getElementById("btn-submit-onboarding");
+      const fallbackBox = document.getElementById("submit-fallback");
+      fallbackBox.classList.remove("visible");
+
+      if (payload.website !== "") {
+        renderConfirmation(payload);
+        return;
+      }
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
+        populateFallbackMailto(payload);
+        fallbackBox.classList.add("visible");
+        fallbackBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting securely…";
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        renderConfirmation(payload);
+      } catch (err) {
+        populateFallbackMailto(payload);
+        fallbackBox.classList.add("visible");
+        fallbackBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Onboarding Request";
+      }
+    });
+
+    // =========================================================================
+    // FULL 10-TIER EXPANDABLE SERVICE CATALOG
+    // =========================================================================
+    function renderFullCatalog() {
+      const orderedIds = [
+        "tier1", "tier2", "tier3", "tier4", "tier5",
+        "tier6", "tier7", "tier8", "tier9", "track10a", "track10b"
+      ];
+
+      document.getElementById("catalog-list-mount").innerHTML = orderedIds.map((id) => {
+        const s = SERVICES[id];
+        return `
+          <details class="catalog-item">
+            <summary>
+              <span class="catalog-item-title">${escapeHtml(s.name)}</span>
+              <span class="catalog-item-price">${escapeHtml(s.price)}</span>
+            </summary>
+            <div class="catalog-item-body">
+              <p><strong>Format:</strong> ${escapeHtml(s.format)} &nbsp;·&nbsp; <strong>Turnaround:</strong> ${escapeHtml(s.turnaround)}</p>
+              <ul class="inclusions-list" style="margin-bottom:14px;">
+                ${s.inclusions.map((inc) => `<li>${escapeHtml(inc)}</li>`).join("")}
+              </ul>
+              <button type="button" class="btn btn-outline btn-sm" data-direct-select="${s.id}">
+                Select &amp; Request Onboarding →
+              </button>
+            </div>
+          </details>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-direct-select]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tierId = btn.dataset.directSelect;
+          const service = SERVICES[tierId];
+          state.recommendedTierId = tierId;
+          state.originalTierId = tierId;
+          state.budgetDowngraded = false;
+          state.directCatalogSelection = true;
+
+          if (!state.persona) {
+            state.persona = service.defaultPersona || "buyer";
+          }
+
+          renderResultsScreen();
+          prepareOnboardingScreen();
+          goToStep(5);
+        });
+      });
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS (WIZARD & CONTROLS)
+    // =========================================================================
+    document.querySelectorAll("input[name='persona']").forEach((radio) => {
+      radio.addEventListener("change", (e) => {
+        state.persona = e.target.value;
+        document.getElementById("err-step-1").classList.remove("visible");
+      });
+    });
+
+    document.getElementById("btn-step1-next").addEventListener("click", () => {
+      if (!state.persona) {
+        document.getElementById("err-step-1").classList.add("visible");
+        return;
+      }
+      renderStep2Challenges();
+      goToStep(2);
+    });
+
+    document.getElementById("btn-step2-back").addEventListener("click", () => goToStep(1));
+
+    document.getElementById("btn-step2-next").addEventListener("click", () => {
+      if (!state.challenge) {
+        document.getElementById("err-step-2").classList.add("visible");
+        return;
+      }
+      goToStep(3);
+    });
+
+    document.getElementById("btn-step3-back").addEventListener("click", () => goToStep(2));
+
+    document.getElementById("btn-step3-next").addEventListener("click", () => {
+      state.urgent = document.getElementById("ref-urgent").checked;
+      state.budget = document.getElementById("ref-budget").checked;
+      state.extraPassports = document.getElementById("ref-passports").checked;
+
+      computeRecommendation();
+      renderResultsScreen();
+      goToStep(4);
+    });
+
+    document.getElementById("btn-results-back").addEventListener("click", () => goToStep(3));
+
+    function openOnboardingFromResults() {
+      prepareOnboardingScreen();
+      goToStep(5);
+    }
+
+    document.getElementById("btn-go-onboarding").addEventListener("click", openOnboardingFromResults);
+    document.getElementById("btn-results-onboard-bottom").addEventListener("click", openOnboardingFromResults);
+    document.getElementById("btn-form-back").addEventListener("click", () => goToStep(4));
+    document.getElementById("btn-change-tier").addEventListener("click", () => goToStep(1));
+
+    document.getElementById("btn-start-over").addEventListener("click", () => {
+      onboardingForm.reset();
+      state.persona = "";
+      state.challenge = "";
+      state.urgent = false;
+      state.budget = false;
+      state.extraPassports = false;
+      state.recommendedTierId = "";
+      state.originalTierId = "";
+      state.budgetDowngraded = false;
+
+      document.querySelectorAll("input[name='persona'], input[name='refinement']").forEach((el) => {
+        el.checked = false;
+        const card = el.closest(".option-card");
+        if (card) card.classList.remove("selected");
+      });
+
+      goToStep(1);
+    });
+
+    document.getElementById("brand-home-link").addEventListener("click", (e) => {
+      e.preventDefault();
+      goToStep(1);
+    });
+
+    const toggleCatalogBtn = document.getElementById("btn-toggle-catalog");
+    const catalogDrawer = document.getElementById("catalog-drawer");
+    toggleCatalogBtn.addEventListener("click", () => {
+      const isOpen = catalogDrawer.classList.toggle("open");
+      toggleCatalogBtn.setAttribute("aria-expanded", String(isOpen));
+      toggleCatalogBtn.textContent = isOpen
+        ? "Hide Full Service Catalog"
+        : "View All Services (Full 10-Tier Ladder & Add-Ons)";
+      if (isOpen) {
+        catalogDrawer.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    document.getElementById("footer-year").textContent = new Date().getFullYear();
+    renderFullCatalog();
+  </script>
+</body>
+</html>
