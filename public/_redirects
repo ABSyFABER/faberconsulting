@@ -1,2 +1,3 @@
-/onboarding/privacy       https://faberconsulting.onhercules.app/privacy 301
-/onboarding/privacy.html  https://faberconsulting.onhercules.app/privacy 301
+/privacy.html             /privacy/ 301
+/onboarding/privacy       /privacy/ 301
+/onboarding/privacy.html  /privacy/ 301
