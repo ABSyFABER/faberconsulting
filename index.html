@@ -337,6 +337,127 @@
       animation: gateFadeIn 0.35s ease-out both;
     }
 
+    /* Corporate Scroll-Reveal Motion System (#main-site / #sellers) */
+    #main-site main {
+      overflow-x: clip;
+    }
+
+    .scroll-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: transparent;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #B4882E 0%, #D9A74A 50%, #E5B85B 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .js-reveal-ready [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition:
+        opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+      transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms;
+      will-change: opacity, transform;
+    }
+
+    .js-reveal-ready [data-reveal="left"] {
+      transform: translate3d(-18px, 0, 0);
+    }
+
+    .js-reveal-ready [data-reveal="right"] {
+      transform: translate3d(18px, 0, 0);
+    }
+
+    .js-reveal-ready [data-reveal="scale"] {
+      transform: translate3d(0, 18px, 0) scale(0.975);
+    }
+
+    .js-reveal-ready [data-reveal="fade"] {
+      transform: none;
+    }
+
+    .js-reveal-ready [data-reveal].is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .js-reveal-ready [data-reveal].reveal-done {
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      transition-delay: 0ms;
+      will-change: auto;
+    }
+
+    .js-reveal-ready .service-card[data-reveal].reveal-done:hover {
+      border-color: rgba(229, 184, 91, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .js-reveal-ready .light-card[data-reveal].reveal-done:hover {
+      border-color: rgba(180, 136, 46, 0.4);
+      box-shadow: 0 10px 30px -12px rgba(11, 18, 32, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .js-reveal-ready [data-reveal] .eyebrow-dark::before,
+    .js-reveal-ready [data-reveal] .eyebrow-light::before {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--reveal-delay, 0ms) + 120ms);
+    }
+
+    .js-reveal-ready [data-reveal].is-visible .eyebrow-dark::before,
+    .js-reveal-ready [data-reveal].is-visible .eyebrow-light::before {
+      transform: scaleX(1);
+    }
+
+    .work-rule {
+      position: relative;
+    }
+
+    .work-rule::after {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 44px;
+      height: 1px;
+      background-color: #E5B85B;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--reveal-delay, 0ms) + 160ms);
+    }
+
+    .work-rule.is-visible::after {
+      transform: scaleX(1);
+    }
+
+    .js-reveal-ready .founder-frame {
+      opacity: 0;
+      transform: translate3d(-10px, -10px, 0);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+    }
+
+    .js-reveal-ready [data-reveal].is-visible .founder-frame {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .gate-animate {
         animation: none;
@@ -344,6 +465,16 @@
       .role-card,
       .role-arrow {
         transition: none;
+      }
+      .js-reveal-ready [data-reveal],
+      .js-reveal-ready [data-reveal] .eyebrow-dark::before,
+      .js-reveal-ready [data-reveal] .eyebrow-light::before,
+      .work-rule::after,
+      .js-reveal-ready .founder-frame {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        transition-delay: 0ms !important;
       }
     }
   </style>
@@ -783,6 +914,11 @@
       </div>
     </div>
 
+    <!-- Scroll Reading Progress Bar -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+    </div>
+
     <!-- Mobile Dropdown Navigation -->
     <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-t border-white/10">
       <div class="px-5 pt-3 pb-5 space-y-1">
@@ -820,17 +956,17 @@
 
           <!-- Hero Left Column -->
           <div class="lg:col-span-6 xl:col-span-6">
-            <div class="eyebrow-dark mb-6">
+            <div class="eyebrow-dark mb-6" data-reveal="up" style="--reveal-delay: 0ms">
               Gold Sales Representation &amp; Due Diligence
             </div>
-            <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-[3.35rem] font-medium leading-[1.12] tracking-tight text-white">
+            <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-[3.35rem] font-medium leading-[1.12] tracking-tight text-white" data-reveal="up" style="--reveal-delay: 90ms">
               Professional representation for gold miners and gold owners in
               <span class="italic text-gold-light font-normal">Africa.</span>
             </h1>
-            <p class="mt-6 text-base sm:text-lg leading-relaxed text-slate-300 max-w-xl">
+            <p class="mt-6 text-base sm:text-lg leading-relaxed text-slate-300 max-w-xl" data-reveal="up" style="--reveal-delay: 170ms">
               We structure the entire offer process — buyer screening, communication and negotiation — so you deal only with verified, properly briefed buyers.
             </p>
-            <div class="mt-9 flex flex-wrap items-center gap-4">
+            <div class="mt-9 flex flex-wrap items-center gap-4" data-reveal="up" style="--reveal-delay: 240ms">
               <a
                 href="mailto:info@absyfaberconsulting.de?subject=Enquiry%20%E2%80%94%20Gold%20Sales%20Representation"
                 class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-md bg-gold-light hover:bg-gold text-navy-950 text-sm font-semibold transition-colors shadow-lg shadow-black/20"
@@ -851,7 +987,7 @@
           <!-- Hero Right Column -->
           <div class="lg:col-span-6 xl:col-span-6">
             <div class="relative pb-10 sm:pb-12">
-              <div class="p-2.5 rounded-lg border border-gold-light/30 bg-navy-900/70 shadow-2xl shadow-black/50">
+              <div class="p-2.5 rounded-lg border border-gold-light/30 bg-navy-900/70 shadow-2xl shadow-black/50" data-reveal="scale" style="--reveal-delay: 140ms">
                 <img
                   src="./hero-gold-bars.jpg"
                   alt="Stacked gold bullion bars surrounded by raw gold nuggets on dark slate"
@@ -860,7 +996,7 @@
               </div>
 
               <!-- Overlapping Bottom-Right Card -->
-              <div class="sm:absolute sm:bottom-0 sm:right-5 mt-4 sm:mt-0 sm:max-w-xs bg-navy-900/95 backdrop-blur-md border border-gold-light/30 rounded-md p-5 shadow-xl shadow-black/50">
+              <div class="sm:absolute sm:bottom-0 sm:right-5 mt-4 sm:mt-0 sm:max-w-xs bg-navy-900/95 backdrop-blur-md border border-gold-light/30 rounded-md p-5 shadow-xl shadow-black/50" data-reveal="up" style="--reveal-delay: 280ms">
                 <div class="text-[0.68rem] font-semibold tracking-[0.16em] uppercase text-gold-light">
                   Based in Germany
                 </div>
@@ -875,7 +1011,7 @@
 
         <!-- Hero Bottom 3-Column Info Strip -->
         <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-10">
-          <div>
+          <div data-reveal="up" style="--reveal-delay: 60ms">
             <div class="text-[0.68rem] font-semibold tracking-[0.15em] uppercase text-gold-light">
               Core Clients &amp; Origin Hubs
             </div>
@@ -883,7 +1019,7 @@
               Gold miners, mining operations &amp; gold owners in Africa — DRC (Congo), Uganda (Kampala), Kenya (Nairobi), Ghana (Accra, Goldbod) &amp; beyond
             </p>
           </div>
-          <div>
+          <div data-reveal="up" style="--reveal-delay: 150ms">
             <div class="text-[0.68rem] font-semibold tracking-[0.15em] uppercase text-gold-light">
               Also Serving
             </div>
@@ -891,7 +1027,7 @@
               Refineries and testing facilities handling Gold Dore and Bullion across the African gold business
             </p>
           </div>
-          <div>
+          <div data-reveal="up" style="--reveal-delay: 240ms">
             <div class="text-[0.68rem] font-semibold tracking-[0.15em] uppercase text-gold-light">
               Exit Markets
             </div>
@@ -907,25 +1043,25 @@
     <section class="bg-white border-b border-cream-200 py-7">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-          <div class="flex items-center gap-3.5">
+          <div class="flex items-center gap-3.5" data-reveal="up" style="--reveal-delay: 0ms">
             <div class="w-10 h-10 rounded-full bg-gold-soft flex items-center justify-center shrink-0 text-gold-deep">
               <i data-lucide="building-2" class="w-4 h-4"></i>
             </div>
             <span class="text-sm font-medium text-slate-800">German-registered business</span>
           </div>
-          <div class="flex items-center gap-3.5">
+          <div class="flex items-center gap-3.5" data-reveal="up" style="--reveal-delay: 80ms">
             <div class="w-10 h-10 rounded-full bg-gold-soft flex items-center justify-center shrink-0 text-gold-deep">
               <i data-lucide="shield-check" class="w-4 h-4"></i>
             </div>
             <span class="text-sm font-medium text-slate-800">AML/KYC-aligned processes</span>
           </div>
-          <div class="flex items-center gap-3.5">
+          <div class="flex items-center gap-3.5" data-reveal="up" style="--reveal-delay: 160ms">
             <div class="w-10 h-10 rounded-full bg-gold-soft flex items-center justify-center shrink-0 text-gold-deep">
               <i data-lucide="clipboard-check" class="w-4 h-4"></i>
             </div>
             <span class="text-sm font-medium text-slate-800">OECD-aligned due diligence</span>
           </div>
-          <div class="flex items-center gap-3.5">
+          <div class="flex items-center gap-3.5" data-reveal="up" style="--reveal-delay: 240ms">
             <div class="w-10 h-10 rounded-full bg-gold-soft flex items-center justify-center shrink-0 text-gold-deep">
               <i data-lucide="lock" class="w-4 h-4"></i>
             </div>
@@ -941,7 +1077,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
           <!-- Left Column -->
-          <div class="lg:col-span-5">
+          <div class="lg:col-span-5" data-reveal="up">
             <div class="eyebrow-light mb-4">The Problem</div>
             <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-slate-900 leading-tight">
               Most gold sales are still run informally.
@@ -949,7 +1085,7 @@
             <p class="mt-5 text-base leading-relaxed text-slate-600">
               Sales are often handled by private individuals without sales experience or exposure to corporate counterparties and business-to-business negotiation. The result is predictable.
             </p>
-            <div class="mt-8 pl-5 border-l-2 border-gold-bronze">
+            <div class="mt-8 pl-5 border-l-2 border-gold-bronze" data-reveal="left" style="--reveal-delay: 150ms">
               <p class="font-serif-display italic text-xl sm:text-[1.35rem] text-slate-900 leading-snug">
                 We replace improvisation with structure.
               </p>
@@ -958,7 +1094,7 @@
 
           <!-- Right Column: 3 Stacked Rows -->
           <div class="lg:col-span-7 divide-y divide-cream-200 border-t border-b border-cream-200">
-            <div class="py-7 flex items-start gap-6 sm:gap-8">
+            <div class="py-7 flex items-start gap-6 sm:gap-8" data-reveal="right" style="--reveal-delay: 0ms">
               <div class="font-serif-display text-3xl sm:text-4xl font-normal text-gold-bronze/75 leading-none pt-0.5 shrink-0">
                 01
               </div>
@@ -970,7 +1106,7 @@
               </div>
             </div>
 
-            <div class="py-7 flex items-start gap-6 sm:gap-8">
+            <div class="py-7 flex items-start gap-6 sm:gap-8" data-reveal="right" style="--reveal-delay: 110ms">
               <div class="font-serif-display text-3xl sm:text-4xl font-normal text-gold-bronze/75 leading-none pt-0.5 shrink-0">
                 02
               </div>
@@ -982,7 +1118,7 @@
               </div>
             </div>
 
-            <div class="py-7 flex items-start gap-6 sm:gap-8">
+            <div class="py-7 flex items-start gap-6 sm:gap-8" data-reveal="right" style="--reveal-delay: 220ms">
               <div class="font-serif-display text-3xl sm:text-4xl font-normal text-gold-bronze/75 leading-none pt-0.5 shrink-0">
                 03
               </div>
@@ -1005,7 +1141,7 @@
 
         <!-- Header Row -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
-          <div class="max-w-2xl">
+          <div class="max-w-2xl" data-reveal="up">
             <div class="eyebrow-dark mb-4">Core Service</div>
             <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-white leading-tight">
               Representation for Gold Sellers
@@ -1014,7 +1150,7 @@
               We run the entire offer process with corporate-grade structure — from the first inquiry to closing. You always keep final decision-making authority.
             </p>
           </div>
-          <div class="pl-5 border-l-2 border-gold-light/70 lg:max-w-xs shrink-0">
+          <div class="pl-5 border-l-2 border-gold-light/70 lg:max-w-xs shrink-0" data-reveal="right" style="--reveal-delay: 120ms">
             <p class="text-sm sm:text-base font-medium text-slate-200 leading-relaxed">
               Five work streams, one accountable point of contact.
             </p>
@@ -1025,7 +1161,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-6 gap-6">
 
           <!-- Card 01 -->
-          <article class="service-card rounded-lg p-7 lg:col-span-2 flex flex-col">
+          <article class="service-card rounded-lg p-7 lg:col-span-2 flex flex-col" data-reveal="up" style="--reveal-delay: 0ms">
             <div class="flex items-center justify-between mb-6">
               <div class="w-10 h-10 rounded-md border border-gold-light/30 bg-navy-900 flex items-center justify-center text-gold-light">
                 <i data-lucide="inbox" class="w-4 h-4"></i>
@@ -1053,7 +1189,7 @@
           </article>
 
           <!-- Card 02 -->
-          <article class="service-card rounded-lg p-7 lg:col-span-2 flex flex-col">
+          <article class="service-card rounded-lg p-7 lg:col-span-2 flex flex-col" data-reveal="up" style="--reveal-delay: 100ms">
             <div class="flex items-center justify-between mb-6">
               <div class="w-10 h-10 rounded-md border border-gold-light/30 bg-navy-900 flex items-center justify-center text-gold-light">
                 <i data-lucide="user-search" class="w-4 h-4"></i>
@@ -1089,7 +1225,7 @@
           </article>
 
           <!-- Card 03 -->
-          <article class="service-card rounded-lg p-7 lg:col-span-2 flex flex-col">
+          <article class="service-card rounded-lg p-7 lg:col-span-2 flex flex-col" data-reveal="up" style="--reveal-delay: 200ms">
             <div class="flex items-center justify-between mb-6">
               <div class="w-10 h-10 rounded-md border border-gold-light/30 bg-navy-900 flex items-center justify-center text-gold-light">
                 <i data-lucide="message-square" class="w-4 h-4"></i>
@@ -1113,7 +1249,7 @@
           </article>
 
           <!-- Card 04 -->
-          <article class="service-card rounded-lg p-7 lg:col-span-3 flex flex-col">
+          <article class="service-card rounded-lg p-7 lg:col-span-3 flex flex-col" data-reveal="up" style="--reveal-delay: 60ms">
             <div class="flex items-center justify-between mb-6">
               <div class="w-10 h-10 rounded-md border border-gold-light/30 bg-navy-900 flex items-center justify-center text-gold-light">
                 <i data-lucide="handshake" class="w-4 h-4"></i>
@@ -1141,7 +1277,7 @@
           </article>
 
           <!-- Card 05 -->
-          <article class="service-card rounded-lg p-7 lg:col-span-3 flex flex-col">
+          <article class="service-card rounded-lg p-7 lg:col-span-3 flex flex-col" data-reveal="up" style="--reveal-delay: 160ms">
             <div class="flex items-center justify-between mb-6">
               <div class="w-10 h-10 rounded-md border border-gold-light/30 bg-navy-900 flex items-center justify-center text-gold-light">
                 <i data-lucide="folder-open" class="w-4 h-4"></i>
@@ -1175,7 +1311,7 @@
     <!-- ==================== 6. WHAT CHANGES AFTER ONBOARDING ==================== -->
     <section id="outcomes" class="bg-cream-50 py-20 lg:py-28 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div class="text-center max-w-2xl mx-auto mb-14">
+        <div class="text-center max-w-2xl mx-auto mb-14" data-reveal="up">
           <div class="eyebrow-light justify-center mb-4">What Changes After Onboarding</div>
           <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-slate-900 leading-tight">
             Structure you can rely on from day one.
@@ -1183,7 +1319,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article class="light-card rounded-lg p-7">
+          <article class="light-card rounded-lg p-7" data-reveal="up" style="--reveal-delay: 0ms">
             <div class="w-11 h-11 rounded-full bg-gold-soft flex items-center justify-center text-gold-deep mb-5">
               <i data-lucide="calendar-clock" class="w-5 h-5"></i>
             </div>
@@ -1193,7 +1329,7 @@
             </p>
           </article>
 
-          <article class="light-card rounded-lg p-7">
+          <article class="light-card rounded-lg p-7" data-reveal="up" style="--reveal-delay: 90ms">
             <div class="w-11 h-11 rounded-full bg-gold-soft flex items-center justify-center text-gold-deep mb-5">
               <i data-lucide="user-check" class="w-5 h-5"></i>
             </div>
@@ -1203,7 +1339,7 @@
             </p>
           </article>
 
-          <article class="light-card rounded-lg p-7">
+          <article class="light-card rounded-lg p-7" data-reveal="up" style="--reveal-delay: 180ms">
             <div class="w-11 h-11 rounded-full bg-gold-soft flex items-center justify-center text-gold-deep mb-5">
               <i data-lucide="shield-check" class="w-5 h-5"></i>
             </div>
@@ -1213,7 +1349,7 @@
             </p>
           </article>
 
-          <article class="light-card rounded-lg p-7">
+          <article class="light-card rounded-lg p-7" data-reveal="up" style="--reveal-delay: 0ms">
             <div class="w-11 h-11 rounded-full bg-gold-soft flex items-center justify-center text-gold-deep mb-5">
               <i data-lucide="mail-check" class="w-5 h-5"></i>
             </div>
@@ -1223,7 +1359,7 @@
             </p>
           </article>
 
-          <article class="light-card rounded-lg p-7">
+          <article class="light-card rounded-lg p-7" data-reveal="up" style="--reveal-delay: 90ms">
             <div class="w-11 h-11 rounded-full bg-gold-soft flex items-center justify-center text-gold-deep mb-5">
               <i data-lucide="users" class="w-5 h-5"></i>
             </div>
@@ -1233,7 +1369,7 @@
             </p>
           </article>
 
-          <article class="light-card rounded-lg p-7">
+          <article class="light-card rounded-lg p-7" data-reveal="up" style="--reveal-delay: 180ms">
             <div class="w-11 h-11 rounded-full bg-gold-soft flex items-center justify-center text-gold-deep mb-5">
               <i data-lucide="scroll-text" class="w-5 h-5"></i>
             </div>
@@ -1249,7 +1385,7 @@
     <!-- ==================== 7. ADDITIONAL SERVICES SECTION ==================== -->
     <section id="due-diligence" class="bg-cream-100 py-20 lg:py-28 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div class="max-w-2xl mb-14">
+        <div class="max-w-2xl mb-14" data-reveal="up">
           <div class="eyebrow-light mb-4">Additional Services</div>
           <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-slate-900 leading-tight">
             Verification and due diligence for sellers and buyers.
@@ -1260,7 +1396,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="light-card rounded-lg p-7 flex items-start gap-5">
+          <article class="light-card rounded-lg p-7 flex items-start gap-5" data-reveal="up" style="--reveal-delay: 0ms">
             <div class="w-11 h-11 rounded-md bg-gold-soft flex items-center justify-center text-gold-deep shrink-0 mt-0.5">
               <i data-lucide="fingerprint" class="w-5 h-5"></i>
             </div>
@@ -1272,7 +1408,7 @@
             </div>
           </article>
 
-          <article class="light-card rounded-lg p-7 flex items-start gap-5">
+          <article class="light-card rounded-lg p-7 flex items-start gap-5" data-reveal="up" style="--reveal-delay: 100ms">
             <div class="w-11 h-11 rounded-md bg-gold-soft flex items-center justify-center text-gold-deep shrink-0 mt-0.5">
               <i data-lucide="file-check-2" class="w-5 h-5"></i>
             </div>
@@ -1284,7 +1420,7 @@
             </div>
           </article>
 
-          <article class="light-card rounded-lg p-7 flex items-start gap-5">
+          <article class="light-card rounded-lg p-7 flex items-start gap-5" data-reveal="up" style="--reveal-delay: 0ms">
             <div class="w-11 h-11 rounded-md bg-gold-soft flex items-center justify-center text-gold-deep shrink-0 mt-0.5">
               <i data-lucide="file-lock-2" class="w-5 h-5"></i>
             </div>
@@ -1296,7 +1432,7 @@
             </div>
           </article>
 
-          <article class="light-card rounded-lg p-7 flex items-start gap-5">
+          <article class="light-card rounded-lg p-7 flex items-start gap-5" data-reveal="up" style="--reveal-delay: 100ms">
             <div class="w-11 h-11 rounded-md bg-gold-soft flex items-center justify-center text-gold-deep shrink-0 mt-0.5">
               <i data-lucide="radar" class="w-5 h-5"></i>
             </div>
@@ -1317,10 +1453,10 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
           <!-- Founder Portrait Card with Offset Gold Border -->
-          <div class="lg:col-span-5">
+          <div class="lg:col-span-5" data-reveal="scale">
             <div class="relative max-w-sm mx-auto lg:mx-0">
               <!-- Offset Gold Frame -->
-              <div class="absolute top-4 left-4 -right-4 -bottom-4 rounded-lg border border-gold-bronze/55 pointer-events-none" aria-hidden="true"></div>
+              <div class="founder-frame absolute top-4 left-4 -right-4 -bottom-4 rounded-lg border border-gold-bronze/55 pointer-events-none" aria-hidden="true"></div>
 
               <!-- Portrait Container -->
               <div class="relative rounded-lg overflow-hidden bg-navy-900 shadow-xl border border-navy-800">
@@ -1344,7 +1480,7 @@
           </div>
 
           <!-- Founder Bio & Stats -->
-          <div class="lg:col-span-7">
+          <div class="lg:col-span-7" data-reveal="up" style="--reveal-delay: 100ms">
             <div class="eyebrow-light mb-4">About the Founder</div>
             <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-slate-900 leading-tight">
               Abû Bakr Sy Faber
@@ -1358,7 +1494,7 @@
 
             <!-- 3-Column Stats Row -->
             <div class="mt-10 pt-8 border-t border-cream-200 grid grid-cols-1 sm:grid-cols-3 gap-7">
-              <div>
+              <div data-reveal="up" style="--reveal-delay: 60ms">
                 <div class="font-serif-display text-2xl sm:text-[1.65rem] font-semibold text-gold-deep">
                   6 years
                 </div>
@@ -1366,7 +1502,7 @@
                   B2B sales with a German multinational electronics distributor
                 </p>
               </div>
-              <div>
+              <div data-reveal="up" style="--reveal-delay: 160ms">
                 <div class="font-serif-display text-2xl sm:text-[1.65rem] font-semibold text-gold-deep">
                   Since 2001
                 </div>
@@ -1374,7 +1510,7 @@
                   Running his own office
                 </p>
               </div>
-              <div>
+              <div data-reveal="up" style="--reveal-delay: 260ms">
                 <div class="font-serif-display text-2xl sm:text-[1.65rem] font-semibold text-gold-deep">
                   Core strength
                 </div>
@@ -1392,7 +1528,7 @@
     <!-- ==================== 9. HOW WE WORK SECTION ==================== -->
     <section id="how-we-work" class="bg-navy-950 text-white py-20 lg:py-28 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div class="max-w-2xl mb-14">
+        <div class="max-w-2xl mb-14" data-reveal="up">
           <div class="eyebrow-dark mb-4">How We Work</div>
           <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-white leading-tight">
             A formal engagement, with clear rules on both sides.
@@ -1403,7 +1539,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-11">
-          <div class="pt-6 border-t border-white/15">
+          <div class="work-rule pt-6 border-t border-white/15" data-reveal="up" style="--reveal-delay: 0ms">
             <div class="text-gold-light mb-4">
               <i data-lucide="handshake" class="w-5 h-5"></i>
             </div>
@@ -1413,7 +1549,7 @@
             </p>
           </div>
 
-          <div class="pt-6 border-t border-white/15">
+          <div class="work-rule pt-6 border-t border-white/15" data-reveal="up" style="--reveal-delay: 90ms">
             <div class="text-gold-light mb-4">
               <i data-lucide="scroll-text" class="w-5 h-5"></i>
             </div>
@@ -1423,7 +1559,7 @@
             </p>
           </div>
 
-          <div class="pt-6 border-t border-white/15">
+          <div class="work-rule pt-6 border-t border-white/15" data-reveal="up" style="--reveal-delay: 180ms">
             <div class="text-gold-light mb-4">
               <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
             </div>
@@ -1433,7 +1569,7 @@
             </p>
           </div>
 
-          <div class="pt-6 border-t border-white/15">
+          <div class="work-rule pt-6 border-t border-white/15" data-reveal="up" style="--reveal-delay: 0ms">
             <div class="text-gold-light mb-4">
               <i data-lucide="lock" class="w-5 h-5"></i>
             </div>
@@ -1443,7 +1579,7 @@
             </p>
           </div>
 
-          <div class="pt-6 border-t border-white/15">
+          <div class="work-rule pt-6 border-t border-white/15" data-reveal="up" style="--reveal-delay: 90ms">
             <div class="text-gold-light mb-4">
               <i data-lucide="scale" class="w-5 h-5"></i>
             </div>
@@ -1453,7 +1589,7 @@
             </p>
           </div>
 
-          <div class="pt-6 border-t border-white/15">
+          <div class="work-rule pt-6 border-t border-white/15" data-reveal="up" style="--reveal-delay: 180ms">
             <div class="text-gold-light mb-4">
               <i data-lucide="shield-alert" class="w-5 h-5"></i>
             </div>
@@ -1469,7 +1605,7 @@
     <!-- ==================== 10. CONTACT SECTION ==================== -->
     <section id="contact" class="bg-cream-50 py-20 lg:py-28 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div class="contact-card-gradient rounded-xl border border-gold-bronze/30 shadow-sm p-8 sm:p-12 lg:p-14">
+        <div class="contact-card-gradient rounded-xl border border-gold-bronze/30 shadow-sm p-8 sm:p-12 lg:p-14" data-reveal="scale">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
             <!-- Left Column -->
@@ -1494,7 +1630,7 @@
 
             <!-- Right Column: Contact Details -->
             <div class="lg:col-span-6 divide-y divide-gold-bronze/20 border-t border-b border-gold-bronze/20">
-              <div class="py-5 flex items-center gap-4">
+              <div class="py-5 flex items-center gap-4" data-reveal="right" style="--reveal-delay: 80ms">
                 <div class="w-11 h-11 rounded-full bg-gold-soft flex items-center justify-center text-gold-deep shrink-0">
                   <i data-lucide="mail" class="w-5 h-5"></i>
                 </div>
@@ -1511,7 +1647,7 @@
                 </div>
               </div>
 
-              <div class="py-5 flex items-center gap-4">
+              <div class="py-5 flex items-center gap-4" data-reveal="right" style="--reveal-delay: 160ms">
                 <div class="w-11 h-11 rounded-full bg-gold-soft flex items-center justify-center text-gold-deep shrink-0">
                   <i data-lucide="phone" class="w-5 h-5"></i>
                 </div>
@@ -1528,7 +1664,7 @@
                 </div>
               </div>
 
-              <div class="py-5 flex items-center gap-4">
+              <div class="py-5 flex items-center gap-4" data-reveal="right" style="--reveal-delay: 240ms">
                 <div class="w-11 h-11 rounded-full bg-gold-soft flex items-center justify-center text-gold-deep shrink-0">
                   <i data-lucide="map-pin" class="w-5 h-5"></i>
                 </div>
@@ -1553,7 +1689,7 @@
   <!-- ==================== 11. FOOTER ==================== -->
   <footer class="bg-navy-950 text-slate-300 border-t border-white/10 pt-16 pb-10">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12" data-reveal="fade">
 
         <!-- Brand Column -->
         <div class="md:col-span-5">
@@ -1763,7 +1899,96 @@
         }
       }
 
+      // Corporate Scroll-Reveal & Reading Progress Bar (#main-site / #sellers)
+      var scrollProgressBar = document.getElementById('scroll-progress-bar');
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var revealObserver = null;
+
+      if (!prefersReducedMotion) {
+        document.documentElement.classList.add('js-reveal-ready');
+      }
+
+      function markElementRevealed(el) {
+        if (!el || el.classList.contains('is-visible')) return;
+        el.classList.add('is-visible');
+        if (revealObserver) {
+          revealObserver.unobserve(el);
+        }
+        var delayStr = el.style.getPropertyValue('--reveal-delay') || '0ms';
+        var delayMs = parseInt(delayStr, 10) || 0;
+        window.setTimeout(function () {
+          el.classList.add('reveal-done');
+        }, 720 + delayMs);
+      }
+
+      function revealElementsInViewport() {
+        if (!mainSite || mainSite.classList.contains('hidden')) return;
+        var items = mainSite.querySelectorAll('[data-reveal]:not(.is-visible)');
+        var triggerY = window.innerHeight * 0.94;
+        items.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top <= triggerY) {
+            markElementRevealed(el);
+          }
+        });
+      }
+
+      function initScrollReveals(resetFirst) {
+        if (!mainSite) return;
+        var items = mainSite.querySelectorAll('[data-reveal]');
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+          items.forEach(function (el) {
+            el.classList.add('is-visible', 'reveal-done');
+          });
+          return;
+        }
+
+        if (resetFirst) {
+          if (revealObserver) {
+            revealObserver.disconnect();
+          }
+          items.forEach(function (el) {
+            el.classList.remove('is-visible', 'reveal-done');
+          });
+        }
+
+        if (!revealObserver || resetFirst) {
+          revealObserver = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  markElementRevealed(entry.target);
+                }
+              });
+            },
+            {
+              root: null,
+              rootMargin: '0px 0px -7% 0px',
+              threshold: 0.08
+            }
+          );
+
+          items.forEach(function (el) {
+            if (!el.classList.contains('is-visible')) {
+              revealObserver.observe(el);
+            }
+          });
+        }
+
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(revealElementsInViewport);
+        });
+      }
+
+      function updateScrollProgress() {
+        if (!scrollProgressBar || !mainSite || mainSite.classList.contains('hidden')) return;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+        scrollProgressBar.style.transform = 'scaleX(' + progress + ')';
+      }
+
       function showMainSite(updateHash, targetHash) {
+        var wasHidden = mainSite && mainSite.classList.contains('hidden');
         if (roleGate) roleGate.classList.add('hidden');
         if (mainSite) mainSite.classList.remove('hidden');
         if (updateHash) {
@@ -1775,14 +2000,16 @@
         if (targetHash && targetHash !== '#sellers' && targetHash !== '#top') {
           var targetEl = document.querySelector(targetHash);
           if (targetEl) {
-            targetEl.scrollIntoView({ behavior: 'auto' });
+            targetEl.scrollIntoView({ behavior: wasHidden ? 'auto' : 'smooth' });
           } else {
             window.scrollTo({ top: 0, behavior: 'auto' });
           }
-        } else {
+        } else if (wasHidden) {
           window.scrollTo({ top: 0, behavior: 'auto' });
         }
+        initScrollReveals(wasHidden);
         updateActiveNav();
+        updateScrollProgress();
       }
 
       function syncViewFromLocation() {
@@ -1896,7 +2123,20 @@
         });
       }
 
-      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      var scrollRafPending = false;
+      function handleScroll() {
+        if (scrollRafPending) return;
+        scrollRafPending = true;
+        window.requestAnimationFrame(function () {
+          scrollRafPending = false;
+          updateActiveNav();
+          updateScrollProgress();
+          revealElementsInViewport();
+        });
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('resize', handleScroll, { passive: true });
 
       // Initialise correct view on page load
       syncViewFromLocation();
