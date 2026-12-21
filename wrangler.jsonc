@@ -1,0 +1,37 @@
+{
+  "name": "faberconsulting",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "faberconsulting-onboarding-db",
+      "database_id": "fd769cdd-8bde-44d9-8ef0-55c24025504d",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "SITE_URL": "https://faberconsulting.buildandprotect.workers.dev",
+    "NOTIFICATION_EMAIL_FROM": "A-B-Sy FABER Consulting <notifications@absyfaberconsulting.de>",
+    "NOTIFICATION_EMAIL_TO": "gold@absyfaberconsulting.de",
+    "ADMIN_EMAILS": "gold@absyfaberconsulting.de,info@absyfaberconsulting.de"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  }
+}

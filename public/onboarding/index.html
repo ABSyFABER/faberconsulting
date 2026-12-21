@@ -1414,6 +1414,166 @@
     }
 
     /* =========================================================================
+       DUAL-EMAIL EXPLANATION, ACCOUNT SETUP & INLINE VERIFICATION
+       ========================================================================= */
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .gmail-explain-box {
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(229, 184, 91, 0.09);
+      border: 1px solid var(--gold-border);
+      font-size: 0.81rem;
+      color: var(--gold-champagne);
+      line-height: 1.45;
+    }
+
+    .account-auto-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 18, 32, 0.68);
+      border: 1px solid var(--gold-border);
+    }
+
+    .account-auto-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--gold-champagne);
+    }
+
+    .account-auto-box p {
+      margin: 0 0 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .verify-box {
+      max-width: 600px;
+      margin: 22px auto 26px;
+      padding: 20px 22px;
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid var(--gold-border-strong);
+      border-radius: var(--radius-md);
+      text-align: left;
+    }
+
+    .verify-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--gold-champagne);
+    }
+
+    .verify-box > p {
+      margin: 0 0 16px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .verify-email-row {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--navy-panel);
+      border: 1px solid var(--line-subtle);
+      margin-bottom: 12px;
+    }
+
+    .verify-email-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .verify-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .verify-row-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-primary);
+      font-weight: 700;
+    }
+
+    .verify-row-addr {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-body);
+      word-break: break-all;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .status-pill.pending {
+      background: rgba(229, 184, 91, 0.16);
+      border: 1px solid var(--gold-border-strong);
+      color: var(--gold-champagne);
+    }
+
+    .status-pill.verified {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: #8BE4B8;
+    }
+
+    .code-inline-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .code-inline-form input {
+      width: 150px;
+      min-height: 38px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      background: var(--navy-input);
+      color: var(--text-body);
+      font-size: 0.95rem;
+      letter-spacing: 0.22em;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .verify-feedback {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--gold-champagne);
+    }
+
+    .verify-feedback.error {
+      color: var(--error-text);
+    }
+
+    .verify-feedback.success {
+      color: #8BE4B8;
+    }
+
+    /* =========================================================================
        RESPONSIVE BREAKPOINTS (MOBILE / WHATSAPP TRAFFIC PRIORITY)
        ========================================================================= */
     @media (max-width: 720px) {
@@ -1502,6 +1662,9 @@
       </a>
 
       <div class="header-actions">
+        <a href="/onboarding/account/" class="btn btn-outline btn-sm" id="header-account-btn">
+          Client Account
+        </a>
         <a href="mailto:gold@absyfaberconsulting.de?subject=Advisory%20Inquiry%20%E2%80%94%20A-B-Sy%20FABER%20Consulting" class="btn btn-gold btn-sm">
           Book Now
         </a>
@@ -1786,12 +1949,22 @@
               </div>
 
               <div class="field-group">
-                <label class="field-label" for="email">Business email address <span class="req-star">*</span></label>
+                <label class="field-label" for="email">Corporate / Business email address <span class="req-star">*</span></label>
                 <input class="field-input" type="email" id="email" name="email" required autocomplete="email" placeholder="name@company.com">
-                <span class="field-error" id="err-email">Please enter a valid business email address.</span>
+                <span class="field-hint">Official correspondence &amp; Client Account login. A verification link and 6-digit code will be sent here.</span>
+                <span class="field-error" id="err-email">Please enter a valid corporate/business email address.</span>
               </div>
 
               <div class="field-group">
+                <label class="field-label" for="gmailEmail">Gmail address <span class="optional-tag">(recommended for Google Workspace)</span></label>
+                <input class="field-input" type="email" id="gmailEmail" name="gmailEmail" autocomplete="email" placeholder="yourname@gmail.com">
+                <div class="gmail-explain-box">
+                  We use your Gmail address for <strong>sharing Google Docs</strong>, <strong>scheduling calls</strong>, and <strong>calling directly using Google Meet</strong>.
+                </div>
+                <span class="field-error" id="err-gmailEmail">Please enter a valid Gmail address (e.g. yourname@gmail.com) or leave blank.</span>
+              </div>
+
+              <div class="field-group full-width">
                 <label class="field-label" for="phone">Phone / WhatsApp number <span class="req-star">*</span></label>
                 <input class="field-input" type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+49 … (include country code)">
                 <span class="field-error" id="err-phone">Please enter your phone or WhatsApp number.</span>
@@ -1826,6 +1999,18 @@
                   </label>
                 </div>
                 <span class="field-error" id="err-pep">Please select one PEP declaration option.</span>
+              </div>
+
+              <div class="field-group full-width">
+                <div class="account-auto-box">
+                  <h4>Automatic Client Portal Account</h4>
+                  <p>Submitting your onboarding automatically creates your private A-B-Sy FABER Consulting account so you can verify your email address(es) and update your contact or compliance information at any time.</p>
+                  <div class="field-group">
+                    <label class="field-label" for="accountPassword">Create an account password <span class="optional-tag">(optional — min. 8 characters; you can also sign in anytime via email code)</span></label>
+                    <input class="field-input" type="password" id="accountPassword" name="accountPassword" autocomplete="new-password" placeholder="Optional password (8+ characters)">
+                    <span class="field-error" id="err-accountPassword">Password must be at least 8 characters long (or leave blank to use email codes).</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -2053,9 +2238,12 @@
 
           <!-- Error / Fallback Block -->
           <div class="submit-fallback" id="submit-fallback" role="alert">
-            <strong>We could not reach the onboarding server automatically.</strong>
-            <p style="margin:6px 0 12px;">Your details are preserved on this page. You can retry submission or transmit your onboarding inquiry directly via email.</p>
-            <a href="mailto:gold@absyfaberconsulting.de" id="fallback-email-link" class="btn btn-gold btn-sm">Email Us Instead</a>
+            <strong id="fallback-title">We could not reach the onboarding server automatically.</strong>
+            <p id="fallback-message" style="margin:6px 0 12px;">Your details are preserved on this page. You can retry submission or transmit your onboarding inquiry directly via email.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a href="/onboarding/account/" id="fallback-account-link" class="btn btn-gold btn-sm" style="display:none;">Sign In to Client Account →</a>
+              <a href="mailto:gold@absyfaberconsulting.de" id="fallback-email-link" class="btn btn-outline btn-sm">Email Us Instead</a>
+            </div>
           </div>
 
           <div class="wizard-nav">
@@ -2071,17 +2259,24 @@
       <section class="screen" id="screen-6" aria-labelledby="confirm-heading">
         <div class="confirm-box">
           <div class="confirm-seal" aria-hidden="true">✓</div>
-          <div class="step-kicker">Onboarding Request Logged</div>
-          <h2 class="step-title" id="confirm-heading">Thank you — your onboarding request has been received. We will contact you within 1 business day.</h2>
-          <p class="step-desc" style="max-width:580px; margin:0 auto;">
-            For urgent matters requiring immediate turnaround, reach our advisory desk directly via WhatsApp or email referencing your selected tier below.
+          <div class="step-kicker">Client Account Created &amp; Onboarding Logged</div>
+          <h2 class="step-title" id="confirm-heading">Thank you — your onboarding account is active. Please verify your email address below.</h2>
+          <p class="step-desc" style="max-width:600px; margin:0 auto;">
+            We have emailed a verification link and 6-digit code to your address(es). You are already signed in to your Client Account, where you can update your details at any time.
           </p>
+
+          <div class="verify-box" id="confirm-verify-box">
+            <h3>Verify Your Email Address(es)</h3>
+            <p>Click the verification link we sent to your inbox, or enter your 6-digit verification code right here:</p>
+            <div id="confirm-verify-rows"></div>
+          </div>
 
           <div class="confirm-details" id="confirm-details"></div>
 
           <div class="cta-buttons">
-            <a href="https://wa.me/4915218486040" target="_blank" rel="noopener noreferrer" class="btn btn-gold">WhatsApp Desk (+49 1521 8486040)</a>
-            <button type="button" class="btn btn-outline" id="btn-start-over">Start a New Assessment</button>
+            <a href="/onboarding/account/" class="btn btn-gold">Open My Client Account →</a>
+            <a href="https://wa.me/4915218486040" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Desk (+49 1521 8486040)</a>
+            <button type="button" class="btn btn-ghost" id="btn-start-over">Start a New Assessment</button>
           </div>
         </div>
       </section>
@@ -2137,6 +2332,8 @@
       <div class="footer-bottom">
         <span>© <span id="footer-year">2026</span> A-B-Sy FABER Consulting · Neu-Isenburg, Germany</span>
         <span>
+          <a href="/onboarding/account/">Client Account</a> ·
+          <a href="/onboarding/admin/">Admin Login</a> ·
           <a href="https://faberconsulting.onhercules.app/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy (GDPR)</a> ·
           <span class="hashtag">#buildandprotect</span>
         </span>
@@ -2566,6 +2763,9 @@
       progressBar.setAttribute("aria-valuenow", String(cappedProgress));
 
       window.scrollTo({ top: 0, behavior: "smooth" });
+      if (stepNum >= 2 && stepNum <= 5) {
+        scheduleAttemptAutosave(stepNum);
+      }
     }
 
     // Helper: Sync selected class on custom radio/checkbox cards
@@ -2870,6 +3070,8 @@
       const fullName = document.getElementById("fullName").value.trim();
       const role = document.getElementById("role").value.trim();
       const email = document.getElementById("email").value.trim();
+      const gmailEmail = document.getElementById("gmailEmail").value.trim();
+      const accountPassword = document.getElementById("accountPassword").value;
       const phone = document.getElementById("phone").value.trim();
       const company = document.getElementById("company").value.trim();
       const country = document.getElementById("country").value.trim();
@@ -2878,6 +3080,8 @@
       if (!fullName) markError("fullName", "err-fullName");
       if (!role) markError("role", "err-role");
       if (!email || !isValidEmail(email)) markError("email", "err-email");
+      if (gmailEmail && !isValidEmail(gmailEmail)) markError("gmailEmail", "err-gmailEmail");
+      if (accountPassword && accountPassword.length < 8) markError("accountPassword", "err-accountPassword");
       if (!phone) markError("phone", "err-phone");
       if (!company) markError("company", "err-company");
       if (!country) markError("country", "err-country");
@@ -2960,10 +3164,12 @@
         .join(", ");
 
       return {
+        sessionKey: getAttemptSessionKey(),
         website: document.getElementById("website").value.trim(),
 
         timestamp: nowIso,
         persona: PERSONA_LABELS[state.persona] || state.persona,
+        personaKey: state.persona || "",
         challenge: CHALLENGES[state.challenge] ? CHALLENGES[state.challenge].label : "Direct catalog selection",
         recommendedTier: service.name,
         tierPrice: service.price,
@@ -2972,6 +3178,9 @@
         fullName: document.getElementById("fullName").value.trim(),
         role: document.getElementById("role").value.trim(),
         email: document.getElementById("email").value.trim(),
+        corporateEmail: document.getElementById("email").value.trim(),
+        gmailEmail: document.getElementById("gmailEmail").value.trim(),
+        accountPassword: document.getElementById("accountPassword").value,
         phone: document.getElementById("phone").value.trim(),
         company: document.getElementById("company").value.trim(),
         country: document.getElementById("country").value.trim(),
@@ -3006,16 +3215,185 @@
       };
     }
 
-    function renderConfirmation(payload) {
+    // Silent attempt autosave so Admin Console sees everyone who starts or enters partial info
+    function getAttemptSessionKey() {
+      const storageKey = "faber_onboarding_attempt_key";
+      let key = "";
+      try { key = sessionStorage.getItem(storageKey) || ""; } catch (_) {}
+      if (!key) {
+        key = (window.crypto && typeof window.crypto.randomUUID === "function")
+          ? window.crypto.randomUUID()
+          : ("att_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10));
+        try { sessionStorage.setItem(storageKey, key); } catch (_) {}
+      }
+      return key;
+    }
+
+    let attemptAutosaveTimer = null;
+    function scheduleAttemptAutosave(stepNum) {
+      clearTimeout(attemptAutosaveTimer);
+      attemptAutosaveTimer = setTimeout(() => {
+        const service = SERVICES[state.recommendedTierId];
+        const snapshot = {
+          sessionKey: getAttemptSessionKey(),
+          stepReached: stepNum || state.step || 1,
+          persona: PERSONA_LABELS[state.persona] || state.persona || "",
+          challenge: CHALLENGES[state.challenge] ? CHALLENGES[state.challenge].label : "",
+          recommendedTier: service ? service.name : "",
+          tierPrice: service ? service.price : "",
+          urgent: state.urgent ? "Yes" : "No",
+          fullName: (document.getElementById("fullName")?.value || "").trim(),
+          role: (document.getElementById("role")?.value || "").trim(),
+          corporateEmail: (document.getElementById("email")?.value || "").trim(),
+          gmailEmail: (document.getElementById("gmailEmail")?.value || "").trim(),
+          phone: (document.getElementById("phone")?.value || "").trim(),
+          company: (document.getElementById("company")?.value || "").trim(),
+          country: (document.getElementById("country")?.value || "").trim()
+        };
+        fetch("/api/onboarding/attempt", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(snapshot),
+          keepalive: true
+        }).catch(() => {});
+      }, 650);
+    }
+
+    ["fullName", "role", "email", "gmailEmail", "phone", "company", "country"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("blur", () => scheduleAttemptAutosave(5));
+        el.addEventListener("change", () => scheduleAttemptAutosave(5));
+      }
+    });
+
+    function renderVerifyEmailRows(account) {
+      const mount = document.getElementById("confirm-verify-rows");
+      if (!mount || !account) return;
+
+      const rows = [
+        {
+          type: "corporate",
+          label: "Corporate / Business Email",
+          email: account.corporateEmail,
+          verified: account.corporateEmailVerified
+        }
+      ];
+
+      if (account.gmailEmail && account.gmailEmail !== account.corporateEmail) {
+        rows.push({
+          type: "gmail",
+          label: "Gmail Address (Google Docs · Calendar · Meet)",
+          email: account.gmailEmail,
+          verified: account.gmailEmailVerified
+        });
+      }
+
+      mount.innerHTML = rows.map((r) => `
+        <div class="verify-email-row" data-verify-type="${r.type}">
+          <div class="verify-row-top">
+            <div>
+              <div class="verify-row-label">${escapeHtml(r.label)}</div>
+              <div class="verify-row-addr">${escapeHtml(r.email)}</div>
+            </div>
+            <span class="status-pill ${r.verified ? "verified" : "pending"}" id="pill-${r.type}">
+              ${r.verified ? "✓ Verified" : "Pending Verification"}
+            </span>
+          </div>
+          ${r.verified ? "" : `
+            <div class="code-inline-form">
+              <input type="text" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="6-digit verification code for ${escapeHtml(r.label)}" id="code-input-${r.type}">
+              <button type="button" class="btn btn-gold btn-sm" data-verify-btn="${r.type}" data-verify-email="${escapeHtml(r.email)}">Verify Code</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-resend-btn="${r.type}">Resend Email</button>
+            </div>
+            <div class="verify-feedback" id="verify-msg-${r.type}"></div>
+          `}
+        </div>
+      `).join("");
+
+      mount.querySelectorAll("[data-verify-btn]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const type = btn.dataset.verifyBtn;
+          const email = btn.dataset.verifyEmail;
+          const input = document.getElementById(`code-input-${type}`);
+          const msg = document.getElementById(`verify-msg-${type}`);
+          const code = (input?.value || "").trim();
+          if (!/^\d{6}$/.test(code)) {
+            msg.className = "verify-feedback error";
+            msg.textContent = "Please enter the 6-digit code from your email.";
+            return;
+          }
+          btn.disabled = true;
+          msg.className = "verify-feedback";
+          msg.textContent = "Verifying…";
+          try {
+            const res = await fetch("/api/verify-code", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, emailType: type, code })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+              msg.className = "verify-feedback error";
+              msg.textContent = data.error || "Invalid or expired code.";
+            } else {
+              renderVerifyEmailRows(data.account);
+            }
+          } catch (_) {
+            msg.className = "verify-feedback error";
+            msg.textContent = "Network error. Please try again.";
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+
+      mount.querySelectorAll("[data-resend-btn]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const type = btn.dataset.resendBtn;
+          const msg = document.getElementById(`verify-msg-${type}`);
+          btn.disabled = true;
+          msg.className = "verify-feedback";
+          msg.textContent = "Sending fresh verification email…";
+          try {
+            const res = await fetch("/api/account/resend-verification", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ emailType: type })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+              msg.className = "verify-feedback error";
+              msg.textContent = data.error || "Could not resend email.";
+            } else {
+              msg.className = "verify-feedback success";
+              msg.textContent = "Verification link and 6-digit code sent! Please check your inbox.";
+            }
+          } catch (_) {
+            msg.className = "verify-feedback error";
+            msg.textContent = "Network error. Please try again.";
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
+    function renderConfirmation(payload, account) {
       document.getElementById("confirm-details").innerHTML = `
         <div><span>Applicant</span><span>${escapeHtml(payload.fullName)}</span></div>
         <div><span>Entity</span><span>${escapeHtml(payload.company)}</span></div>
+        <div><span>Corporate Email</span><span>${escapeHtml(payload.corporateEmail || payload.email)}</span></div>
+        <div><span>Gmail (Docs / Meet)</span><span>${escapeHtml(payload.gmailEmail || "Not provided yet — add anytime in Client Account")}</span></div>
         <div><span>Profile</span><span>${escapeHtml(payload.persona)}</span></div>
         <div><span>Selected Service</span><span>${escapeHtml(payload.recommendedTier)}</span></div>
         <div><span>Fee Structure</span><span>${escapeHtml(payload.tierPrice)}</span></div>
         <div><span>Priority (24–48 h)</span><span>${escapeHtml(payload.urgent)}</span></div>
         <div><span>Submitted (UTC)</span><span>${escapeHtml(payload.timestamp.replace("T", " ").slice(0, 19))} UTC</span></div>
       `;
+      if (account) {
+        renderVerifyEmailRows(account);
+      }
       goToStep(6);
     }
 
@@ -3029,7 +3407,8 @@
         `Urgent (24-48h): ${payload.urgent}`,
         `Name: ${payload.fullName}`,
         `Role: ${payload.role}`,
-        `Email: ${payload.email}`,
+        `Corporate Email: ${payload.corporateEmail || payload.email}`,
+        `Gmail (Docs/Calendar/Meet): ${payload.gmailEmail || "Not provided"}`,
         `Phone/WhatsApp: ${payload.phone}`,
         `Company/Entity: ${payload.company}`,
         `Country/Jurisdiction: ${payload.country}`,
@@ -3047,33 +3426,59 @@
       const payload = buildSubmissionPayload();
       const submitBtn = document.getElementById("btn-submit-onboarding");
       const fallbackBox = document.getElementById("submit-fallback");
+      const fallbackTitle = document.getElementById("fallback-title");
+      const fallbackMsg = document.getElementById("fallback-message");
+      const fallbackAccLink = document.getElementById("fallback-account-link");
       fallbackBox.classList.remove("visible");
+      if (fallbackAccLink) fallbackAccLink.style.display = "none";
 
       if (payload.website !== "") {
-        renderConfirmation(payload);
-        return;
-      }
-
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
-        populateFallbackMailto(payload);
-        fallbackBox.classList.add("visible");
-        fallbackBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        renderConfirmation(payload, null);
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "Submitting securely…";
+      submitBtn.textContent = "Creating Account & Submitting…";
 
       try {
-        await fetch(APPS_SCRIPT_URL, {
+        const res = await fetch("/api/onboarding/submit", {
           method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        renderConfirmation(payload);
+        const data = await res.json().catch(() => ({}));
+
+        if (res.status === 409 && data.code === "ACCOUNT_EXISTS") {
+          populateFallbackMailto(payload);
+          fallbackTitle.textContent = "Account Already Registered";
+          fallbackMsg.textContent = data.error;
+          if (fallbackAccLink) fallbackAccLink.style.display = "inline-flex";
+          fallbackBox.classList.add("visible");
+          fallbackBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Onboarding submission failed.");
+        }
+
+        // Mirror to legacy Google Sheets webhook in the background (excluding password)
+        if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE")) {
+          const sheetPayload = Object.assign({}, payload);
+          delete sheetPayload.accountPassword;
+          fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(sheetPayload)
+          }).catch(() => {});
+        }
+
+        renderConfirmation(payload, data.account);
       } catch (err) {
         populateFallbackMailto(payload);
+        fallbackTitle.textContent = "We could not complete your submission automatically.";
+        fallbackMsg.textContent = err?.message || "Your details are preserved on this page. You can retry or transmit your onboarding inquiry via email.";
         fallbackBox.classList.add("visible");
         fallbackBox.scrollIntoView({ behavior: "smooth", block: "center" });
       } finally {

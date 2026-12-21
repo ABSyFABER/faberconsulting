@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Account Portal | A-B-Sy FABER Consulting</title>
+  <meta name="description" content="Manage your A-B-Sy FABER Consulting onboarding profile, verify your corporate and Gmail addresses, and update your compliance information.">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/onboarding/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/onboarding/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/onboarding/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-deep: #0B1220;
+      --navy-input: #0D1526;
+      --navy-panel: #131D31;
+      --navy-elevated: #162238;
+      --navy-border: #1E2D47;
+      --gold-primary: #E5B85B;
+      --gold-hover: #D9A74A;
+      --gold-bronze: #B4882E;
+      --gold-champagne: #F7EEDB;
+      --gold-border: rgba(229, 184, 91, 0.30);
+      --gold-border-strong: rgba(229, 184, 91, 0.65);
+      --text-body: #FAF8F4;
+      --text-muted: #CBD5E1;
+      --text-slate: #94A3B8;
+      --line-subtle: rgba(255, 255, 255, 0.10);
+      --error-bg: rgba(196, 69, 69, 0.16);
+      --error-border: #E07070;
+      --error-text: #FFB4B4;
+      --success-bg: rgba(56, 152, 108, 0.16);
+      --success-border: #5EC293;
+      --success-text: #8BE4B8;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --transition: 200ms cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-body);
+      background-color: var(--navy-deep);
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(229, 184, 91, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 86% 18%, rgba(229, 184, 91, 0.05) 0%, transparent 36%),
+        linear-gradient(180deg, #0B1220 0%, #0D1526 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--gold-champagne); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: var(--gold-primary); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 18, 32, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-body);
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 0 12px rgba(229, 184, 91, 0.25);
+      background: var(--navy-panel);
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-champagne);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      min-height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 7px 14px; min-height: 36px; font-size: 0.84rem; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #E5B85B 0%, #D9A74A 100%);
+      color: #0B1220;
+      border-color: #F7EEDB;
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: linear-gradient(135deg, #D9A74A 0%, #B4882E 100%);
+      color: #0B1220;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-champagne);
+      border-color: var(--gold-border-strong);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: rgba(229, 184, 91, 0.12);
+      color: var(--text-body);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-body);
+      border-color: var(--line-subtle);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--gold-border);
+    }
+
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .hero { text-align: center; margin-bottom: 26px; }
+    .kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1, h2, h3 { font-family: var(--font-serif); margin-top: 0; color: var(--text-body); }
+    .hero h1 { font-size: clamp(1.65rem, 3.4vw, 2.3rem); margin-bottom: 10px; }
+    .hero p { color: var(--text-muted); max-width: 620px; margin: 0 auto; }
+
+    .panel {
+      background: var(--navy-panel);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+      opacity: 0.75;
+    }
+
+    .banner {
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .banner.visible { display: block; }
+    .banner.success { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-text); }
+    .banner.error { background: var(--error-bg); border: 1px solid var(--error-border); color: var(--error-text); }
+    .banner.info { background: rgba(229, 184, 91, 0.12); border: 1px solid var(--gold-border-strong); color: var(--gold-champagne); }
+
+    .auth-card { max-width: 500px; margin: 0 auto; }
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line-subtle);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      flex: 1;
+      background: rgba(11, 18, 32, 0.55);
+      border: 1px solid var(--line-subtle);
+      color: var(--text-muted);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(229, 184, 91, 0.15);
+      border-color: var(--gold-primary);
+      color: var(--gold-champagne);
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 18px; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-grid .field-group { margin-bottom: 0; }
+    .field-group.full-width { grid-column: 1 / -1; }
+    .field-label { font-size: 0.88rem; font-weight: 600; color: var(--text-body); }
+    .req { color: var(--gold-primary); }
+    .opt { font-weight: 400; color: var(--text-slate); font-size: 0.8rem; }
+
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--navy-input);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+    }
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(229, 184, 91, 0.16);
+    }
+    .field-select option { background: var(--navy-deep); color: var(--text-body); }
+
+    .gmail-explain {
+      margin-top: 4px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(229, 184, 91, 0.09);
+      border: 1px solid var(--gold-border);
+      font-size: 0.81rem;
+      color: var(--gold-champagne);
+      line-height: 1.45;
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid var(--gold-border);
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .pill.verified { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-text); }
+    .pill.pending { background: rgba(229, 184, 91, 0.16); border: 1px solid var(--gold-border-strong); color: var(--gold-champagne); }
+    .pill.muted { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line-subtle); color: var(--text-slate); }
+
+    .verify-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .verify-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 18, 32, 0.65);
+      border: 1px solid var(--line-subtle);
+    }
+    .verify-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .verify-card-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold-primary); }
+    .verify-card-email { font-weight: 600; font-size: 0.96rem; word-break: break-all; margin-top: 2px; }
+    .code-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .code-input {
+      width: 140px;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--navy-input);
+      color: var(--text-body);
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+
+    .section-divider {
+      margin: 24px 0 18px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-subtle);
+    }
+    .section-divider h3 { font-size: 1.12rem; color: var(--gold-champagne); margin-bottom: 6px; }
+    .section-divider p { margin: 0 0 14px; font-size: 0.86rem; color: var(--text-muted); }
+
+    .hidden { display: none !important; }
+
+    .site-footer {
+      margin-top: auto;
+      background: #0B1220;
+      border-top: 1px solid var(--gold-border);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-slate);
+    }
+
+    @media (max-width: 720px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .panel { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-link" aria-label="A-B-Sy FABER Consulting — Return to homepage">
+        <img src="/onboarding/logo.png" alt="A-B-Sy FABER Consulting" class="brand-logo">
+        <div>
+          <span class="brand-name">A-B-Sy FABER Consulting</span>
+          <span class="brand-sub">Client Onboarding Account · #buildandprotect</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="/onboarding/" class="btn btn-ghost btn-sm">Onboarding Wizard</a>
+        <button type="button" class="btn btn-outline btn-sm hidden" id="btn-logout">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="hero">
+      <div class="kicker">Client Portal &amp; Verification</div>
+      <h1>Your Onboarding Account</h1>
+      <p>Verify your corporate and Gmail addresses and keep your contact, transaction, and compliance details up to date.</p>
+    </div>
+
+    <div class="banner" id="global-banner" role="status"></div>
+
+    <!-- LOADING STATE -->
+    <div class="panel" id="view-loading" style="text-align:center; padding:42px;">
+      <p style="margin:0; color:var(--text-muted);">Checking your secure session…</p>
+    </div>
+
+    <!-- SIGN-IN VIEW -->
+    <section class="panel auth-card hidden" id="view-login" aria-labelledby="login-title">
+      <div class="kicker">Secure Sign-In</div>
+      <h2 id="login-title" style="margin-bottom:6px;">Access Your Client Account</h2>
+      <p style="margin:0 0 18px; color:var(--text-muted); font-size:0.9rem;">
+        Sign in with a 6-digit email code (works for every onboarded client) or your account password.
+      </p>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-code" role="tab" aria-selected="true">6-Digit Email Code</button>
+        <button type="button" class="tab-btn" id="tab-password" role="tab" aria-selected="false">Email &amp; Password</button>
+      </div>
+
+      <div class="banner" id="login-banner" role="alert"></div>
+
+      <!-- Tab 1: Passwordless Email Code -->
+      <div id="pane-code">
+        <form id="form-request-code">
+          <div class="field-group">
+            <label class="field-label" for="code-email">Corporate Email or Gmail Address <span class="req">*</span></label>
+            <input class="field-input" type="email" id="code-email" required placeholder="name@company.com or yourname@gmail.com">
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;" id="btn-send-login-code">Send 6-Digit Sign-In Code</button>
+        </form>
+
+        <form id="form-verify-login-code" class="hidden" style="margin-top:18px; padding-top:18px; border-top:1px solid var(--line-subtle);">
+          <div class="field-group">
+            <label class="field-label" for="login-code-input">Enter 6-Digit Code from Your Inbox <span class="req">*</span></label>
+            <input class="field-input" type="text" inputmode="numeric" maxlength="6" id="login-code-input" required placeholder="000000" style="letter-spacing:0.25em; font-weight:700; text-align:center;">
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;" id="btn-verify-login-code">Verify &amp; Sign In →</button>
+        </form>
+      </div>
+
+      <!-- Tab 2: Password Login -->
+      <div id="pane-password" class="hidden">
+        <form id="form-password-login">
+          <div class="field-group">
+            <label class="field-label" for="pw-email">Corporate Email or Gmail Address <span class="req">*</span></label>
+            <input class="field-input" type="email" id="pw-email" required placeholder="name@company.com">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="pw-password">Password <span class="req">*</span></label>
+            <input class="field-input" type="password" id="pw-password" required placeholder="Your account password">
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;" id="btn-pw-login">Sign In →</button>
+        </form>
+      </div>
+
+      <p style="margin:20px 0 0; text-align:center; font-size:0.86rem; color:var(--text-muted);">
+        Haven't onboarded yet? <a href="/onboarding/">Start Client Onboarding →</a>
+      </p>
+    </section>
+
+    <!-- AUTHENTICATED CLIENT PORTAL VIEW -->
+    <div id="view-portal" class="hidden">
+      <!-- Verification Status Panel -->
+      <section class="panel" aria-labelledby="verify-heading">
+        <div class="status-strip">
+          <div>
+            <div style="font-family:var(--font-serif); font-size:1.15rem; font-weight:700; color:var(--gold-champagne);" id="portal-tier-name"></div>
+            <div style="font-size:0.86rem; color:var(--text-muted);" id="portal-meta-line"></div>
+          </div>
+          <span class="pill pending" id="portal-status-pill">Submitted</span>
+        </div>
+
+        <div class="kicker">Email Verification</div>
+        <h2 id="verify-heading" style="font-size:1.35rem; margin-bottom:6px;">Corporate &amp; Gmail Verification Status</h2>
+        <p style="margin:0 0 16px; color:var(--text-muted); font-size:0.9rem;">
+          Verify your corporate email for official advisory correspondence, and add/verify your Gmail address so we can share Google Docs, schedule calls, and call you directly via Google Meet.
+        </p>
+
+        <div class="verify-grid" id="portal-verify-grid"></div>
+      </section>
+
+      <!-- Editable Profile Form -->
+      <section class="panel" aria-labelledby="profile-heading">
+        <div class="kicker">Self-Service Profile</div>
+        <h2 id="profile-heading" style="font-size:1.35rem; margin-bottom:6px;">Update Your Onboarding Information</h2>
+        <p style="margin:0 0 20px; color:var(--text-muted); font-size:0.9rem;">
+          Any changes you save here update your live A-B-Sy FABER Consulting client file immediately.
+        </p>
+
+        <div class="banner" id="profile-banner" role="status"></div>
+
+        <form id="form-profile">
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="p-fullName">Full name <span class="req">*</span></label>
+              <input class="field-input" type="text" id="p-fullName" required>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="p-role">Role / capacity <span class="req">*</span></label>
+              <select class="field-select" id="p-role" required>
+                <option value="Principal">Principal</option>
+                <option value="Buyer">Buyer</option>
+                <option value="Seller representative">Seller representative</option>
+                <option value="Mandate">Mandate</option>
+                <option value="Facilitator">Facilitator</option>
+                <option value="Compliance officer">Compliance officer</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="p-corporateEmail">Corporate / Business email address <span class="req">*</span></label>
+              <input class="field-input" type="email" id="p-corporateEmail" required>
+              <span style="font-size:0.78rem; color:var(--text-slate);">Changing this email sends a new verification link &amp; code.</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="p-gmailEmail">Gmail address <span class="opt">(Google Workspace)</span></label>
+              <input class="field-input" type="email" id="p-gmailEmail" placeholder="yourname@gmail.com">
+              <div class="gmail-explain">
+                We use your Gmail address for <strong>sharing Google Docs</strong>, <strong>scheduling calls</strong>, and <strong>calling directly using Google Meet</strong>.
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="p-phone">Phone / WhatsApp number <span class="req">*</span></label>
+              <input class="field-input" type="tel" id="p-phone" required>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="p-company">Company or entity name <span class="req">*</span></label>
+              <input class="field-input" type="text" id="p-company" required>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="p-country">Country / jurisdiction <span class="req">*</span></label>
+              <input class="field-input" type="text" id="p-country" required>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="p-pep">PEP declaration</label>
+              <select class="field-select" id="p-pep">
+                <option value="I am not a PEP">I am not a PEP</option>
+                <option value="I am a Politically Exposed Person">I am a Politically Exposed Person</option>
+                <option value="I prefer to discuss this privately">I prefer to discuss this privately</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Conditional Transaction / Operational Fields -->
+          <div class="section-divider hidden" id="sec-buyer">
+            <h3>Transaction Profile</h3>
+            <p>Physical gold buyer / family office parameters.</p>
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="p-transactionStage">Intended transaction stage</label>
+                <select class="field-select" id="p-transactionStage">
+                  <option value="">Select stage…</option>
+                  <option value="Researching">Researching</option>
+                  <option value="Live offer received">Live offer received</option>
+                  <option value="Negotiating">Negotiating</option>
+                  <option value="Ready to contract">Ready to contract</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="p-approxVolume">Approximate transaction interest</label>
+                <select class="field-select" id="p-approxVolume">
+                  <option value="">Prefer not to specify</option>
+                  <option value="<50 kg">&lt;50 kg</option>
+                  <option value="50–100 kg">50–100 kg</option>
+                  <option value="100+ kg">100+ kg</option>
+                  <option value="Advisory only">Advisory only</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-divider hidden" id="sec-producer">
+            <h3>Production Profile &amp; Licences</h3>
+            <p>Origin site and licensing details.</p>
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="p-productionSiteRegion">Production site country / region</label>
+                <input class="field-input" type="text" id="p-productionSiteRegion">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="p-annualProduction">Rough annual production volume</label>
+                <input class="field-input" type="text" id="p-annualProduction">
+              </div>
+              <div class="field-group full-width">
+                <label class="field-label" for="p-licencesHeld">Licences / permits held</label>
+                <input class="field-input" type="text" id="p-licencesHeld">
+              </div>
+            </div>
+          </div>
+
+          <div class="section-divider hidden" id="sec-industrial">
+            <h3>Industrial Project Details</h3>
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="p-industrySector">Industry sector</label>
+                <input class="field-input" type="text" id="p-industrySector">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="p-projectCountry">Project country</label>
+                <input class="field-input" type="text" id="p-projectCountry">
+              </div>
+              <div class="field-group full-width">
+                <label class="field-label" for="p-requestNature">Nature of request</label>
+                <input class="field-input" type="text" id="p-requestNature">
+              </div>
+            </div>
+          </div>
+
+          <div class="section-divider hidden" id="sec-institutional">
+            <h3>Institutional Compliance Desk</h3>
+            <div class="form-grid">
+              <div class="field-group full-width">
+                <label class="field-label" for="p-entityJurisdiction">Legal entity name &amp; jurisdiction</label>
+                <input class="field-input" type="text" id="p-entityJurisdiction">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="p-complianceOfficer">Compliance officer name</label>
+                <input class="field-input" type="text" id="p-complianceOfficer">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="p-complianceEmail">Compliance officer email</label>
+                <input class="field-input" type="email" id="p-complianceEmail">
+              </div>
+            </div>
+          </div>
+
+          <div class="section-divider">
+            <h3>Account Security</h3>
+            <p id="pw-status-note">Set or change a password for faster sign-in (optional — 6-digit email codes always remain available).</p>
+            <div class="form-grid">
+              <div class="field-group full-width">
+                <label class="field-label" for="p-newPassword">New Password <span class="opt">(optional, min. 8 characters)</span></label>
+                <input class="field-input" type="password" id="p-newPassword" autocomplete="new-password" placeholder="Leave blank to keep unchanged">
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px; display:flex; justify-content:flex-end; gap:12px;">
+            <button type="submit" class="btn btn-gold" id="btn-save-profile">Save Account Changes</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © <span id="year">2026</span> A-B-Sy FABER Consulting · Neu-Isenburg, Germany ·
+    <a href="/">Home</a> · <a href="/onboarding/">Onboarding</a> · <a href="/onboarding/admin/">Admin Login</a>
+  </footer>
+
+  <script>
+    "use strict";
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    let currentAccount = null;
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showBanner(id, type, msg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!msg) { el.className = "banner"; el.textContent = ""; return; }
+      el.className = `banner visible ${type}`;
+      el.textContent = msg;
+    }
+
+    // Check URL query flags from email verification redirect
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("verified") === "corporate") {
+      showBanner("global-banner", "success", "Your corporate email address has been verified. Welcome to your Client Account.");
+    } else if (params.get("verified") === "gmail") {
+      showBanner("global-banner", "success", "Your Gmail address for Google Docs, Calendar & Google Meet has been verified.");
+    } else if (params.get("verifyError")) {
+      showBanner("global-banner", "error", "That verification link is invalid or has expired. Sign in below to request a fresh verification email.");
+    }
+
+    // Login tab switcher
+    const tabCode = document.getElementById("tab-code");
+    const tabPw = document.getElementById("tab-password");
+    const paneCode = document.getElementById("pane-code");
+    const panePw = document.getElementById("pane-password");
+
+    tabCode.addEventListener("click", () => {
+      tabCode.classList.add("active"); tabPw.classList.remove("active");
+      paneCode.classList.remove("hidden"); panePw.classList.add("hidden");
+      showBanner("login-banner", "", "");
+    });
+    tabPw.addEventListener("click", () => {
+      tabPw.classList.add("active"); tabCode.classList.remove("active");
+      panePw.classList.remove("hidden"); paneCode.classList.add("hidden");
+      showBanner("login-banner", "", "");
+    });
+
+    function showView(name) {
+      document.getElementById("view-loading").classList.toggle("hidden", name !== "loading");
+      document.getElementById("view-login").classList.toggle("hidden", name !== "login");
+      document.getElementById("view-portal").classList.toggle("hidden", name !== "portal");
+      document.getElementById("btn-logout").classList.toggle("hidden", name !== "portal");
+    }
+
+    function renderVerifyCards(acc) {
+      const grid = document.getElementById("portal-verify-grid");
+      const cards = [
+        {
+          type: "corporate",
+          label: "Corporate / Business Email",
+          email: acc.corporateEmail,
+          verified: acc.corporateEmailVerified,
+          note: "Used for official advisory correspondence & account security."
+        },
+        {
+          type: "gmail",
+          label: "Gmail Address (Google Workspace)",
+          email: acc.gmailEmail,
+          verified: acc.gmailEmailVerified,
+          note: "Used for sharing Google Docs, scheduling calls, and calling directly using Google Meet."
+        }
+      ];
+
+      grid.innerHTML = cards.map((c) => {
+        if (!c.email) {
+          return `
+            <div class="verify-card">
+              <div class="verify-card-head">
+                <div>
+                  <div class="verify-card-label">${esc(c.label)}</div>
+                  <div class="verify-card-email" style="color:var(--text-slate);">Not provided yet</div>
+                </div>
+                <span class="pill muted">Optional</span>
+              </div>
+              <p style="margin:6px 0 0; font-size:0.82rem; color:var(--text-muted);">${esc(c.note)} Add it in the form below anytime.</p>
+            </div>
+          `;
+        }
+        return `
+          <div class="verify-card">
+            <div class="verify-card-head">
+              <div>
+                <div class="verify-card-label">${esc(c.label)}</div>
+                <div class="verify-card-email">${esc(c.email)}</div>
+              </div>
+              <span class="pill ${c.verified ? "verified" : "pending"}">${c.verified ? "✓ Verified" : "Pending"}</span>
+            </div>
+            <p style="margin:4px 0 0; font-size:0.81rem; color:var(--text-muted);">${esc(c.note)}</p>
+            ${c.verified ? "" : `
+              <div class="code-row">
+                <input class="code-input" type="text" inputmode="numeric" maxlength="6" placeholder="000000" id="vcode-${c.type}">
+                <button type="button" class="btn btn-gold btn-sm" data-verify-code="${c.type}">Verify</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-resend="${c.type}">Resend</button>
+              </div>
+              <div id="vmsg-${c.type}" style="margin-top:8px; font-size:0.82rem;"></div>
+            `}
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-verify-code]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const type = btn.dataset.verifyCode;
+          const code = (document.getElementById(`vcode-${type}`)?.value || "").trim();
+          const msg = document.getElementById(`vmsg-${type}`);
+          if (!/^\d{6}$/.test(code)) {
+            msg.style.color = "var(--error-text)";
+            msg.textContent = "Please enter the 6-digit code from your email.";
+            return;
+          }
+          btn.disabled = true;
+          try {
+            const res = await fetch("/api/verify-code", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ emailType: type, code })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+              msg.style.color = "var(--error-text)";
+              msg.textContent = data.error || "Invalid code.";
+            } else {
+              currentAccount = data.account;
+              renderPortal(currentAccount);
+              showBanner("global-banner", "success", `${type === "gmail" ? "Gmail" : "Corporate email"} verified successfully!`);
+            }
+          } catch (_) {
+            msg.style.color = "var(--error-text)";
+            msg.textContent = "Network error. Please retry.";
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+
+      grid.querySelectorAll("[data-resend]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const type = btn.dataset.resend;
+          const msg = document.getElementById(`vmsg-${type}`);
+          btn.disabled = true;
+          msg.style.color = "var(--gold-champagne)";
+          msg.textContent = "Sending…";
+          try {
+            const res = await fetch("/api/account/resend-verification", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ emailType: type })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.ok) {
+              msg.style.color = "var(--error-text)";
+              msg.textContent = data.error || "Unable to send email.";
+            } else {
+              msg.style.color = "var(--success-text)";
+              msg.textContent = "Fresh verification link & 6-digit code sent!";
+            }
+          } catch (_) {
+            msg.style.color = "var(--error-text)";
+            msg.textContent = "Network error.";
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
+    function renderPortal(acc) {
+      document.getElementById("portal-tier-name").textContent = `${acc.recommendedTier || "Client Onboarding"} ${acc.tierPrice ? "— " + acc.tierPrice : ""}`;
+      document.getElementById("portal-meta-line").textContent = `Profile: ${acc.persona || "Client"} · Account created ${String(acc.createdAt || "").slice(0, 10)}`;
+
+      const pill = document.getElementById("portal-status-pill");
+      const statusLabel = String(acc.status || "submitted").replace(/_/g, " ");
+      pill.textContent = statusLabel;
+      pill.className = "pill " + (acc.status === "verified" || acc.status === "approved" ? "verified" : "pending");
+
+      renderVerifyCards(acc);
+
+      document.getElementById("p-fullName").value = acc.fullName || "";
+      document.getElementById("p-role").value = acc.role || "Principal";
+      document.getElementById("p-corporateEmail").value = acc.corporateEmail || "";
+      document.getElementById("p-gmailEmail").value = acc.gmailEmail || "";
+      document.getElementById("p-phone").value = acc.phone || "";
+      document.getElementById("p-company").value = acc.company || "";
+      document.getElementById("p-country").value = acc.country || "";
+      document.getElementById("p-pep").value = acc.pep || "I am not a PEP";
+      document.getElementById("p-newPassword").value = "";
+
+      document.getElementById("pw-status-note").textContent = acc.hasPassword
+        ? "Password login is enabled on your account. Enter a new password below only if you wish to change it."
+        : "You currently sign in with 6-digit email codes. Optionally set a password below for direct password sign-in.";
+
+      const key = acc.personaKey || "";
+      document.getElementById("sec-buyer").classList.toggle("hidden", !(key === "buyer" || key === "family_office" || acc.transactionStage));
+      document.getElementById("sec-producer").classList.toggle("hidden", !(key === "producer" || acc.productionSiteRegion));
+      document.getElementById("sec-industrial").classList.toggle("hidden", !(key === "industrial" || acc.industrySector));
+      document.getElementById("sec-institutional").classList.toggle("hidden", !(key === "institutional" || acc.entityJurisdiction));
+
+      document.getElementById("p-transactionStage").value = acc.transactionStage || "";
+      document.getElementById("p-approxVolume").value = acc.approxVolume || "";
+      document.getElementById("p-productionSiteRegion").value = acc.productionSiteRegion || "";
+      document.getElementById("p-annualProduction").value = acc.annualProduction || "";
+      document.getElementById("p-licencesHeld").value = acc.licencesHeld || "";
+      document.getElementById("p-industrySector").value = acc.industrySector || "";
+      document.getElementById("p-projectCountry").value = acc.projectCountry || "";
+      document.getElementById("p-requestNature").value = acc.requestNature || "";
+      document.getElementById("p-entityJurisdiction").value = acc.entityJurisdiction || "";
+      document.getElementById("p-complianceOfficer").value = acc.complianceOfficer || "";
+      document.getElementById("p-complianceEmail").value = acc.complianceEmail || "";
+
+      showView("portal");
+    }
+
+    async function loadSession() {
+      try {
+        const res = await fetch("/api/account/me");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.authenticated && data.account) {
+            currentAccount = data.account;
+            renderPortal(currentAccount);
+            return;
+          }
+        }
+      } catch (_) {}
+      showView("login");
+    }
+
+    // Request 6-digit login code
+    document.getElementById("form-request-code").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("code-email").value.trim();
+      const btn = document.getElementById("btn-send-login-code");
+      btn.disabled = true;
+      showBanner("login-banner", "", "");
+      try {
+        const res = await fetch("/api/auth/request-code", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showBanner("login-banner", "error", data.error || "Could not send login code.");
+        } else {
+          showBanner("login-banner", "info", data.message);
+          document.getElementById("form-verify-login-code").classList.remove("hidden");
+          document.getElementById("login-code-input").focus();
+        }
+      } catch (_) {
+        showBanner("login-banner", "error", "Network error. Please retry.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Verify 6-digit login code
+    document.getElementById("form-verify-login-code").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("code-email").value.trim();
+      const code = document.getElementById("login-code-input").value.trim();
+      const btn = document.getElementById("btn-verify-login-code");
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/auth/verify-code", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, code })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showBanner("login-banner", "error", data.error || "Invalid or expired code.");
+        } else {
+          currentAccount = data.account;
+          renderPortal(currentAccount);
+        }
+      } catch (_) {
+        showBanner("login-banner", "error", "Network error. Please retry.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Password login
+    document.getElementById("form-password-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("pw-email").value.trim();
+      const password = document.getElementById("pw-password").value;
+      const btn = document.getElementById("btn-pw-login");
+      btn.disabled = true;
+      showBanner("login-banner", "", "");
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showBanner("login-banner", "error", data.error || "Invalid credentials.");
+        } else {
+          currentAccount = data.account;
+          renderPortal(currentAccount);
+        }
+      } catch (_) {
+        showBanner("login-banner", "error", "Network error. Please retry.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Save profile updates
+    document.getElementById("form-profile").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-save-profile");
+      btn.disabled = true;
+      btn.textContent = "Saving…";
+      showBanner("profile-banner", "", "");
+
+      const payload = {
+        fullName: document.getElementById("p-fullName").value.trim(),
+        role: document.getElementById("p-role").value,
+        corporateEmail: document.getElementById("p-corporateEmail").value.trim(),
+        gmailEmail: document.getElementById("p-gmailEmail").value.trim(),
+        phone: document.getElementById("p-phone").value.trim(),
+        company: document.getElementById("p-company").value.trim(),
+        country: document.getElementById("p-country").value.trim(),
+        pep: document.getElementById("p-pep").value,
+        transactionStage: document.getElementById("p-transactionStage").value,
+        approxVolume: document.getElementById("p-approxVolume").value,
+        productionSiteRegion: document.getElementById("p-productionSiteRegion").value.trim(),
+        annualProduction: document.getElementById("p-annualProduction").value.trim(),
+        licencesHeld: document.getElementById("p-licencesHeld").value.trim(),
+        industrySector: document.getElementById("p-industrySector").value.trim(),
+        projectCountry: document.getElementById("p-projectCountry").value.trim(),
+        requestNature: document.getElementById("p-requestNature").value.trim(),
+        entityJurisdiction: document.getElementById("p-entityJurisdiction").value.trim(),
+        complianceOfficer: document.getElementById("p-complianceOfficer").value.trim(),
+        complianceEmail: document.getElementById("p-complianceEmail").value.trim(),
+        newPassword: document.getElementById("p-newPassword").value
+      };
+
+      try {
+        const res = await fetch("/api/account/profile", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showBanner("profile-banner", "error", data.error || "Unable to save changes.");
+        } else {
+          currentAccount = data.account;
+          renderPortal(currentAccount);
+          const sentNotes = [];
+          if (data.verificationSent?.corporate) sentNotes.push("a verification email was sent to your new corporate address");
+          if (data.verificationSent?.gmail) sentNotes.push("a verification email was sent to your Gmail address");
+          const suffix = sentNotes.length ? ` (${sentNotes.join(" and ")}).` : ".";
+          showBanner("profile-banner", "success", `Your account details have been updated${suffix}`);
+        }
+      } catch (_) {
+        showBanner("profile-banner", "error", "Network error while saving. Please retry.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Account Changes";
+      }
+    });
+
+    // Sign out
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+      currentAccount = null;
+      showView("login");
+      showBanner("global-banner", "info", "You have been signed out securely.");
+    });
+
+    loadSession();
+  </script>
+</body>
+</html>
