@@ -494,6 +494,7 @@
                 <option value="Principal">Principal</option>
                 <option value="Buyer">Buyer</option>
                 <option value="Seller representative">Seller representative</option>
+                <option value="Intermediary">Intermediary</option>
                 <option value="Mandate">Mandate</option>
                 <option value="Facilitator">Facilitator</option>
                 <option value="Compliance officer">Compliance officer</option>
@@ -564,6 +565,39 @@
                   <option value="100+ kg">100+ kg</option>
                   <option value="Advisory only">Advisory only</option>
                 </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-divider hidden" id="sec-intermediary">
+            <h3>Intermediary &amp; Mandate Advisory Profile</h3>
+            <p>Due-diligence, market-compliance, and introduction corridor parameters.</p>
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="p-intermediaryFocus">Current advisory focus</label>
+                <select class="field-select" id="p-intermediaryFocus">
+                  <option value="">Select focus…</option>
+                  <option value="Offer received — reality check needed">Offer received — reality check needed</option>
+                  <option value="Pre-introduction counterparty screening">Pre-introduction counterparty screening</option>
+                  <option value="Negotiations stalled / procedure review">Negotiations stalled / procedure review</option>
+                  <option value="Market &amp; regulatory compliance inquiry">Market &amp; regulatory compliance inquiry</option>
+                  <option value="Building a vetted introduction pipeline">Building a vetted introduction pipeline</option>
+                  <option value="Forensic investigation / site verification">Forensic investigation / site verification</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="p-intermediaryScope">Mandate / introduction scope</label>
+                <select class="field-select" id="p-intermediaryScope">
+                  <option value="">Select scope…</option>
+                  <option value="Representing or introducing a buyer">Representing or introducing a buyer</option>
+                  <option value="Representing or introducing a seller or producer">Representing or introducing a seller or producer</option>
+                  <option value="Co-mandate / deal-chain review">Co-mandate / deal-chain review</option>
+                  <option value="Independent market &amp; compliance research">Independent market &amp; compliance research</option>
+                </select>
+              </div>
+              <div class="field-group full-width">
+                <label class="field-label" for="p-intermediaryMarkets">Target market(s) / trade corridor</label>
+                <input class="field-input" type="text" id="p-intermediaryMarkets" placeholder="e.g. DRC / Uganda / Ghana → Dubai (UAE) / Europe">
               </div>
             </div>
           </div>
@@ -862,13 +896,18 @@
         : "You currently sign in with 6-digit email codes. Optionally set a password below for direct password sign-in.";
 
       const key = acc.personaKey || "";
-      document.getElementById("sec-buyer").classList.toggle("hidden", !(key === "buyer" || key === "family_office" || acc.transactionStage));
+      const isIntermediary = key === "intermediary";
+      document.getElementById("sec-intermediary").classList.toggle("hidden", !isIntermediary);
+      document.getElementById("sec-buyer").classList.toggle("hidden", isIntermediary || !(key === "buyer" || key === "family_office" || acc.transactionStage));
       document.getElementById("sec-producer").classList.toggle("hidden", !(key === "producer" || acc.productionSiteRegion));
-      document.getElementById("sec-industrial").classList.toggle("hidden", !(key === "industrial" || acc.industrySector));
+      document.getElementById("sec-industrial").classList.toggle("hidden", isIntermediary || !(key === "industrial" || acc.industrySector));
       document.getElementById("sec-institutional").classList.toggle("hidden", !(key === "institutional" || acc.entityJurisdiction));
 
       document.getElementById("p-transactionStage").value = acc.transactionStage || "";
       document.getElementById("p-approxVolume").value = acc.approxVolume || "";
+      document.getElementById("p-intermediaryFocus").value = acc.transactionStage || "";
+      document.getElementById("p-intermediaryScope").value = acc.requestNature || "";
+      document.getElementById("p-intermediaryMarkets").value = acc.projectCountry || "";
       document.getElementById("p-productionSiteRegion").value = acc.productionSiteRegion || "";
       document.getElementById("p-annualProduction").value = acc.annualProduction || "";
       document.getElementById("p-licencesHeld").value = acc.licencesHeld || "";
@@ -988,6 +1027,7 @@
       btn.textContent = "Saving…";
       showBanner("profile-banner", "", "");
 
+      const isIntermediary = currentAccount?.personaKey === "intermediary";
       const payload = {
         fullName: document.getElementById("p-fullName").value.trim(),
         role: document.getElementById("p-role").value,
@@ -997,14 +1037,20 @@
         company: document.getElementById("p-company").value.trim(),
         country: document.getElementById("p-country").value.trim(),
         pep: document.getElementById("p-pep").value,
-        transactionStage: document.getElementById("p-transactionStage").value,
-        approxVolume: document.getElementById("p-approxVolume").value,
+        transactionStage: isIntermediary
+          ? document.getElementById("p-intermediaryFocus").value
+          : document.getElementById("p-transactionStage").value,
+        approxVolume: isIntermediary ? "" : document.getElementById("p-approxVolume").value,
         productionSiteRegion: document.getElementById("p-productionSiteRegion").value.trim(),
         annualProduction: document.getElementById("p-annualProduction").value.trim(),
         licencesHeld: document.getElementById("p-licencesHeld").value.trim(),
         industrySector: document.getElementById("p-industrySector").value.trim(),
-        projectCountry: document.getElementById("p-projectCountry").value.trim(),
-        requestNature: document.getElementById("p-requestNature").value.trim(),
+        projectCountry: isIntermediary
+          ? document.getElementById("p-intermediaryMarkets").value.trim()
+          : document.getElementById("p-projectCountry").value.trim(),
+        requestNature: isIntermediary
+          ? document.getElementById("p-intermediaryScope").value
+          : document.getElementById("p-requestNature").value.trim(),
         entityJurisdiction: document.getElementById("p-entityJurisdiction").value.trim(),
         complianceOfficer: document.getElementById("p-complianceOfficer").value.trim(),
         complianceEmail: document.getElementById("p-complianceEmail").value.trim(),
