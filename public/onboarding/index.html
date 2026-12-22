@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A-B-Sy FABER Consulting | Service Recommender &amp; Client Onboarding</title>
-  <meta name="description" content="A-B-Sy FABER Consulting — Service Recommender &amp; OECD/KYC-Aligned Client Onboarding for Physical Gold Procurement, Intermediary &amp; Mandate Due Diligence, Market Compliance, Corporate Cyber Due Diligence, and Industrial Market Acquisition.">
+  <meta name="description" content="A-B-Sy FABER Consulting — Service Recommender &amp; OECD/KYC-Aligned Client Onboarding for Physical Gold Procurement, Mandate &amp; Facilitator Due Diligence, Market Compliance, Corporate Cyber Due Diligence, and Industrial Market Acquisition.">
   <meta name="theme-color" content="#0B1220">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://faberconsulting.buildandprotect.workers.dev/onboarding/">
@@ -21,7 +21,7 @@
   <meta property="og:site_name" content="A-B-Sy FABER Consulting">
   <meta property="og:url" content="https://faberconsulting.buildandprotect.workers.dev/onboarding/">
   <meta property="og:title" content="A-B-Sy FABER Consulting | Service Recommender &amp; Client Onboarding">
-  <meta property="og:description" content="Discreet, compliance-first advisory, tailored due diligence for intermediaries and mandates, and OECD/KYC-aligned client onboarding for Physical Gold &amp; Cross-Border Trade.">
+  <meta property="og:description" content="Discreet, compliance-first advisory, tailored due diligence for mandates and facilitators, and OECD/KYC-aligned client onboarding for Physical Gold &amp; Cross-Border Trade.">
   <meta property="og:image" content="https://faberconsulting.buildandprotect.workers.dev/onboarding/og-image.jpg">
   <meta property="og:image:secure_url" content="https://faberconsulting.buildandprotect.workers.dev/onboarding/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -35,7 +35,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="A-B-Sy FABER Consulting | Service Recommender &amp; Client Onboarding">
-  <meta name="twitter:description" content="Discreet, compliance-first advisory, tailored due diligence for intermediaries and mandates, and OECD/KYC-aligned client onboarding for Physical Gold &amp; Cross-Border Trade.">
+  <meta name="twitter:description" content="Discreet, compliance-first advisory, tailored due diligence for mandates and facilitators, and OECD/KYC-aligned client onboarding for Physical Gold &amp; Cross-Border Trade.">
   <meta name="twitter:image" content="https://faberconsulting.buildandprotect.workers.dev/onboarding/og-image.jpg">
   <meta name="twitter:image:alt" content="A-B-Sy FABER Consulting — Heraldic Raven Emblem &amp; Brand Logo">
 
@@ -49,7 +49,7 @@
           "@id": "https://faberconsulting.buildandprotect.workers.dev/onboarding/#webpage",
           "url": "https://faberconsulting.buildandprotect.workers.dev/onboarding/",
           "name": "A-B-Sy FABER Consulting | Service Recommender & Client Onboarding",
-          "description": "Service Recommender & OECD/KYC-Aligned Client Onboarding for Physical Gold Procurement, Intermediary & Mandate Due Diligence, Market Compliance, Corporate Cyber Due Diligence, and Industrial Market Acquisition.",
+          "description": "Service Recommender & OECD/KYC-Aligned Client Onboarding for Physical Gold Procurement, Mandate & Facilitator Due Diligence, Market Compliance, Corporate Cyber Due Diligence, and Industrial Market Acquisition.",
           "isPartOf": { "@id": "https://faberconsulting.buildandprotect.workers.dev/#website" },
           "about": { "@id": "https://faberconsulting.buildandprotect.workers.dev/#organization" },
           "primaryImageOfPage": {
@@ -1327,9 +1327,9 @@
     }
 
     /* =========================================================================
-       INTERMEDIARY & MANDATE ALTERED OFFERING BANNER & PANEL
+       MANDATE & FACILITATOR ALTERED OFFERING BANNER & PANEL
        ========================================================================= */
-    .intermediary-mode-banner {
+    .mandate-mode-banner {
       display: none;
       margin: 0 0 20px;
       padding: 15px 18px;
@@ -1340,7 +1340,7 @@
       animation: fadeSlideUp 260ms ease forwards;
     }
 
-    .intermediary-mode-banner.active {
+    .mandate-mode-banner.active {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1348,12 +1348,12 @@
       gap: 12px 18px;
     }
 
-    .intermediary-banner-copy {
+    .mandate-banner-copy {
       flex: 1 1 360px;
       min-width: 0;
     }
 
-    .intermediary-banner-kicker {
+    .mandate-banner-kicker {
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.14em;
@@ -1362,27 +1362,27 @@
       margin-bottom: 4px;
     }
 
-    .intermediary-banner-copy p {
+    .mandate-banner-copy p {
       margin: 0;
       font-size: 0.88rem;
       color: var(--gold-champagne);
       line-height: 1.5;
     }
 
-    .intermediary-banner-actions {
+    .mandate-banner-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       flex-shrink: 0;
     }
 
-    .intermediary-offering-panel {
+    .mandate-offering-panel {
       display: none;
       margin-top: 24px;
       animation: fadeSlideUp 280ms ease forwards;
     }
 
-    .intermediary-offering-panel.active {
+    .mandate-offering-panel.active {
       display: block;
     }
 
@@ -1432,7 +1432,7 @@
       vertical-align: middle;
     }
 
-    .catalog-scope-tag.intermediary-tag {
+    .catalog-scope-tag.mandate-tag {
       background: rgba(229, 184, 91, 0.18);
       border: 1px solid var(--gold-border-strong);
       color: var(--gold-champagne);
@@ -1920,15 +1920,15 @@
       </div>
     </nav>
 
-    <!-- Intermediary / Mandate Active Mode Banner -->
-    <aside class="intermediary-mode-banner" id="intermediary-mode-banner" aria-live="polite">
-      <div class="intermediary-banner-copy">
-        <div class="intermediary-banner-kicker">✦ Tailored Intermediary &amp; Mandate Offering Active</div>
+    <!-- Mandate / Facilitator Active Mode Banner -->
+    <aside class="mandate-mode-banner" id="mandate-mode-banner" aria-live="polite">
+      <div class="mandate-banner-copy">
+        <div class="mandate-banner-kicker">✦ Tailored Mandate &amp; Facilitator Offering Active</div>
         <p>
           Showing our streamlined due-diligence, offer triage, market-compliance, pipeline-vetting, and forensic investigation options — excluding principal signing and transaction-execution services.
         </p>
       </div>
-      <div class="intermediary-banner-actions">
+      <div class="mandate-banner-actions">
         <button type="button" class="btn btn-outline btn-sm" id="btn-banner-full-catalog">View Full Service Offering</button>
         <button type="button" class="btn btn-ghost btn-sm" id="btn-banner-switch-profile">Switch Profile</button>
       </div>
@@ -1965,10 +1965,10 @@
           </label>
 
           <label class="option-card">
-            <input type="radio" name="persona" value="intermediary">
+            <input type="radio" name="persona" value="mandate">
             <span class="option-indicator" aria-hidden="true"></span>
             <span class="option-content">
-              <span class="option-title">Intermediary, mandate, or facilitator</span>
+              <span class="option-title">Mandate or facilitator</span>
               <span class="option-sub">Streamlined due-diligence offering: offer reality checks, pre-introduction vetting, stalled negotiations, pipeline building, market compliance, and forensic investigations.</span>
             </span>
           </label>
@@ -2107,7 +2107,7 @@
 
         <!-- Mandatory Pricing & Engagement Small Print -->
         <div class="small-print-box">
-          All prices net in EUR. German clients: 19% VAT applies. EU B2B with valid VAT ID and non-EU clients: reverse charge / net. Payment 100% in advance for Tiers 1–6 and Intermediary &amp; Mandate packages (Stripe or SEPA/SWIFT; 48 h ahead for Tiers 3–6 and Intermediary packages). Tiers 7–8 &amp; Track 10B: 100% on engagement confirmation (50/50 split possible above €10,000). Sessions via Google Meet with cameras enabled; rescheduling free with ≥24 h notice.
+          All prices net in EUR. German clients: 19% VAT applies. EU B2B with valid VAT ID and non-EU clients: reverse charge / net. Payment 100% in advance for Tiers 1–6 and Mandate &amp; Facilitator packages (Stripe or SEPA/SWIFT; 48 h ahead for Tiers 3–6 and Mandate &amp; Facilitator packages). Tiers 7–8 &amp; Track 10B: 100% on engagement confirmation (50/50 split possible above €10,000). Sessions via Google Meet with cameras enabled; rescheduling free with ≥24 h notice.
         </div>
 
         <div class="wizard-nav">
@@ -2164,7 +2164,6 @@
                   <option value="Principal">Principal</option>
                   <option value="Buyer">Buyer</option>
                   <option value="Seller representative">Seller representative</option>
-                  <option value="Intermediary">Intermediary</option>
                   <option value="Mandate">Mandate</option>
                   <option value="Facilitator">Facilitator</option>
                   <option value="Compliance officer">Compliance officer</option>
@@ -2446,15 +2445,15 @@
             </div>
           </div>
 
-          <!-- C5. CONDITIONAL: INTERMEDIARY, MANDATE, OR FACILITATOR -->
-          <div class="form-section persona-fields" id="fields-intermediary">
-            <h3 class="form-section-title">2. Intermediary &amp; Mandate Advisory Profile</h3>
-            <p class="form-section-note">Tailored compliance and due-diligence intake for intermediaries, mandates, and facilitators (non-transacting advisory scope).</p>
+          <!-- C5. CONDITIONAL: MANDATE OR FACILITATOR -->
+          <div class="form-section persona-fields" id="fields-mandate">
+            <h3 class="form-section-title">2. Mandate &amp; Facilitator Advisory Profile</h3>
+            <p class="form-section-note">Tailored compliance and due-diligence intake for mandates and facilitators (non-transacting advisory scope).</p>
 
             <div class="form-grid">
               <div class="field-group">
-                <label class="field-label" for="intermediaryFocus">Current advisory focus <span class="req-star">*</span></label>
-                <select class="field-select" id="intermediaryFocus" name="intermediaryFocus">
+                <label class="field-label" for="mandateFocus">Current advisory focus <span class="req-star">*</span></label>
+                <select class="field-select" id="mandateFocus" name="mandateFocus">
                   <option value="">Select current focus…</option>
                   <option value="Offer received — reality check needed">Offer received — reality check needed</option>
                   <option value="Pre-introduction counterparty screening">Pre-introduction counterparty screening</option>
@@ -2463,40 +2462,40 @@
                   <option value="Building a vetted introduction pipeline">Building a vetted introduction pipeline</option>
                   <option value="Forensic investigation / site verification">Forensic investigation / site verification</option>
                 </select>
-                <span class="field-error" id="err-intermediaryFocus">Please select your current advisory focus.</span>
+                <span class="field-error" id="err-mandateFocus">Please select your current advisory focus.</span>
               </div>
 
               <div class="field-group">
-                <label class="field-label" for="intermediaryScope">Mandate / introduction scope <span class="req-star">*</span></label>
-                <select class="field-select" id="intermediaryScope" name="intermediaryScope">
+                <label class="field-label" for="mandateScope">Mandate / introduction scope <span class="req-star">*</span></label>
+                <select class="field-select" id="mandateScope" name="mandateScope">
                   <option value="">Select scope…</option>
                   <option value="Representing or introducing a buyer">Representing or introducing a buyer</option>
                   <option value="Representing or introducing a seller or producer">Representing or introducing a seller or producer</option>
                   <option value="Co-mandate / deal-chain review">Co-mandate / deal-chain review</option>
                   <option value="Independent market &amp; compliance research">Independent market &amp; compliance research</option>
                 </select>
-                <span class="field-error" id="err-intermediaryScope">Please select your mandate or introduction scope.</span>
+                <span class="field-error" id="err-mandateScope">Please select your mandate or introduction scope.</span>
               </div>
 
               <div class="field-group full-width">
-                <label class="field-label" for="intermediaryMarkets">Target market(s) / trade corridor <span class="req-star">*</span></label>
-                <input class="field-input" type="text" id="intermediaryMarkets" name="intermediaryMarkets" placeholder="e.g. DRC / Uganda / Ghana → Dubai (UAE) / Europe">
-                <span class="field-error" id="err-intermediaryMarkets">Please specify the target market(s) or trade corridor.</span>
+                <label class="field-label" for="mandateMarkets">Target market(s) / trade corridor <span class="req-star">*</span></label>
+                <input class="field-input" type="text" id="mandateMarkets" name="mandateMarkets" placeholder="e.g. DRC / Uganda / Ghana → Dubai (UAE) / Europe">
+                <span class="field-error" id="err-mandateMarkets">Please specify the target market(s) or trade corridor.</span>
               </div>
 
               <div class="field-group full-width">
                 <div class="choice-stack">
                   <label class="choice-item">
-                    <input type="checkbox" id="intermediarySanctions" name="intermediarySanctions">
+                    <input type="checkbox" id="mandateSanctions" name="mandateSanctions">
                     <span>Neither I, my entity, nor any party I intend to introduce is knowingly subject to UN, EU, US OFAC, or UK HMT sanctions. <span class="req-star">*</span></span>
                   </label>
-                  <span class="field-error" id="err-intermediarySanctions">Sanctions compliance confirmation is required to proceed.</span>
+                  <span class="field-error" id="err-mandateSanctions">Sanctions compliance confirmation is required to proceed.</span>
 
                   <label class="choice-item">
-                    <input type="checkbox" id="intermediaryCompliance" name="intermediaryCompliance">
+                    <input type="checkbox" id="mandateCompliance" name="mandateCompliance">
                     <span>I confirm that all advisory fee funds originate from lawful sources and that I am seeking independent due diligence, compliance, or advisory support aligned with AML/KYC and OECD standards. <span class="req-star">*</span></span>
                   </label>
-                  <span class="field-error" id="err-intermediaryCompliance">Lawful fee origin and compliance confirmation is required to proceed.</span>
+                  <span class="field-error" id="err-mandateCompliance">Lawful fee origin and compliance confirmation is required to proceed.</span>
                 </div>
               </div>
             </div>
@@ -2573,21 +2572,21 @@
     </div><!-- /.panel -->
 
     <!-- =========================================================================
-         ALTERED INTERMEDIARY & MANDATE SERVICE OFFERING (AUTO-DISPLAYED FOR INTERMEDIARIES)
+         ALTERED MANDATE & FACILITATOR SERVICE OFFERING (AUTO-DISPLAYED FOR MANDATES & FACILITATORS)
          ========================================================================= -->
-    <section class="panel intermediary-offering-panel" id="intermediary-offering-panel" aria-label="Tailored Intermediary and Mandate Service Offering">
-      <div class="step-kicker">Tailored Intermediary &amp; Mandate Offering</div>
+    <section class="panel mandate-offering-panel" id="mandate-offering-panel" aria-label="Tailored Mandate and Facilitator Service Offering">
+      <div class="step-kicker">Tailored Mandate &amp; Facilitator Offering</div>
       <h2 class="step-title" style="margin-bottom:6px;">Due Diligence, Market Compliance &amp; Forensic Packages</h2>
       <p class="step-desc" style="margin-bottom:14px;">
         Focused on lighter pre-introduction due diligence, offer triage, stalled negotiations, pipeline vetting, market compliance, and forensic escalation — without principal signing or transaction-execution tiers. Expand any package to inspect scope or select directly.
       </p>
-      <div class="catalog-list" id="intermediary-catalog-mount"></div>
+      <div class="catalog-list" id="mandate-catalog-mount"></div>
 
       <div class="offering-scope-note">
         <span>
           <strong>Need our complete firm-wide offering?</strong> Principal signing/SPA security (Tier 5), buyer sourcing sprints (Tier 6), live transaction oversight (Tier 8), industrial advisory (Tier 9), and exclusive seller mandates (Track 10A) remain available in our full service catalogue.
         </span>
-        <button type="button" class="btn btn-outline btn-sm" id="btn-intermediary-open-full">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-mandate-open-full">
           Inspect Full Service Offering →
         </button>
       </div>
@@ -2598,13 +2597,13 @@
          ========================================================================= -->
     <div class="catalog-toggle-wrap">
       <button type="button" class="btn btn-outline" id="btn-toggle-catalog" aria-expanded="false" aria-controls="catalog-drawer">
-        View Full Service Offering (All Tiers, Intermediary Packages &amp; Add-Ons)
+        View Full Service Offering (All Tiers, Mandate &amp; Facilitator Packages &amp; Add-Ons)
       </button>
     </div>
 
     <section class="panel catalog-drawer" id="catalog-drawer" aria-label="Full Service Catalog">
       <div class="step-kicker">Complete Advisory Architecture</div>
-      <h2 class="step-title" style="margin-bottom:6px;">Full Service Offering — Intermediary Packages, 10-Tier Ladder &amp; Add-Ons</h2>
+      <h2 class="step-title" style="margin-bottom:6px;">Full Service Offering — Mandate &amp; Facilitator Packages, 10-Tier Ladder &amp; Add-Ons</h2>
       <p class="step-desc" style="margin-bottom:14px;">Expand any package or tier below to inspect scope, pricing, and turnaround — or select directly for onboarding.</p>
       <div class="catalog-list" id="catalog-list-mount"></div>
 
@@ -2663,7 +2662,7 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxv4ymo0OaLIr5eaQRHniYpGmtq3mw5R3ADF_7PBHSDFFePghlbOSsaE4Czl5HC3lrByQ/exec";
 
     // =========================================================================
-    // SERVICE CATALOG DATA (10-Tier Ladder + Intermediary & Mandate Track)
+    // SERVICE CATALOG DATA (10-Tier Ladder + Mandate & Facilitator Track)
     // =========================================================================
     const SERVICES = {
       tier1: {
@@ -2679,10 +2678,10 @@
           "Rapid review of one specific gold offer, seller claim, or transaction procedure",
           "Instant screening against known fraud patterns (unrealistic LBMA discounts, \"fluid\" procedures, paper-only SKR/diplomatic cargo claims, predatory upfront fees)",
           "Clear Go / Investigate Further / Walk Away verdict",
-          "€50 fully creditable toward a Tier 3, Tier 4, or Intermediary package booking within 14 days"
+          "€50 fully creditable toward a Tier 3, Tier 4, or Mandate & Facilitator package booking within 14 days"
         ],
         complementary: ["tier2", "tier3"],
-        intermediaryComplementary: ["intermediary_dd", "tier3"],
+        mandateComplementary: ["mandate_dd", "tier3"],
         defaultPersona: "buyer"
       },
       tier2: {
@@ -2701,7 +2700,7 @@
           "20-minute live risk briefing call"
         ],
         complementary: ["tier3", "tier5"],
-        intermediaryComplementary: ["intermediary_dd", "intermediary_compliance"],
+        mandateComplementary: ["mandate_dd", "mandate_compliance"],
         defaultPersona: "buyer"
       },
       tier3: {
@@ -2720,13 +2719,13 @@
           "Export & cost realism check"
         ],
         complementary: ["tier4", "tier5"],
-        intermediaryComplementary: ["intermediary_compliance", "tier4"],
+        mandateComplementary: ["mandate_compliance", "tier4"],
         defaultPersona: "buyer"
       },
-      intermediary_compliance: {
-        id: "intermediary_compliance",
-        badge: "Intermediary · Market Compliance",
-        name: "Market & Regulatory Compliance Briefing (Intermediaries & Mandates)",
+      mandate_compliance: {
+        id: "mandate_compliance",
+        badge: "Mandates & Facilitators · Compliance",
+        name: "Market & Regulatory Compliance Briefing (Mandates & Facilitators)",
         price: "€350",
         format: "60-minute live compliance consultation + written Market Compliance Brief",
         turnaround: "Written brief within 48 h",
@@ -2735,32 +2734,32 @@
           "60-minute live video consultation via Google Meet",
           "Origin & exit market compliance rules (DRC, Uganda, Kenya, Ghana / GoldBod, Tanzania, Dubai DMCC / UAE, Oman, EU & German GwG/AWV)",
           "OECD Annex II, ICGLR certification, and UN / EU / US OFAC / UK HMT sanctions boundaries",
-          "Clear intermediary & mandate compliance guardrails (what due diligence to require before introducing counterparties)",
+          "Clear mandate & facilitator compliance guardrails (what due diligence to require before introducing counterparties)",
           "1–2 page written Market & Corridor Compliance Brief delivered within 48 h",
           "€150 creditable toward a larger due-diligence engagement within 30 days"
         ],
-        complementary: ["intermediary_dd", "intermediary_pipeline"],
-        intermediaryComplementary: ["intermediary_dd", "intermediary_pipeline"],
-        defaultPersona: "intermediary"
+        complementary: ["mandate_dd", "mandate_pipeline"],
+        mandateComplementary: ["mandate_dd", "mandate_pipeline"],
+        defaultPersona: "mandate"
       },
-      intermediary_dd: {
-        id: "intermediary_dd",
-        badge: "Intermediary · Light DD",
-        name: "Intermediary Counterparty & Reputation Pre-Diligence Pack",
+      mandate_dd: {
+        id: "mandate_dd",
+        badge: "Mandates & Facilitators · Light DD",
+        name: "Counterparty & Reputation Pre-Diligence Pack (Mandates & Facilitators)",
         price: "€420",
         format: "Individual AML/KYC + baseline corporate pre-check + 30-min risk debrief",
         turnaround: "48–72 h turnaround",
-        summary: "Lighter pre-introduction due diligence for mandates and facilitators verifying a seller, buyer, or co-intermediary before staking their reputation on an introduction.",
+        summary: "Lighter pre-introduction due diligence for mandates and facilitators verifying a seller, buyer, or co-mandate before staking their reputation on an introduction.",
         inclusions: [
           "Individual AML/KYC screening for 1 key contact (passport bio-data/MRZ check, PEP & UN/EU/OFAC/UK HMT sanctions screening, adverse media scan)",
           "Baseline corporate existence, registry & adverse-media pre-check on the counterparty entity",
-          "Offer & mandate-chain red-flag audit (spotting broker daisy chains, recycled documents, and unverified intermediaries)",
+          "Offer & mandate-chain red-flag audit (spotting broker daisy chains, recycled documents, and unverified third parties)",
           "30-minute live risk debrief call with clear Proceed / Escalate / Decline guidance",
           "Written Pre-Introduction Risk Summary delivered within 48–72 h"
         ],
-        complementary: ["intermediary_compliance", "tier7"],
-        intermediaryComplementary: ["intermediary_compliance", "tier7"],
-        defaultPersona: "intermediary"
+        complementary: ["mandate_compliance", "tier7"],
+        mandateComplementary: ["mandate_compliance", "tier7"],
+        defaultPersona: "mandate"
       },
       tier4: {
         id: "tier4",
@@ -2779,13 +2778,13 @@
           "Licensed frameworks and checklists included"
         ],
         complementary: ["tier6", "tier5"],
-        intermediaryComplementary: ["intermediary_pipeline", "intermediary_compliance"],
+        mandateComplementary: ["mandate_pipeline", "mandate_compliance"],
         defaultPersona: "buyer"
       },
-      intermediary_pipeline: {
-        id: "intermediary_pipeline",
-        badge: "Intermediary · Pipeline",
-        name: "Intermediary Pipeline & Mandate Vetting Blueprint",
+      mandate_pipeline: {
+        id: "mandate_pipeline",
+        badge: "Mandates & Facilitators · Pipeline",
+        name: "Pipeline & Mandate Vetting Blueprint (Mandates & Facilitators)",
         price: "€790",
         format: "14-day sprint (two 60-min sessions + written Vetting Playbook)",
         turnaround: "14-day structured sprint",
@@ -2795,11 +2794,11 @@
           "Session 1: Filtering real producers and genuine buyers vs. broker daisy chains & recycled offers",
           "Session 2: Qualifying up to 2 active counterparties/leads and structuring repeatable compliance screening workflows",
           "Includes 1 Rapid Counterparty & Identity Check (Tier 2 equivalent) + baseline corporate pre-check",
-          "Written Intermediary Qualification & Due-Diligence Playbook (red-flag scorecards, intake checklists, market compliance guardrails)"
+          "Written Mandate & Facilitator Qualification Playbook (red-flag scorecards, intake checklists, market compliance guardrails)"
         ],
-        complementary: ["intermediary_dd", "intermediary_compliance"],
-        intermediaryComplementary: ["intermediary_dd", "intermediary_compliance"],
-        defaultPersona: "intermediary"
+        complementary: ["mandate_dd", "mandate_compliance"],
+        mandateComplementary: ["mandate_dd", "mandate_compliance"],
+        defaultPersona: "mandate"
       },
       tier5: {
         id: "tier5",
@@ -2817,7 +2816,7 @@
           "3–5 business days turnaround"
         ],
         complementary: ["tier7", "tier6"],
-        intermediaryComplementary: ["intermediary_dd", "tier7"],
+        mandateComplementary: ["mandate_dd", "tier7"],
         defaultPersona: "buyer",
         principalOnly: true
       },
@@ -2838,7 +2837,7 @@
           "Bespoke written Buyer Sourcing & Risk Control Playbook"
         ],
         complementary: ["tier7", "tier5"],
-        intermediaryComplementary: ["intermediary_pipeline", "intermediary_dd"],
+        mandateComplementary: ["mandate_pipeline", "mandate_dd"],
         defaultPersona: "buyer",
         principalOnly: true
       },
@@ -2859,7 +2858,7 @@
           "Written Corporate Risk Summary Report + 60-minute executive debrief (3–5 business days)"
         ],
         complementary: ["tier8", "tier5"],
-        intermediaryComplementary: ["track10b", "intermediary_compliance"],
+        mandateComplementary: ["track10b", "mandate_compliance"],
         defaultPersona: "institutional"
       },
       tier8: {
@@ -2880,7 +2879,7 @@
           "Two 60-minute compliance calls, Board-ready Executive Due Diligence Dossier & Live Risk Oversight Log"
         ],
         complementary: ["track10b", "tier7"],
-        intermediaryComplementary: ["track10b", "tier7"],
+        mandateComplementary: ["track10b", "tier7"],
         defaultPersona: "institutional",
         principalOnly: true
       },
@@ -2900,7 +2899,7 @@
           "Investor-grade documentation, SOPs, and bi-weekly executive reporting"
         ],
         complementary: ["tier7", "track10a"],
-        intermediaryComplementary: ["intermediary_compliance", "tier7"],
+        mandateComplementary: ["mandate_compliance", "tier7"],
         defaultPersona: "industrial",
         principalOnly: true
       },
@@ -2921,7 +2920,7 @@
           "Audit-ready OECD & ICGLR compliance records"
         ],
         complementary: ["tier9", "track10b"],
-        intermediaryComplementary: ["tier7", "track10b"],
+        mandateComplementary: ["tier7", "track10b"],
         defaultPersona: "producer",
         producerOnly: true
       },
@@ -2950,32 +2949,32 @@
           }
         ],
         complementary: ["tier8", "tier7"],
-        intermediaryComplementary: ["tier7", "intermediary_compliance"],
+        mandateComplementary: ["tier7", "mandate_compliance"],
         defaultPersona: "institutional"
       }
     };
 
-    const INTERMEDIARY_LIGHTER_IDS = [
+    const MANDATE_LIGHTER_IDS = [
       "tier1",
       "tier2",
       "tier3",
-      "intermediary_compliance",
-      "intermediary_dd",
+      "mandate_compliance",
+      "mandate_dd",
       "tier4",
-      "intermediary_pipeline"
+      "mandate_pipeline"
     ];
-    const INTERMEDIARY_DEEP_IDS = ["tier7", "track10b"];
-    const INTERMEDIARY_SERVICE_IDS = INTERMEDIARY_LIGHTER_IDS.concat(INTERMEDIARY_DEEP_IDS);
-    const INTERMEDIARY_DEDICATED_IDS = [
-      "intermediary_compliance",
-      "intermediary_dd",
-      "intermediary_pipeline"
+    const MANDATE_DEEP_IDS = ["tier7", "track10b"];
+    const MANDATE_SERVICE_IDS = MANDATE_LIGHTER_IDS.concat(MANDATE_DEEP_IDS);
+    const MANDATE_DEDICATED_IDS = [
+      "mandate_compliance",
+      "mandate_dd",
+      "mandate_pipeline"
     ];
 
     const PERSONA_LABELS = {
       buyer: "Gold buyer / trading company",
       family_office: "Family office / investor",
-      intermediary: "Intermediary, mandate, or facilitator",
+      mandate: "Mandate or facilitator",
       producer: "Producer, cooperative, refinery, or testing facility",
       industrial: "Industrial company / manufacturer / project developer",
       institutional: "Institutional buyer (bank-grade compliance needs)"
@@ -2997,10 +2996,10 @@
         tier: "tier2",
         budgetTier: null
       },
-      intermediary_vetting: {
-        id: "intermediary_vetting",
+      mandate_vetting: {
+        id: "mandate_vetting",
         label: "I need lighter pre-introduction due diligence to verify a counterparty, company, or mandate chain",
-        tier: "intermediary_dd",
+        tier: "mandate_dd",
         budgetTier: "tier2"
       },
       stalled_negotiation: {
@@ -3009,8 +3008,8 @@
         tier: "tier3",
         budgetTier: "tier1"
       },
-      intermediary_stalled: {
-        id: "intermediary_stalled",
+      mandate_stalled: {
+        id: "mandate_stalled",
         label: "Negotiations are stalled or I need an objective diagnostic of proposed procedures and red flags",
         tier: "tier3",
         budgetTier: "tier1"
@@ -3024,7 +3023,7 @@
       market_compliance: {
         id: "market_compliance",
         label: "I have compliance or regulatory questions concerning origin or exit markets (African hubs, Dubai/UAE, EU/Germany, OECD/ICGLR, sanctions)",
-        tier: "intermediary_compliance",
+        tier: "mandate_compliance",
         budgetTier: "tier1"
       },
       pre_spa_security: {
@@ -3039,10 +3038,10 @@
         tier: "tier6",
         budgetTier: "tier4"
       },
-      intermediary_pipeline_challenge: {
-        id: "intermediary_pipeline_challenge",
+      mandate_pipeline_challenge: {
+        id: "mandate_pipeline_challenge",
         label: "I want to build a repeatable, compliant introduction pipeline and filter out broker daisy chains",
-        tier: "intermediary_pipeline",
+        tier: "mandate_pipeline",
         budgetTier: "tier4"
       },
       corporate_onboarding: {
@@ -3074,12 +3073,12 @@
         label: "I need deep forensic investigation, threat intelligence, or physical site verification",
         tier: "track10b",
         budgetTier: "tier8",
-        intermediaryBudgetTier: "tier7"
+        mandateBudgetTier: "tier7"
       }
     };
 
     // Tailored Step 2 challenges per Step 1 persona
-    // Intermediary excludes signing, SPA, wire, LC, and shipment execution; focuses on offer triage,
+    // Mandate / Facilitator excludes signing, SPA, wire, LC, and shipment execution; focuses on offer triage,
     // lighter due diligence, stalled negotiations, fake sellers, pipeline vetting, market compliance, and forensics.
     // Producer strictly skips buyer-centric options and sees ONLY Tier 9, Track 10A, and Track 10B.
     const PERSONA_CHALLENGES = {
@@ -3106,13 +3105,13 @@
         "industrial_consulting",
         "forensic_threat"
       ],
-      intermediary: [
+      mandate: [
         "offer_triage",
-        "intermediary_vetting",
-        "intermediary_stalled",
+        "mandate_vetting",
+        "mandate_stalled",
         "learn_seller",
         "market_compliance",
-        "intermediary_pipeline_challenge",
+        "mandate_pipeline_challenge",
         "forensic_threat"
       ],
       producer: [
@@ -3175,8 +3174,8 @@
     const challengeOptionsEl = document.getElementById("challenge-options");
     const step2DescEl = document.getElementById("step2-desc");
     const onboardingForm = document.getElementById("onboarding-form");
-    const intermediaryBannerEl = document.getElementById("intermediary-mode-banner");
-    const intermediaryOfferingPanelEl = document.getElementById("intermediary-offering-panel");
+    const mandateBannerEl = document.getElementById("mandate-mode-banner");
+    const mandateOfferingPanelEl = document.getElementById("mandate-offering-panel");
     const heroKickerEl = document.getElementById("hero-kicker");
     const heroHeadingEl = document.getElementById("hero-heading");
     const heroSubEl = document.getElementById("hero-sub");
@@ -3189,9 +3188,9 @@
       sub: "Answer three focused questions to identify the exact advisory, due-diligence, market-compliance, or commercial mandate tier suited to your role — followed by streamlined OECD & KYC-aligned intake."
     };
 
-    const INTERMEDIARY_HERO = {
-      kicker: "Intermediary & Mandate Advisory · Due Diligence",
-      headingHtml: 'Lighter Due Diligence &amp; Market Compliance for <span class="gold-highlight">Intermediaries &amp; Mandates</span>',
+    const MANDATE_HERO = {
+      kicker: "Mandate & Facilitator Advisory · Due Diligence",
+      headingHtml: 'Lighter Due Diligence &amp; Market Compliance for <span class="gold-highlight">Mandates &amp; Facilitators</span>',
       sub: "Streamlined selection focused on offer triage, pre-introduction vetting, stalled negotiations, fake-seller filtration, pipeline building, market compliance, and forensic investigation — with full catalogue access anytime."
     };
 
@@ -3233,10 +3232,10 @@
       toggleCatalogBtn.setAttribute("aria-expanded", String(isOpen));
       if (isOpen) {
         toggleCatalogBtn.textContent = "Hide Full Service Offering";
-      } else if (state.persona === "intermediary") {
+      } else if (state.persona === "mandate") {
         toggleCatalogBtn.textContent = "View Full Service Offering (All Tiers, Principal Mandates & Add-Ons)";
       } else {
-        toggleCatalogBtn.textContent = "View Full Service Offering (All Tiers, Intermediary Packages & Add-Ons)";
+        toggleCatalogBtn.textContent = "View Full Service Offering (All Tiers, Mandate & Facilitator Packages & Add-Ons)";
       }
     }
 
@@ -3249,17 +3248,17 @@
     }
 
     function syncPersonaModeUI() {
-      const isIntermediary = state.persona === "intermediary";
+      const isMandate = state.persona === "mandate";
 
-      if (intermediaryBannerEl) {
-        intermediaryBannerEl.classList.toggle("active", isIntermediary);
+      if (mandateBannerEl) {
+        mandateBannerEl.classList.toggle("active", isMandate);
       }
-      if (intermediaryOfferingPanelEl) {
-        intermediaryOfferingPanelEl.classList.toggle("active", isIntermediary);
+      if (mandateOfferingPanelEl) {
+        mandateOfferingPanelEl.classList.toggle("active", isMandate);
       }
 
       if (heroKickerEl && heroHeadingEl && heroSubEl) {
-        const cfg = isIntermediary ? INTERMEDIARY_HERO : DEFAULT_HERO;
+        const cfg = isMandate ? MANDATE_HERO : DEFAULT_HERO;
         heroKickerEl.textContent = cfg.kicker;
         heroHeadingEl.innerHTML = cfg.headingHtml;
         heroSubEl.textContent = cfg.sub;
@@ -3268,8 +3267,8 @@
       // Keep URL query parameter in sync so refreshing reflects the active profile
       try {
         const url = new URL(window.location.href);
-        if (isIntermediary) {
-          url.searchParams.set("persona", "intermediary");
+        if (isMandate) {
+          url.searchParams.set("persona", "mandate");
         } else if (url.searchParams.has("persona")) {
           url.searchParams.delete("persona");
         }
@@ -3307,8 +3306,8 @@
 
       if (state.persona === "producer") {
         step2DescEl.textContent = "Showing mandates and advisory services tailored specifically for producers, cooperatives, refineries, and testing facilities.";
-      } else if (state.persona === "intermediary") {
-        step2DescEl.textContent = "Streamlined for intermediaries and mandates: focused on offer reality checks, lighter due diligence, stalled negotiations, fake-seller filtering, pipeline vetting, market compliance, and forensic investigation (no signing or transacting tiers).";
+      } else if (state.persona === "mandate") {
+        step2DescEl.textContent = "Streamlined for mandates and facilitators: focused on offer reality checks, lighter due diligence, stalled negotiations, fake-seller filtering, pipeline vetting, market compliance, and forensic investigation (no signing or transacting tiers).";
       } else {
         step2DescEl.textContent = "Select the single priority that requires immediate advisory clarity for your profile.";
       }
@@ -3352,8 +3351,8 @@
       state.originalTierId = chosenTier;
       state.budgetDowngraded = false;
 
-      const budgetFallback = (state.persona === "intermediary" && challengeObj.intermediaryBudgetTier)
-        ? challengeObj.intermediaryBudgetTier
+      const budgetFallback = (state.persona === "mandate" && challengeObj.mandateBudgetTier)
+        ? challengeObj.mandateBudgetTier
         : challengeObj.budgetTier;
 
       if (state.budget && budgetFallback) {
@@ -3375,8 +3374,8 @@
       let whyText = `Matched to your profile as ${personaArticle} <strong>${escapeHtml(personaLabel)}</strong>`;
       if (!state.directCatalogSelection && CHALLENGES[state.challenge]) {
         whyText += ` addressing: <em>“${escapeHtml(challengeLabel)}”</em>.`;
-      } else if (state.directCatalogSource === "intermediary") {
-        whyText += ` via direct selection from our tailored Intermediary &amp; Mandate service offering.`;
+      } else if (state.directCatalogSource === "mandate") {
+        whyText += ` via direct selection from our tailored Mandate &amp; Facilitator service offering.`;
       } else {
         whyText += ` via direct selection from our full service catalogue.`;
       }
@@ -3472,8 +3471,8 @@
       if (state.budgetDowngraded && state.originalTierId !== service.id) {
         compIds.push(state.originalTierId);
       }
-      const sourceComps = (state.persona === "intermediary" && service.intermediaryComplementary)
-        ? service.intermediaryComplementary
+      const sourceComps = (state.persona === "mandate" && service.mandateComplementary)
+        ? service.mandateComplementary
         : (service.complementary || []);
 
       sourceComps.forEach((cid) => {
@@ -3481,7 +3480,7 @@
           if (state.persona === "producer" && !["tier9", "track10a", "track10b"].includes(cid)) {
             return;
           }
-          if (state.persona === "intermediary" && !INTERMEDIARY_SERVICE_IDS.includes(cid)) {
+          if (state.persona === "mandate" && !MANDATE_SERVICE_IDS.includes(cid)) {
             return;
           }
           compIds.push(cid);
@@ -3540,17 +3539,17 @@
 
       if (state.persona === "buyer" || state.persona === "family_office") {
         document.getElementById("fields-buyer").classList.add("active");
-      } else if (state.persona === "intermediary") {
-        document.getElementById("fields-intermediary").classList.add("active");
-        const focusSelect = document.getElementById("intermediaryFocus");
+      } else if (state.persona === "mandate") {
+        document.getElementById("fields-mandate").classList.add("active");
+        const focusSelect = document.getElementById("mandateFocus");
         if (focusSelect && !focusSelect.value && state.challenge) {
           const challengeToFocus = {
             offer_triage: "Offer received — reality check needed",
-            intermediary_vetting: "Pre-introduction counterparty screening",
-            intermediary_stalled: "Negotiations stalled / procedure review",
+            mandate_vetting: "Pre-introduction counterparty screening",
+            mandate_stalled: "Negotiations stalled / procedure review",
             learn_seller: "Building a vetted introduction pipeline",
             market_compliance: "Market & regulatory compliance inquiry",
-            intermediary_pipeline_challenge: "Building a vetted introduction pipeline",
+            mandate_pipeline_challenge: "Building a vetted introduction pipeline",
             forensic_threat: "Forensic investigation / site verification"
           };
           if (challengeToFocus[state.challenge]) {
@@ -3642,21 +3641,21 @@
         if (!document.getElementById("fundsDeclaration").checked) {
           markError("fundsDeclaration", "err-fundsDeclaration");
         }
-      } else if (state.persona === "intermediary") {
-        if (!document.getElementById("intermediaryFocus").value.trim()) {
-          markError("intermediaryFocus", "err-intermediaryFocus");
+      } else if (state.persona === "mandate") {
+        if (!document.getElementById("mandateFocus").value.trim()) {
+          markError("mandateFocus", "err-mandateFocus");
         }
-        if (!document.getElementById("intermediaryScope").value.trim()) {
-          markError("intermediaryScope", "err-intermediaryScope");
+        if (!document.getElementById("mandateScope").value.trim()) {
+          markError("mandateScope", "err-mandateScope");
         }
-        if (!document.getElementById("intermediaryMarkets").value.trim()) {
-          markError("intermediaryMarkets", "err-intermediaryMarkets");
+        if (!document.getElementById("mandateMarkets").value.trim()) {
+          markError("mandateMarkets", "err-mandateMarkets");
         }
-        if (!document.getElementById("intermediarySanctions").checked) {
-          markError("intermediarySanctions", "err-intermediarySanctions");
+        if (!document.getElementById("mandateSanctions").checked) {
+          markError("mandateSanctions", "err-mandateSanctions");
         }
-        if (!document.getElementById("intermediaryCompliance").checked) {
-          markError("intermediaryCompliance", "err-intermediaryCompliance");
+        if (!document.getElementById("mandateCompliance").checked) {
+          markError("mandateCompliance", "err-mandateCompliance");
         }
       } else if (state.persona === "producer") {
         if (!document.getElementById("productionSiteRegion").value.trim()) {
@@ -3716,7 +3715,7 @@
       const nowIso = new Date().toISOString();
       const service = SERVICES[state.recommendedTierId] || SERVICES.tier1;
       const isBuyerType = state.persona === "buyer" || state.persona === "family_office";
-      const isIntermediary = state.persona === "intermediary";
+      const isMandate = state.persona === "mandate";
       const isProducer = state.persona === "producer";
       const isIndustrial = state.persona === "industrial";
       const isInstitutional = state.persona === "institutional";
@@ -3750,14 +3749,14 @@
 
         transactionStage: isBuyerType
           ? document.getElementById("transactionStage").value.trim()
-          : (isIntermediary ? document.getElementById("intermediaryFocus").value.trim() : ""),
+          : (isMandate ? document.getElementById("mandateFocus").value.trim() : ""),
         approxVolume: isBuyerType ? document.getElementById("approxVolume").value.trim() : "",
         sanctionsDeclaration: isBuyerType
           ? (document.getElementById("sanctionsDeclaration").checked ? "Confirmed" : "")
-          : (isIntermediary && document.getElementById("intermediarySanctions").checked ? "Confirmed" : ""),
+          : (isMandate && document.getElementById("mandateSanctions").checked ? "Confirmed" : ""),
         fundsDeclaration: isBuyerType
           ? (document.getElementById("fundsDeclaration").checked ? "Confirmed" : "")
-          : (isIntermediary && document.getElementById("intermediaryCompliance").checked ? "Confirmed" : ""),
+          : (isMandate && document.getElementById("mandateCompliance").checked ? "Confirmed" : ""),
 
         productionSiteRegion: isProducer ? document.getElementById("productionSiteRegion").value.trim() : "",
         licencesHeld: isProducer ? licences : "",
@@ -3771,12 +3770,12 @@
         industrySector: isIndustrial ? document.getElementById("industrySector").value.trim() : "",
         projectCountry: isIndustrial
           ? document.getElementById("projectCountry").value.trim()
-          : (isIntermediary ? document.getElementById("intermediaryMarkets").value.trim() : ""),
+          : (isMandate ? document.getElementById("mandateMarkets").value.trim() : ""),
         requestNature: isIndustrial
           ? document.getElementById("industrialRequestNature").value.trim()
           : (isInstitutional
             ? document.getElementById("institutionalEngagementReason").value.trim()
-            : (isIntermediary ? document.getElementById("intermediaryScope").value.trim() : "")),
+            : (isMandate ? document.getElementById("mandateScope").value.trim() : "")),
 
         entityJurisdiction: isInstitutional ? document.getElementById("entityJurisdiction").value.trim() : "",
         complianceOfficer: isInstitutional ? document.getElementById("complianceOfficer").value.trim() : "",
@@ -3784,7 +3783,7 @@
 
         gdprConsent: `Consented (${nowIso})`,
         newsletterOptIn: Boolean(document.getElementById("newsletterOptIn")?.checked),
-        source: isIntermediary ? "Website Recommender (Intermediary Track)" : "Website Recommender"
+        source: isMandate ? "Website Recommender (Mandate & Facilitator Track)" : "Website Recommender"
       };
     }
 
@@ -4063,15 +4062,15 @@
     });
 
     // =========================================================================
-    // CATALOG RENDERING (TAILORED INTERMEDIARY OFFERING + FULL SERVICE LADDER)
+    // CATALOG RENDERING (TAILORED MANDATE & FACILITATOR OFFERING + FULL LADDER)
     // =========================================================================
     function renderCatalogItemHtml(id, options = {}) {
       const s = SERVICES[id];
       if (!s) return "";
       let tagHtml = "";
       if (options.showScopeTags) {
-        if (INTERMEDIARY_DEDICATED_IDS.includes(id)) {
-          tagHtml = `<span class="catalog-scope-tag intermediary-tag">Intermediary Track</span>`;
+        if (MANDATE_DEDICATED_IDS.includes(id)) {
+          tagHtml = `<span class="catalog-scope-tag mandate-tag">Mandate / Facilitator</span>`;
         } else if (s.producerOnly) {
           tagHtml = `<span class="catalog-scope-tag principal-tag">Sellers / Producers</span>`;
         } else if (s.principalOnly) {
@@ -4128,14 +4127,14 @@
       });
     }
 
-    function renderIntermediaryCatalog() {
-      const mount = document.getElementById("intermediary-catalog-mount");
+    function renderMandateCatalog() {
+      const mount = document.getElementById("mandate-catalog-mount");
       if (!mount) return;
       mount.innerHTML = `
         <div class="catalog-group-heading">Lighter Due-Diligence, Offer Triage &amp; Market Compliance Packages</div>
-        ${INTERMEDIARY_LIGHTER_IDS.map((id) => renderCatalogItemHtml(id, { source: "intermediary" })).join("")}
+        ${MANDATE_LIGHTER_IDS.map((id) => renderCatalogItemHtml(id, { source: "mandate" })).join("")}
         <div class="catalog-group-heading">Deep Corporate Due Diligence &amp; Forensic Escalation</div>
-        ${INTERMEDIARY_DEEP_IDS.map((id) => renderCatalogItemHtml(id, { source: "intermediary" })).join("")}
+        ${MANDATE_DEEP_IDS.map((id) => renderCatalogItemHtml(id, { source: "mandate" })).join("")}
       `;
       bindDirectSelectButtons(mount);
     }
@@ -4147,11 +4146,11 @@
         "tier1", "tier2", "tier3", "tier4", "tier5",
         "tier6", "tier7", "tier8", "tier9", "track10a", "track10b"
       ];
-      const showScopeTags = state.persona === "intermediary";
+      const showScopeTags = state.persona === "mandate";
 
       mount.innerHTML = `
-        <div class="catalog-group-heading">Tailored Intermediary &amp; Mandate Packages (Lighter Due Diligence &amp; Market Compliance)</div>
-        ${INTERMEDIARY_DEDICATED_IDS.map((id) => renderCatalogItemHtml(id, { source: "full", showScopeTags })).join("")}
+        <div class="catalog-group-heading">Tailored Mandate &amp; Facilitator Packages (Lighter Due Diligence &amp; Market Compliance)</div>
+        ${MANDATE_DEDICATED_IDS.map((id) => renderCatalogItemHtml(id, { source: "full", showScopeTags })).join("")}
         <div class="catalog-group-heading">Complete 10-Tier Advisory, Verification &amp; Commercial Mandate Ladder</div>
         ${coreTierIds.map((id) => renderCatalogItemHtml(id, { source: "full", showScopeTags })).join("")}
       `;
@@ -4223,9 +4222,9 @@
       btnBannerSwitchProfile.addEventListener("click", () => goToStep(1));
     }
 
-    const btnIntermediaryOpenFull = document.getElementById("btn-intermediary-open-full");
-    if (btnIntermediaryOpenFull) {
-      btnIntermediaryOpenFull.addEventListener("click", () => openFullCatalog(true));
+    const btnMandateOpenFull = document.getElementById("btn-mandate-open-full");
+    if (btnMandateOpenFull) {
+      btnMandateOpenFull.addEventListener("click", () => openFullCatalog(true));
     }
 
     document.getElementById("btn-start-over").addEventListener("click", () => {
@@ -4264,9 +4263,8 @@
       const viewParam = (params.get("view") || "").trim().toLowerCase();
 
       const aliasMap = {
-        intermediary: "intermediary",
-        mandate: "intermediary",
-        facilitator: "intermediary",
+        mandate: "mandate",
+        facilitator: "mandate",
         buyer: "buyer",
         family_office: "family_office",
         producer: "producer",
@@ -4304,7 +4302,7 @@
     }
 
     document.getElementById("footer-year").textContent = new Date().getFullYear();
-    renderIntermediaryCatalog();
+    renderMandateCatalog();
     renderFullCatalog();
     initFromUrlParams();
   </script>

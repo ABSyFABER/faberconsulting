@@ -706,7 +706,7 @@
       document.getElementById("modal-title").textContent = `${a.fullName} — ${a.company}`;
       showBanner("modal-banner", "", "");
 
-      const isIntermediary = a.personaKey === "intermediary";
+      const isMandate = a.personaKey === "mandate" || a.personaKey === "intermediary";
       const items = [
         ["Corporate Email", `${a.corporateEmail} (${a.corporateEmailVerified ? "VERIFIED" : "PENDING"})`],
         ["Gmail (Docs / Calendar / Meet)", a.gmailEmail ? `${a.gmailEmail} (${a.gmailEmailVerified ? "VERIFIED" : "PENDING"})` : "Not provided"],
@@ -717,19 +717,19 @@
         ["Selected Service", `${a.recommendedTier} (${a.tierPrice})`],
         ["Challenge", a.challenge],
         ["Priority / Urgent", a.urgent],
-        isIntermediary
+        isMandate
           ? ["Advisory Focus", a.transactionStage]
           : ["Transaction Stage / Volume", [a.transactionStage, a.approxVolume].filter(Boolean).join(" · ")],
-        isIntermediary
+        isMandate
           ? ["Sanctions / Compliance Confirmed", [a.sanctionsDeclaration, a.fundsDeclaration].filter(Boolean).join(" / ")]
           : ["Sanctions / Funds Confirmed", [a.sanctionsDeclaration, a.fundsDeclaration].filter(Boolean).join(" / ")],
         ["Production Site / Annual Vol.", [a.productionSiteRegion, a.annualProduction].filter(Boolean).join(" · ")],
         ["Licences Held", a.licencesHeld],
         ["OECD Annex II (Armed/Child/Forced/Bribery/Smuggling)", [a.oecdArmedGroups, a.oecdChildLabour, a.oecdForcedLabour, a.oecdBribery, a.oecdSmuggling].filter(Boolean).join(" / ")],
-        isIntermediary
+        isMandate
           ? ["Target Markets / Corridor", a.projectCountry]
           : ["Industrial Sector / Country", [a.industrySector, a.projectCountry].filter(Boolean).join(" · ")],
-        [isIntermediary ? "Mandate / Introduction Scope" : "Request / Engagement Reason", a.requestNature],
+        [isMandate ? "Mandate / Introduction Scope" : "Request / Engagement Reason", a.requestNature],
         ["Institutional Entity", a.entityJurisdiction],
         ["Compliance Officer", [a.complianceOfficer, a.complianceEmail].filter(Boolean).join(" · ")],
         ["Newsletter (Partnerships & Offers)", a.newsletterOptIn ? `Subscribed (${fmtDate(a.newsletterOptInAt)})` : "Not subscribed"],
