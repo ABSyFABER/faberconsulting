@@ -19,7 +19,7 @@
   "vars": {
     "SITE_URL": "https://faberconsulting.buildandprotect.workers.dev",
     "NOTIFICATION_EMAIL_FROM": "A-B-Sy FABER Consulting <notifications@absyfaberconsulting.de>",
-    "NOTIFICATION_EMAIL_TO": "gold@absyfaberconsulting.de",
+    "NOTIFICATION_EMAIL_TO": "onboarding@absyfaberconsulting.de",
     "ADMIN_EMAILS": "gold@absyfaberconsulting.de,info@absyfaberconsulting.de"
   },
   "observability": {

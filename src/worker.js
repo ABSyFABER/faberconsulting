@@ -1147,7 +1147,7 @@ async function sendAdminNewOnboardingEmail(env, {
   extraPassports,
   fields
 }) {
-  const to = env.NOTIFICATION_EMAIL_TO || "gold@absyfaberconsulting.de";
+  const to = env.NOTIFICATION_EMAIL_TO || "onboarding@absyfaberconsulting.de";
   const siteUrl = env.SITE_URL || "https://faberconsulting.buildandprotect.workers.dev";
   const isMandate = fields.personaKey === "mandate" || fields.personaKey === "intermediary";
   const isBuyerType = fields.personaKey === "buyer" || fields.personaKey === "family_office";
