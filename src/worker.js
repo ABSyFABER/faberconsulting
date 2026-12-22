@@ -399,17 +399,27 @@ async function handleOnboardingSubmit(request, env, ctx) {
     });
   }
 
-  // Send admin notification in background via ctx.waitUntil
+  // Send complete admin notification dossier in background via ctx.waitUntil
+  const budgetConscious = body.budgetConscious === "Yes" || body.budgetConscious === true ? "Yes" : "No";
+  const extraPassports = body.extraPassports === "Yes" || body.extraPassports === true ? "Yes" : "No";
   ctx.waitUntil(
     sendAdminNewOnboardingEmail(env, {
       accountId,
       isNewAccount,
       corporateEmail,
       gmailEmail,
+      corporateNeedsVerify,
+      ipCountry,
+      budgetConscious,
+      extraPassports,
       fields
-    }).catch((err) => {
-      console.error(JSON.stringify({ event: "admin_notify_failed", error: String(err?.message || err) }));
     })
+      .then((ok) => {
+        console.log(JSON.stringify({ event: "admin_notify_result", ok, accountId, persona: fields.personaKey }));
+      })
+      .catch((err) => {
+        console.error(JSON.stringify({ event: "admin_notify_failed", error: String(err?.message || err) }));
+      })
   );
 
   const savedAccount = await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(accountId).first();
@@ -1114,33 +1124,169 @@ async function issueAndSendVerificationEmail(env, { accountId, email, emailType,
   });
 }
 
-async function sendAdminNewOnboardingEmail(env, { isNewAccount, corporateEmail, gmailEmail, fields }) {
+function renderEmailTableRows(rows) {
+  const filtered = rows.filter(([, val]) => val !== null && val !== undefined && String(val).trim() !== "");
+  return filtered
+    .map(([label, val, opts = {}], idx) => {
+      const border = idx < filtered.length - 1 ? "border-bottom:1px solid rgba(255,255,255,0.08);" : "";
+      const color = opts.highlight ? "#E5B85B" : (opts.warn ? "#FCA5A5" : "#FAF8F4");
+      const weight = opts.bold ? "font-weight:600;" : "";
+      const valHtml = opts.rawHtml ? String(val) : escapeHtml(val);
+      return `<tr><td style="padding:8px 12px 8px 0;color:#94A3B8;vertical-align:top;width:38%;${border}">${escapeHtml(label)}</td><td style="padding:8px 0;color:${color};${weight}vertical-align:top;${border}">${valHtml}</td></tr>`;
+    })
+    .join("");
+}
+
+async function sendAdminNewOnboardingEmail(env, {
+  isNewAccount,
+  corporateEmail,
+  gmailEmail,
+  corporateNeedsVerify,
+  ipCountry,
+  budgetConscious,
+  extraPassports,
+  fields
+}) {
   const to = env.NOTIFICATION_EMAIL_TO || "gold@absyfaberconsulting.de";
   const siteUrl = env.SITE_URL || "https://faberconsulting.buildandprotect.workers.dev";
+  const isMandate = fields.personaKey === "mandate" || fields.personaKey === "intermediary";
+  const isBuyerType = fields.personaKey === "buyer" || fields.personaKey === "family_office";
+  const isProducer = fields.personaKey === "producer";
+  const isIndustrial = fields.personaKey === "industrial";
+  const isInstitutional = fields.personaKey === "institutional";
+
+  const phoneDigits = String(fields.phone || "").replace(/[^\d]/g, "");
+  const phoneHtml = phoneDigits
+    ? `${escapeHtml(fields.phone)} &nbsp;<a href="https://wa.me/${phoneDigits}" style="color:#E5B85B;text-decoration:underline;font-size:12px;">Open WhatsApp →</a>`
+    : escapeHtml(fields.phone);
+
+  const requestRows = [
+    ["Profile / Persona", fields.persona || "Not specified", { bold: true }],
+    ["Selected Service", `${fields.recommendedTier || "Not specified"}${fields.tierPrice ? ` (${fields.tierPrice})` : ""}`, { highlight: true, bold: true }],
+    ["What They Are Looking For", fields.challenge || "Direct catalog selection", { bold: true }],
+    ["Priority / Urgent (24–48 h)", fields.urgent === "Yes" ? "YES — Urgent Priority Requested" : "No", { highlight: fields.urgent === "Yes", bold: fields.urgent === "Yes" }],
+    ["Budget-Conscious Screening", budgetConscious === "Yes" ? "Yes" : ""],
+    ["Extra Passport Checks Needed", extraPassports === "Yes" ? "Yes" : ""],
+    ["Submission Source", fields.source]
+  ];
+
+  const identityRows = [
+    ["Full Name & Role", `${fields.fullName} (${fields.role})`, { bold: true }],
+    ["Company / Entity", fields.company],
+    ["Country / Jurisdiction", fields.country],
+    ["Corporate Email", `<a href="mailto:${escapeHtml(corporateEmail)}" style="color:#E5B85B;text-decoration:underline;">${escapeHtml(corporateEmail)}</a>`, { rawHtml: true }],
+    ["Gmail (Docs / Calendar / Meet)", gmailEmail ? escapeHtml(gmailEmail) : "Not provided yet", { rawHtml: true }],
+    ["Phone / WhatsApp", phoneHtml, { rawHtml: true }],
+    ["PEP Self-Declaration", fields.pep, { warn: /politically exposed/i.test(fields.pep || "") }],
+    ["Origin Country (IP)", ipCountry || ""]
+  ];
+
+  let profileSectionTitle = "";
+  let profileRows = [];
+
+  if (isMandate) {
+    profileSectionTitle = "Mandate &amp; Facilitator Details";
+    profileRows = [
+      ["Current Advisory Focus", fields.transactionStage],
+      ["Mandate / Introduction Scope", fields.requestNature],
+      ["Target Market(s) / Corridor", fields.projectCountry],
+      ["Sanctions Compliance", fields.sanctionsDeclaration],
+      ["Lawful Fee Origin & AML/OECD", fields.fundsDeclaration]
+    ];
+  } else if (isBuyerType) {
+    profileSectionTitle = "Buyer / Investor Transaction Profile";
+    profileRows = [
+      ["Intended Transaction Stage", fields.transactionStage],
+      ["Approximate Transaction Interest", fields.approxVolume],
+      ["Sanctions Compliance", fields.sanctionsDeclaration],
+      ["Lawful Origin of Funds", fields.fundsDeclaration]
+    ];
+  } else if (isProducer) {
+    profileSectionTitle = "Producer &amp; OECD Annex II Disclosures";
+    const oecdItems = [
+      ["OECD — Armed Groups / Security", fields.oecdArmedGroups],
+      ["OECD — Child Labour Risk", fields.oecdChildLabour],
+      ["OECD — Forced Labour Risk", fields.oecdForcedLabour],
+      ["OECD — Bribery / Tax Irregularities", fields.oecdBribery],
+      ["OECD — Uncertified Routes / Smuggling", fields.oecdSmuggling]
+    ].map(([label, val]) => [label, val, { warn: val === "Yes", bold: val === "Yes" }]);
+
+    profileRows = [
+      ["Production Site / Region", fields.productionSiteRegion],
+      ["Rough Annual Production", fields.annualProduction],
+      ["Licences / Permits Held", fields.licencesHeld],
+      ...oecdItems
+    ];
+  } else if (isIndustrial) {
+    profileSectionTitle = "Industrial Project Details";
+    profileRows = [
+      ["Industry Sector", fields.industrySector],
+      ["Project Country", fields.projectCountry],
+      ["Nature of Request", fields.requestNature]
+    ];
+  } else if (isInstitutional) {
+    profileSectionTitle = "Institutional Governance &amp; Compliance Desk";
+    profileRows = [
+      ["Legal Entity & Jurisdiction", fields.entityJurisdiction],
+      ["Compliance Officer", fields.complianceOfficer],
+      ["Compliance Officer Email", fields.complianceEmail],
+      ["Engagement Reason", fields.requestNature]
+    ];
+  }
+
+  const profileTableHtml = profileRows.some(([, v]) => v)
+    ? `
+      <div style="margin:22px 0 8px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#E5B85B;">${profileSectionTitle}</div>
+      <table style="width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px;">
+        ${renderEmailTableRows(profileRows)}
+      </table>
+    `
+    : "";
+
+  const statusRows = [
+    ["Email Verification", corporateNeedsVerify ? "Pending (verification link & 6-digit code sent)" : "Already verified"],
+    ["Newsletter (Partnerships & Offers)", fields.newsletterOptIn ? "Opted In" : "Not subscribed", { highlight: fields.newsletterOptIn }],
+    ["GDPR Consent", fields.gdprConsent]
+  ];
+
+  const urgentPrefix = fields.urgent === "Yes" ? "[URGENT] " : "";
 
   return sendEmail(env, {
     to,
-    subject: `[Onboarding ${isNewAccount ? "New Account" : "Updated"}] ${fields.fullName} — ${fields.company} (${fields.recommendedTier})`,
+    replyTo: corporateEmail,
+    subject: `${urgentPrefix}[Onboarding ${isNewAccount ? "New Client" : "Updated"}] ${fields.fullName} — ${fields.company} (${fields.recommendedTier})`,
     html: renderBrandedEmail({
-      eyebrow: "ADMIN NOTIFICATION · CLIENT ONBOARDING",
-      title: isNewAccount ? "New Client Onboarding Account Created" : "Client Onboarding Updated",
+      eyebrow: "ADMIN NOTIFICATION · COMPLETED CLIENT ONBOARDING",
+      title: isNewAccount ? "New Client Completed Onboarding" : "Client Updated Onboarding Dossier",
       greeting: "A-B-Sy FABER Consulting Advisory Desk,",
       bodyHtml: `
-        <p>A client has submitted an onboarding request and their portal account has been logged in the Admin Console:</p>
-        <table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;">
-          <tr><td style="padding:8px 0;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.08);">Applicant</td><td style="padding:8px 0;color:#FAF8F4;font-weight:600;border-bottom:1px solid rgba(255,255,255,0.08);">${escapeHtml(fields.fullName)} (${escapeHtml(fields.role)})</td></tr>
-          <tr><td style="padding:8px 0;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.08);">Entity</td><td style="padding:8px 0;color:#FAF8F4;border-bottom:1px solid rgba(255,255,255,0.08);">${escapeHtml(fields.company)} · ${escapeHtml(fields.country)}</td></tr>
-          <tr><td style="padding:8px 0;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.08);">Corporate Email</td><td style="padding:8px 0;color:#E5B85B;border-bottom:1px solid rgba(255,255,255,0.08);">${escapeHtml(corporateEmail)}</td></tr>
-          <tr><td style="padding:8px 0;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.08);">Gmail (Docs / Meet)</td><td style="padding:8px 0;color:#FAF8F4;border-bottom:1px solid rgba(255,255,255,0.08);">${escapeHtml(gmailEmail || "Not provided yet")}</td></tr>
-          <tr><td style="padding:8px 0;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.08);">Phone / WhatsApp</td><td style="padding:8px 0;color:#FAF8F4;border-bottom:1px solid rgba(255,255,255,0.08);">${escapeHtml(fields.phone)}</td></tr>
-          <tr><td style="padding:8px 0;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.08);">Profile</td><td style="padding:8px 0;color:#FAF8F4;border-bottom:1px solid rgba(255,255,255,0.08);">${escapeHtml(fields.persona)}</td></tr>
-          <tr><td style="padding:8px 0;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.08);">Selected Tier</td><td style="padding:8px 0;color:#E5B85B;font-weight:600;border-bottom:1px solid rgba(255,255,255,0.08);">${escapeHtml(fields.recommendedTier)} (${escapeHtml(fields.tierPrice)})</td></tr>
-          <tr><td style="padding:8px 0;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.08);">Priority / Urgent</td><td style="padding:8px 0;color:#FAF8F4;border-bottom:1px solid rgba(255,255,255,0.08);">${escapeHtml(fields.urgent)}</td></tr>
-          <tr><td style="padding:8px 0;color:#94A3B8;">Newsletter (Partnerships &amp; Offers)</td><td style="padding:8px 0;color:#E5B85B;">${fields.newsletterOptIn ? "Opted In" : "Not subscribed"}</td></tr>
+        <p>A client has completed onboarding. Here is the full summary of what they are looking for, who they are, and their compliance disclosures:</p>
+
+        <div style="margin:18px 0;padding:16px 18px;background:#0D1526;border:1px solid rgba(229,184,91,0.45);border-radius:8px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#E5B85B;margin-bottom:8px;">What They Are Looking For</div>
+          <table style="width:100%;border-collapse:collapse;font-size:14px;">
+            ${renderEmailTableRows(requestRows)}
+          </table>
+        </div>
+
+        <div style="margin:22px 0 8px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#E5B85B;">Who They Are</div>
+        <table style="width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14px;">
+          ${renderEmailTableRows(identityRows)}
         </table>
-        <p style="margin:24px 0 0;">
-          <a href="${siteUrl}/onboarding/admin/" style="display:inline-block;padding:12px 22px;background:#E5B85B;color:#0B1220;font-weight:700;text-decoration:none;border-radius:6px;font-size:14px;">
+
+        ${profileTableHtml}
+
+        <div style="margin:22px 0 8px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#E5B85B;">Account &amp; Consent Status</div>
+        <table style="width:100%;border-collapse:collapse;margin:0 0 22px;font-size:14px;">
+          ${renderEmailTableRows(statusRows)}
+        </table>
+
+        <p style="margin:20px 0 0;">
+          <a href="${siteUrl}/onboarding/admin/" style="display:inline-block;padding:12px 20px;background:#E5B85B;color:#0B1220;font-weight:700;text-decoration:none;border-radius:6px;font-size:14px;margin-right:8px;">
             Open Admin Console →
+          </a>
+          <a href="mailto:${escapeHtml(corporateEmail)}?subject=${encodeURIComponent(`Re: ${fields.recommendedTier} — A-B-Sy FABER Consulting`)}" style="display:inline-block;padding:11px 18px;background:transparent;color:#F7EEDB;border:1px solid rgba(229,184,91,0.55);font-weight:600;text-decoration:none;border-radius:6px;font-size:14px;">
+            Reply to Client
           </a>
         </p>
       `
@@ -1148,26 +1294,43 @@ async function sendAdminNewOnboardingEmail(env, { isNewAccount, corporateEmail, 
   });
 }
 
-async function sendEmail(env, { to, subject, html }) {
+async function sendEmail(env, { to, replyTo, subject, html }) {
   const apiKey = env.RESEND_API_KEY;
   if (!apiKey) {
     console.warn(JSON.stringify({ event: "resend_missing_key", to, subject }));
     return false;
   }
 
+  const toList = Array.isArray(to)
+    ? to.map((e) => String(e).trim()).filter(Boolean)
+    : String(to || "")
+        .split(",")
+        .map((e) => e.trim())
+        .filter(Boolean);
+
+  if (toList.length === 0) {
+    console.warn(JSON.stringify({ event: "resend_missing_recipient", subject }));
+    return false;
+  }
+
   const from = env.NOTIFICATION_EMAIL_FROM || "A-B-Sy FABER Consulting <notifications@absyfaberconsulting.de>";
+  const payload = { from, to: toList, subject, html };
+  if (replyTo && isValidEmail(replyTo)) {
+    payload.reply_to = replyTo;
+  }
+
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json"
     },
-    body: JSON.stringify({ from, to: [to], subject, html })
+    body: JSON.stringify(payload)
   });
 
   if (!res.ok) {
     const errText = await res.text().catch(() => "");
-    console.error(JSON.stringify({ event: "resend_error", status: res.status, to, body: errText.slice(0, 300) }));
+    console.error(JSON.stringify({ event: "resend_error", status: res.status, to: toList, body: errText.slice(0, 300) }));
     return false;
   }
   return true;
@@ -1386,7 +1549,7 @@ function extractAccountFields(body, now) {
     pep: cleanStr(body.pep, 120),
     persona: cleanStr(body.persona, 120),
     personaKey: cleanStr(body.personaKey, 40),
-    challenge: cleanStr(body.challenge, 180),
+    challenge: cleanStr(body.challenge, 320),
     recommendedTier: cleanStr(body.recommendedTier, 180),
     tierPrice: cleanStr(body.tierPrice, 80),
     urgent: body.urgent === "Yes" || body.urgent === true ? "Yes" : "No",
