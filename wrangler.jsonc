@@ -6,7 +6,29 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": [
+      "/api/*",
+      "/",
+      "/index.html",
+      "/privacy",
+      "/privacy/",
+      "/onboarding",
+      "/onboarding/",
+      "/onboarding/account",
+      "/onboarding/account/",
+      "/onboarding/admin",
+      "/onboarding/admin/",
+      "/en",
+      "/en/*",
+      "/fr",
+      "/fr/*",
+      "/sw",
+      "/sw/*",
+      "/de",
+      "/de/*",
+      "/it",
+      "/it/*"
+    ]
   },
   "d1_databases": [
     {

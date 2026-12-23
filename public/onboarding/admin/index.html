@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-page="admin">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -303,6 +303,7 @@
 
     .hidden { display: none !important; }
   </style>
+  <script src="/i18n/i18n.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -315,6 +316,7 @@
         </div>
       </a>
       <div class="header-actions">
+        <div data-lang-switcher></div>
         <a href="/onboarding/" class="btn btn-ghost">Onboarding Form</a>
         <button type="button" class="btn btn-outline hidden" id="btn-refresh">Refresh Data</button>
         <button type="button" class="btn btn-ghost hidden" id="btn-admin-logout">Sign Out</button>

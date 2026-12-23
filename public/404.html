@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-page="notfound">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -32,6 +32,8 @@
     }
     a { color: inherit; text-decoration: none; }
     header {
+      position: relative;
+      z-index: 50;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       background: rgba(11, 18, 32, 0.88);
       backdrop-filter: blur(10px);
@@ -148,6 +150,7 @@
     footer a { color: #CBD5E1; text-decoration: underline; text-underline-offset: 3px; }
     footer a:hover { color: #E5B85B; }
   </style>
+  <script src="/i18n/i18n.js" defer></script>
 </head>
 <body>
   <header>
@@ -159,7 +162,10 @@
           <span class="brand-sub">CONSULTING</span>
         </span>
       </a>
-      <a href="/onboarding/account/" class="btn btn-outline">Client Account</a>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div data-lang-switcher></div>
+        <a href="/onboarding/account/" class="btn btn-outline">Client Account</a>
+      </div>
     </div>
   </header>
 

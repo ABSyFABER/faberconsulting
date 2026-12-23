@@ -1,11 +1,26 @@
 /**
- * A-B-Sy FABER Consulting — Cloudflare Worker API & Static Asset Router
+ * A-B-Sy FABER Consulting — Cloudflare Worker API, Edge i18n HTMLRewriter & Static Asset Router
  * Handles:
+ *  - Multi-language edge URL routing (/fr/*, /sw/*, /de/*, /it/*, default EN at /*) + HTMLRewriter SSR
  *  - Onboarding attempt tracking (partial & completed)
- *  - Automatic client account creation & profile updates
- *  - Dual-email verification (Corporate email + Gmail for Google Docs / Calendar / Meet) via Resend
+ *  - Automatic client account creation & profile updates (with preferred_lang persistence)
+ *  - Dual-email verification (Corporate email + Gmail for Google Docs / Calendar / Meet) via Resend in user's language
  *  - Client Portal & Admin Console authentication (PBKDF2 password + 6-digit email OTP + HttpOnly sessions)
  */
+
+import {
+  SUPPORTED_LANGS,
+  LANG_LABELS,
+  OG_LOCALES,
+  PRIVACY_COURTESY,
+  normalizeLang,
+  parseLocalizedPathname,
+  localizePath,
+  detectPageKeyFromPath,
+  resolveRequestLang,
+  apiMsg,
+  getEmailCopy
+} from "./worker-i18n.js";
 
 const CLIENT_COOKIE = "faber_client_session";
 const ADMIN_COOKIE = "faber_admin_session";
@@ -22,21 +37,25 @@ const VALID_ADMIN_STATUSES = new Set([
   "declined"
 ]);
 
+// Isolate-level cache for static i18n JSON dictionaries fetched from env.ASSETS
+const WORKER_DICT_CACHE = new Map();
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname.startsWith("/api/")) {
+      const lang = resolveRequestLang(request);
       try {
-        return await handleApi(request, url, env, ctx);
+        return await handleApi(request, url, env, ctx, lang);
       } catch (err) {
         console.error(JSON.stringify({ event: "api_error", path: url.pathname, error: String(err?.message || err) }));
-        return json({ ok: false, error: "An internal server error occurred. Please try again." }, 500);
+        return json({ ok: false, error: apiMsg(lang, "internalError") }, 500);
       }
     }
 
     if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
+      return handleLocalizedAssetRequest(request, url, env);
     }
 
     return new Response("Not found", { status: 404 });
@@ -44,46 +63,423 @@ export default {
 };
 
 // ============================================================================
+// MULTI-LANGUAGE EDGE ROUTER & STREAMING HTMLREWRITER
+// ============================================================================
+const DIRECTORY_CANONICAL_PATHS = new Set([
+  "/privacy",
+  "/onboarding",
+  "/onboarding/account",
+  "/onboarding/admin"
+]);
+
+async function handleLocalizedAssetRequest(request, url, env) {
+  const method = request.method.toUpperCase();
+  if (method !== "GET" && method !== "HEAD") {
+    return env.ASSETS.fetch(request);
+  }
+
+  const { hasPrefix, lang, canonicalPath } = parseLocalizedPathname(url.pathname);
+
+  // Redirect /en and /en/* to canonical default English paths
+  if (hasPrefix && lang === "en") {
+    const target = `${url.origin}${canonicalPath}${url.search}`;
+    return Response.redirect(target, 301);
+  }
+
+  // Canonicalize missing trailing slash on language roots (/fr -> /fr/) and directory pages (/fr/privacy -> /fr/privacy/)
+  if (hasPrefix && url.pathname === `/${lang}`) {
+    return Response.redirect(`${url.origin}/${lang}/${url.search}`, 301);
+  }
+  if (DIRECTORY_CANONICAL_PATHS.has(canonicalPath)) {
+    const withSlash = localizePath(`${canonicalPath}/`, lang);
+    return Response.redirect(`${url.origin}${withSlash}${url.search}`, 301);
+  }
+
+  const pageKey = detectPageKeyFromPath(canonicalPath);
+
+  // Non-HTML or unknown paths
+  if (!pageKey) {
+    if (hasPrefix) {
+      // Serve localized 404 page for unknown localized URLs (e.g. /fr/unknown)
+      return serveRewrittenPage(request, url, env, {
+        lang,
+        pageKey: "notfound",
+        canonicalPath: "/404.html",
+        assetPath: "/404.html",
+        statusOverride: 404
+      });
+    }
+    return env.ASSETS.fetch(request);
+  }
+
+  return serveRewrittenPage(request, url, env, {
+    lang,
+    pageKey,
+    canonicalPath: canonicalPath.endsWith("/index.html")
+      ? canonicalPath.slice(0, -"index.html".length)
+      : canonicalPath,
+    assetPath: canonicalPath
+  });
+}
+
+async function loadWorkerDict(env, origin, pageKey, lang) {
+  if (lang === "en") return null;
+  const cacheKey = `${pageKey}.${lang}`;
+  if (WORKER_DICT_CACHE.has(cacheKey)) {
+    return WORKER_DICT_CACHE.get(cacheKey);
+  }
+  try {
+    const assetReq = new Request(`${origin}/i18n/${pageKey}.${lang}.json`, { method: "GET" });
+    const res = await env.ASSETS.fetch(assetReq);
+    if (!res.ok) return null;
+    const parsed = await res.json();
+    WORKER_DICT_CACHE.set(cacheKey, parsed);
+    return parsed;
+  } catch (err) {
+    console.warn(JSON.stringify({ event: "i18n_dict_load_failed", cacheKey, error: String(err?.message || err) }));
+    return null;
+  }
+}
+
+function isLocalizableInternalHref(href) {
+  if (!href || !href.startsWith("/") || href.startsWith("//")) return false;
+  if (href.startsWith("/api/") || href.startsWith("/i18n/")) return false;
+  const pathOnly = href.split(/[?#]/)[0];
+  if (/\.[a-z0-9]{2,5}$/i.test(pathOnly) && !/\.html$/i.test(pathOnly)) return false;
+  return true;
+}
+
+const NAMED_HTML_ENTITIES = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  copy: "©",
+  middot: "·",
+  rarr: "→",
+  larr: "←",
+  mdash: "—",
+  ndash: "–",
+  hellip: "…",
+  euro: "€",
+  eacute: "é",
+  Eacute: "É",
+  auml: "ä",
+  ouml: "ö",
+  uuml: "ü",
+  Auml: "Ä",
+  Ouml: "Ö",
+  Uuml: "Ü",
+  szlig: "ß",
+  lsquo: "‘",
+  rsquo: "’",
+  ldquo: "“",
+  rdquo: "”",
+  ge: "≥",
+  le: "≤",
+  times: "×",
+  sect: "§"
+};
+
+function decodeHtmlEntities(str) {
+  if (!str || !str.includes("&")) return str;
+  return str.replace(/&(#x[0-9a-fA-F]+|#\d+|[a-zA-Z]+);/g, (full, ent) => {
+    if (ent[0] === "#") {
+      const code = ent[1] === "x" || ent[1] === "X" ? parseInt(ent.slice(2), 16) : parseInt(ent.slice(1), 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : full;
+    }
+    return Object.prototype.hasOwnProperty.call(NAMED_HTML_ENTITIES, ent) ? NAMED_HTML_ENTITIES[ent] : full;
+  });
+}
+
+function translateFromDict(rawText, dict) {
+  if (!dict || !dict.t) return { matched: false, value: rawText };
+  const decoded = decodeHtmlEntities(rawText);
+  const norm = decoded.replace(/\s+/g, " ").trim();
+  if (!norm) return { matched: false, value: rawText };
+  const hit = Object.prototype.hasOwnProperty.call(dict.t, norm) ? dict.t[norm] : null;
+  if (!hit) return { matched: false, value: rawText };
+  const lead = decoded.match(/^\s*/)[0];
+  const trail = decoded.match(/\s*$/)[0];
+  return { matched: true, value: lead + hit + trail };
+}
+
+function buildHreflangTags(siteUrl, canonicalPath) {
+  const base = String(siteUrl || "").replace(/\/$/, "");
+  const cleanCanonical = canonicalPath.startsWith("/") ? canonicalPath : "/" + canonicalPath;
+  const tags = SUPPORTED_LANGS.map((code) => {
+    const href = `${base}${localizePath(cleanCanonical, code)}`;
+    return `<link rel="alternate" hreflang="${code}" href="${escapeHtml(href)}" />`;
+  });
+  tags.push(`<link rel="alternate" hreflang="x-default" href="${escapeHtml(`${base}${cleanCanonical}`)}" />`);
+  return tags.join("\n  ");
+}
+
+async function serveRewrittenPage(request, url, env, { lang, pageKey, canonicalPath, assetPath, statusOverride }) {
+  const assetUrl = new URL(assetPath, url.origin);
+  const assetReq = new Request(assetUrl.toString(), {
+    method: "GET",
+    headers: { Accept: "text/html,application/xhtml+xml" }
+  });
+
+  const [htmlRes, dict] = await Promise.all([
+    env.ASSETS.fetch(assetReq),
+    loadWorkerDict(env, url.origin, pageKey, lang)
+  ]);
+
+  if (!htmlRes.ok && statusOverride !== 404) {
+    return htmlRes;
+  }
+
+  const siteUrl = (env.SITE_URL || url.origin).replace(/\/$/, "");
+  const localizedFullUrl = `${siteUrl}${localizePath(canonicalPath, lang)}`;
+  const isIndexablePage = pageKey === "home" || pageKey === "onboarding" || pageKey === "privacy";
+  const hasDict = Boolean(lang !== "en" && dict && dict.t);
+  const metaTitle = dict?.meta?.title || "";
+  const metaDesc = dict?.meta?.description || "";
+  const ogLocale = dict?.meta?.ogLocale || OG_LOCALES[lang] || "en_US";
+
+  // Streaming skip tracker for non-translatable subtrees
+  let skipDepth = 0;
+  let textBuf = "";
+  let bufferedMultiChunk = false;
+  let titleBuf = "";
+  let originalEnTitle = "";
+  let originalEnDesc = "";
+
+  const skipHandler = {
+    element(el) {
+      skipDepth++;
+      el.onEndTag(() => {
+        if (skipDepth > 0) skipDepth--;
+      });
+    }
+  };
+
+  let rewriter = new HTMLRewriter()
+    .on("html", {
+      element(el) {
+        el.setAttribute("lang", lang);
+        el.setAttribute("data-i18n-lang", lang);
+        el.setAttribute("data-i18n-page", pageKey);
+        el.setAttribute("data-i18n-ssr", hasDict ? "1" : "0");
+      }
+    })
+    .on("head", {
+      element(el) {
+        if (isIndexablePage) {
+          el.append(`\n  ${buildHreflangTags(siteUrl, canonicalPath)}\n`, { html: true });
+        }
+      }
+    })
+    .on("title", {
+      element(el) {
+        el.onEndTag((endTag) => {
+          if (hasDict && originalEnTitle) {
+            endTag.after(`\n  <meta name="i18n-en-title" content="${escapeHtml(originalEnTitle)}" />`, { html: true });
+          }
+        });
+      },
+      text(chunk) {
+        titleBuf += chunk.text;
+        if (!hasDict || !metaTitle) return;
+        if (!chunk.lastInTextNode) {
+          chunk.remove();
+        } else {
+          originalEnTitle = decodeHtmlEntities(titleBuf).replace(/\s+/g, " ").trim();
+          titleBuf = "";
+          chunk.replace(metaTitle, { html: false });
+        }
+      }
+    })
+    .on('meta[name="description"]', {
+      element(el) {
+        const cur = el.getAttribute("content") || "";
+        if (cur) originalEnDesc = cur;
+        if (hasDict && metaDesc) {
+          if (cur) el.setAttribute("data-en", cur);
+          el.setAttribute("content", metaDesc);
+        }
+      }
+    })
+    .on('meta[property="og:title"], meta[name="twitter:title"]', {
+      element(el) {
+        if (hasDict && metaTitle) el.setAttribute("content", metaTitle);
+      }
+    })
+    .on('meta[property="og:description"], meta[name="twitter:description"]', {
+      element(el) {
+        if (hasDict && metaDesc) el.setAttribute("content", metaDesc);
+      }
+    })
+    .on('meta[property="og:locale"]', {
+      element(el) {
+        el.setAttribute("content", ogLocale);
+      }
+    })
+    .on('meta[property="og:url"]', {
+      element(el) {
+        if (isIndexablePage) el.setAttribute("content", localizedFullUrl);
+      }
+    })
+    .on('link[rel="canonical"]', {
+      element(el) {
+        if (isIndexablePage) el.setAttribute("href", localizedFullUrl);
+      }
+    });
+
+  if (hasDict) {
+    rewriter = rewriter
+      .on("script, style, svg, noscript, code, pre, textarea, [translate='no'], [data-i18n-ignore]", skipHandler)
+      .on("a[href]", {
+        element(el) {
+          if (el.hasAttribute("data-i18n-raw-href") || el.hasAttribute("data-faber-lang")) return;
+          const href = el.getAttribute("href") || "";
+          if (!isLocalizableInternalHref(href)) return;
+          const hashIdx = href.indexOf("#");
+          const hash = hashIdx >= 0 ? href.slice(hashIdx) : "";
+          const beforeHash = hashIdx >= 0 ? href.slice(0, hashIdx) : href;
+          const qIdx = beforeHash.indexOf("?");
+          const query = qIdx >= 0 ? beforeHash.slice(qIdx) : "";
+          const pathPart = qIdx >= 0 ? beforeHash.slice(0, qIdx) : beforeHash;
+          const parsed = parseLocalizedPathname(pathPart);
+          el.setAttribute("href", localizePath(parsed.canonicalPath, lang) + query + hash);
+        }
+      })
+      .on("body *", {
+        element(el) {
+          if (skipDepth > 0) return;
+          for (const attr of ["placeholder", "title", "aria-label", "alt"]) {
+            const val = el.getAttribute(attr);
+            if (!val) continue;
+            const norm = decodeHtmlEntities(val).replace(/\s+/g, " ").trim();
+            if (norm && Object.prototype.hasOwnProperty.call(dict.t, norm)) {
+              el.setAttribute(attr, dict.t[norm]);
+            }
+          }
+        }
+      })
+      .on("body", {
+        text(chunk) {
+          if (skipDepth > 0) return;
+          textBuf += chunk.text;
+          if (!chunk.lastInTextNode) {
+            bufferedMultiChunk = true;
+            chunk.remove();
+            return;
+          }
+          const full = textBuf;
+          const wasMulti = bufferedMultiChunk;
+          textBuf = "";
+          bufferedMultiChunk = false;
+          const res = translateFromDict(full, dict);
+          if (res.matched) {
+            chunk.replace(res.value, { html: false });
+          } else if (wasMulti) {
+            // Re-emit original raw HTML untouched so entities like &amp; or &copy; are never double-escaped
+            chunk.replace(full, { html: true });
+          }
+        }
+      });
+
+    // Privacy Policy courtesy translation notice banner (shown for FR, SW, IT)
+    if (pageKey === "privacy" && PRIVACY_COURTESY[lang]) {
+      const info = PRIVACY_COURTESY[lang];
+      rewriter = rewriter
+        .on("#privacy-courtesy-banner", {
+          element(el) {
+            el.setAttribute("style", "display:block;");
+            el.setAttribute("aria-hidden", "false");
+          }
+        })
+        .on("[data-courtesy-badge]", {
+          element(el) {
+            el.setInnerContent(info.badge, { html: false });
+          }
+        })
+        .on("[data-courtesy-text]", {
+          element(el) {
+            el.setInnerContent(info.text, { html: false });
+          }
+        })
+        .on("[data-courtesy-en]", {
+          element(el) {
+            el.setAttribute("href", "/privacy/");
+            el.setInnerContent(info.enLink, { html: false });
+          }
+        })
+        .on("[data-courtesy-de]", {
+          element(el) {
+            el.setAttribute("href", "/de/privacy/");
+            el.setInnerContent(info.deLink, { html: false });
+          }
+        });
+    }
+  }
+
+  const transformed = rewriter.transform(htmlRes);
+  const headers = new Headers(transformed.headers);
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  headers.set("Content-Language", lang);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "SAMEORIGIN");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  headers.set("Cache-Control", pageKey === "account" || pageKey === "admin" ? "private, no-store" : "public, max-age=0, must-revalidate");
+
+  if (pageKey === "account" || pageKey === "admin" || pageKey === "notfound") {
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
+  return new Response(request.method === "HEAD" ? null : transformed.body, {
+    status: statusOverride || htmlRes.status,
+    headers
+  });
+}
+
+// ============================================================================
 // API ROUTER
 // ============================================================================
-async function handleApi(request, url, env, ctx) {
+async function handleApi(request, url, env, ctx, lang) {
   const { pathname } = url;
   const method = request.method.toUpperCase();
 
   if (method === "GET" && pathname === "/api/health") {
-    return json({ ok: true, service: "faberconsulting-onboarding" });
+    return json({ ok: true, service: "faberconsulting-onboarding", languages: SUPPORTED_LANGS });
   }
 
   // Onboarding attempt autosave (captures partial/abandoned tries)
   if (method === "POST" && pathname === "/api/onboarding/attempt") {
-    return handleOnboardingAttempt(request, env);
+    return handleOnboardingAttempt(request, env, lang);
   }
 
   // Full onboarding submission + automatic account creation + dual email verification
   if (method === "POST" && pathname === "/api/onboarding/submit") {
-    return handleOnboardingSubmit(request, env, ctx);
+    return handleOnboardingSubmit(request, env, ctx, lang);
   }
 
   // Email verification via link (GET) or 6-digit code (POST)
   if (method === "GET" && pathname === "/api/verify-email") {
-    return handleVerifyEmailLink(url, env);
+    return handleVerifyEmailLink(request, url, env);
   }
   if (method === "POST" && pathname === "/api/verify-code") {
-    return handleVerifyEmailCode(request, env);
+    return handleVerifyEmailCode(request, env, lang);
   }
   if (method === "POST" && pathname === "/api/account/resend-verification") {
-    return handleResendVerification(request, env, ctx);
+    return handleResendVerification(request, env, lang);
   }
 
   // Client Account Auth & Profile
   if (method === "POST" && pathname === "/api/auth/login") {
-    return handleClientPasswordLogin(request, env);
+    return handleClientPasswordLogin(request, env, lang);
   }
   if (method === "POST" && pathname === "/api/auth/request-code") {
-    return handleClientRequestCode(request, env, ctx);
+    return handleClientRequestCode(request, env, ctx, lang);
   }
   if (method === "POST" && pathname === "/api/auth/verify-code") {
-    return handleClientVerifyLoginCode(request, env);
+    return handleClientVerifyLoginCode(request, env, lang);
   }
   if (method === "POST" && pathname === "/api/auth/logout") {
     return handleLogout(request, env, CLIENT_COOKIE);
@@ -92,18 +488,18 @@ async function handleApi(request, url, env, ctx) {
     return handleGetMyAccount(request, env);
   }
   if (method === "PUT" && pathname === "/api/account/profile") {
-    return handleUpdateMyProfile(request, env, ctx);
+    return handleUpdateMyProfile(request, env, ctx, lang);
   }
 
   // Admin Console Auth & Endpoints
   if (method === "POST" && pathname === "/api/admin/login") {
-    return handleAdminPasswordLogin(request, env);
+    return handleAdminPasswordLogin(request, env, lang);
   }
   if (method === "POST" && pathname === "/api/admin/request-code") {
-    return handleAdminRequestCode(request, env, ctx);
+    return handleAdminRequestCode(request, env, ctx, lang);
   }
   if (method === "POST" && pathname === "/api/admin/verify-code") {
-    return handleAdminVerifyCode(request, env);
+    return handleAdminVerifyCode(request, env, lang);
   }
   if (method === "POST" && pathname === "/api/admin/logout") {
     return handleLogout(request, env, ADMIN_COOKIE);
@@ -114,28 +510,39 @@ async function handleApi(request, url, env, ctx) {
     return json({ ok: true, authenticated: true, email: admin.email });
   }
   if (method === "GET" && pathname === "/api/admin/overview") {
-    return handleAdminOverview(request, env);
+    return handleAdminOverview(request, env, lang);
   }
   if (method === "PATCH" && pathname.startsWith("/api/admin/accounts/")) {
     const accountId = decodeURIComponent(pathname.slice("/api/admin/accounts/".length));
-    return handleAdminUpdateAccount(request, env, accountId);
+    return handleAdminUpdateAccount(request, env, accountId, lang);
   }
 
-  return json({ ok: false, error: "Endpoint not found." }, 404);
+  return json({ ok: false, error: apiMsg(lang, "endpointNotFound") }, 404);
+}
+
+// Safely persist preferred_lang without failing if migration 0003 hasn't been applied yet
+async function persistAccountPreferredLang(env, accountId, lang) {
+  const code = normalizeLang(lang) || "en";
+  try {
+    await env.DB.prepare("UPDATE accounts SET preferred_lang = ? WHERE id = ?").bind(code, accountId).run();
+  } catch (err) {
+    console.warn(JSON.stringify({ event: "preferred_lang_update_skipped", error: String(err?.message || err) }));
+  }
 }
 
 // ============================================================================
 // ONBOARDING ATTEMPT AUTOSAVE ("TRIED TO ONBOARD")
 // ============================================================================
-async function handleOnboardingAttempt(request, env) {
+async function handleOnboardingAttempt(request, env, fallbackLang) {
   const body = await readJson(request);
+  const lang = resolveRequestLang(request, body, fallbackLang);
   if (!body || typeof body !== "object") {
-    return json({ ok: false, error: "Invalid request body." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "invalidBody") }, 400);
   }
 
   const sessionKey = cleanStr(body.sessionKey, 120);
   if (!sessionKey) {
-    return json({ ok: false, error: "Missing sessionKey." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "missingSessionKey") }, 400);
   }
 
   const now = new Date().toISOString();
@@ -156,7 +563,7 @@ async function handleOnboardingAttempt(request, env) {
   const nextStatus = hasContactInfo ? "partial" : "started";
   const ipCountry = cleanStr(request.cf?.country || "", 12);
   const userAgent = cleanStr(request.headers.get("User-Agent") || "", 240);
-  const payloadJson = safeJsonStringify(body.payload || body, 12000);
+  const payloadJson = safeJsonStringify({ ...(body.payload || body), preferredLang: lang }, 12000);
 
   const existing = await env.DB.prepare(
     "SELECT id, step_reached, status FROM onboarding_attempts WHERE session_key = ?"
@@ -209,10 +616,11 @@ async function handleOnboardingAttempt(request, env) {
 // ============================================================================
 // ONBOARDING SUBMISSION + AUTOMATIC ACCOUNT CREATION + DUAL EMAIL VERIFICATION
 // ============================================================================
-async function handleOnboardingSubmit(request, env, ctx) {
+async function handleOnboardingSubmit(request, env, ctx, fallbackLang) {
   const body = await readJson(request);
+  const lang = resolveRequestLang(request, body, fallbackLang);
   if (!body || typeof body !== "object") {
-    return json({ ok: false, error: "Invalid request payload." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "invalidPayload") }, 400);
   }
 
   // Honeypot spam trap
@@ -232,15 +640,15 @@ async function handleOnboardingSubmit(request, env, ctx) {
   const accountPassword = typeof body.accountPassword === "string" ? body.accountPassword : "";
 
   if (!fullName || !role || !isValidEmail(corporateEmail) || !phone || !company || !country || !pep || !gdprConsent) {
-    return json({ ok: false, error: "Please complete all required onboarding and GDPR fields." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "requiredOnboardingFields") }, 400);
   }
 
   if (gmailEmail && !isValidEmail(gmailEmail)) {
-    return json({ ok: false, error: "Please enter a valid Gmail address or leave it blank." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "invalidGmail") }, 400);
   }
 
   if (accountPassword && accountPassword.length < 8) {
-    return json({ ok: false, error: "Account password must be at least 8 characters long." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "passwordTooShort") }, 400);
   }
 
   const now = new Date().toISOString();
@@ -261,7 +669,6 @@ async function handleOnboardingSubmit(request, env, ctx) {
 
   // Protect verified existing accounts from unauthenticated overwrites
   if (existing && existing.corporate_email_verified === 1 && (!currentClient || currentClient.account_id !== existing.id)) {
-    // Still log this onboarding attempt so admin sees they tried to submit again
     await upsertSubmittedAttempt(env, {
       sessionKey,
       accountId: existing.id,
@@ -269,7 +676,7 @@ async function handleOnboardingSubmit(request, env, ctx) {
       corporateEmail,
       gmailEmail,
       status: "submitted",
-      payloadJson: safeJsonStringify(body, 12000),
+      payloadJson: safeJsonStringify({ ...body, preferredLang: lang }, 12000),
       ipCountry,
       userAgent,
       now
@@ -278,7 +685,7 @@ async function handleOnboardingSubmit(request, env, ctx) {
     return json({
       ok: false,
       code: "ACCOUNT_EXISTS",
-      error: "An account with this corporate email is already registered and verified. Please sign in to your Client Account to update your information or submit changes."
+      error: apiMsg(lang, "accountExists")
     }, 409);
   }
 
@@ -357,6 +764,8 @@ async function handleOnboardingSubmit(request, env, ctx) {
     ).run();
   }
 
+  await persistAccountPreferredLang(env, accountId, lang);
+
   // Upsert onboarding attempt linked to account
   await upsertSubmittedAttempt(env, {
     sessionKey,
@@ -365,7 +774,7 @@ async function handleOnboardingSubmit(request, env, ctx) {
     corporateEmail,
     gmailEmail,
     status: corporateNeedsVerify ? "submitted" : "verified",
-    payloadJson: safeJsonStringify(body, 12000),
+    payloadJson: safeJsonStringify({ ...body, preferredLang: lang }, 12000),
     ipCountry,
     userAgent,
     now
@@ -380,14 +789,15 @@ async function handleOnboardingSubmit(request, env, ctx) {
     ttlSec: CLIENT_SESSION_TTL_SEC
   });
 
-  // Send verification emails via Resend
+  // Send verification emails via Resend in the client's chosen language
   const verificationSent = { corporate: false, gmail: false };
   if (corporateNeedsVerify) {
     verificationSent.corporate = await issueAndSendVerificationEmail(env, {
       accountId,
       email: corporateEmail,
       emailType: "corporate",
-      fullName: fields.fullName
+      fullName: fields.fullName,
+      lang
     });
   }
   if (gmailNeedsVerify) {
@@ -395,7 +805,8 @@ async function handleOnboardingSubmit(request, env, ctx) {
       accountId,
       email: gmailEmail,
       emailType: "gmail",
-      fullName: fields.fullName
+      fullName: fields.fullName,
+      lang
     });
   }
 
@@ -412,10 +823,11 @@ async function handleOnboardingSubmit(request, env, ctx) {
       ipCountry,
       budgetConscious,
       extraPassports,
+      preferredLang: lang,
       fields
     })
       .then((ok) => {
-        console.log(JSON.stringify({ event: "admin_notify_result", ok, accountId, persona: fields.personaKey }));
+        console.log(JSON.stringify({ event: "admin_notify_result", ok, accountId, persona: fields.personaKey, lang }));
       })
       .catch((err) => {
         console.error(JSON.stringify({ event: "admin_notify_failed", error: String(err?.message || err) }));
@@ -439,12 +851,14 @@ async function handleOnboardingSubmit(request, env, ctx) {
 // ============================================================================
 // EMAIL VERIFICATION (LINK + 6-DIGIT CODE + RESEND)
 // ============================================================================
-async function handleVerifyEmailLink(url, env) {
+async function handleVerifyEmailLink(request, url, env) {
   const rawToken = cleanStr(url.searchParams.get("token"), 200);
-  const siteUrl = env.SITE_URL || url.origin;
+  const siteUrl = (env.SITE_URL || url.origin).replace(/\/$/, "");
+  let targetLang = normalizeLang(url.searchParams.get("lang")) || resolveRequestLang(request);
 
   if (!rawToken) {
-    return Response.redirect(`${siteUrl}/onboarding/account/?verifyError=missing`, 302);
+    const errDest = `${siteUrl}${localizePath("/onboarding/account/", targetLang)}?verifyError=missing`;
+    return Response.redirect(errDest, 302);
   }
 
   const tokenHash = await sha256Hex(rawToken);
@@ -453,34 +867,42 @@ async function handleVerifyEmailLink(url, env) {
   ).bind(tokenHash).first();
 
   if (!row || row.used_at || new Date(row.expires_at).getTime() < Date.now()) {
-    return Response.redirect(`${siteUrl}/onboarding/account/?verifyError=expired`, 302);
+    const expDest = `${siteUrl}${localizePath("/onboarding/account/", targetLang)}?verifyError=expired`;
+    return Response.redirect(expDest, 302);
   }
 
   await completeEmailVerification(env, row);
 
-  const headers = new Headers({
-    Location: `${siteUrl}/onboarding/account/?verified=${encodeURIComponent(row.email_type)}`
-  });
-
+  let sessionCookie = "";
   if (row.account_id) {
-    const account = await env.DB.prepare("SELECT corporate_email FROM accounts WHERE id = ?").bind(row.account_id).first();
+    const account = await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(row.account_id).first();
     if (account) {
-      const cookie = await createSessionCookie(env, {
+      if (!normalizeLang(url.searchParams.get("lang")) && account.preferred_lang) {
+        targetLang = normalizeLang(account.preferred_lang) || targetLang;
+      }
+      sessionCookie = await createSessionCookie(env, {
         sessionType: "client",
         accountId: row.account_id,
         email: account.corporate_email,
         cookieName: CLIENT_COOKIE,
         ttlSec: CLIENT_SESSION_TTL_SEC
       });
-      headers.set("Set-Cookie", cookie);
     }
+  }
+
+  const headers = new Headers({
+    Location: `${siteUrl}${localizePath("/onboarding/account/", targetLang)}?verified=${encodeURIComponent(row.email_type)}`
+  });
+  if (sessionCookie) {
+    headers.set("Set-Cookie", sessionCookie);
   }
 
   return new Response(null, { status: 302, headers });
 }
 
-async function handleVerifyEmailCode(request, env) {
+async function handleVerifyEmailCode(request, env, fallbackLang) {
   const body = await readJson(request);
+  const lang = resolveRequestLang(request, body, fallbackLang);
   const code = cleanStr(body?.code, 12).replace(/\s+/g, "");
   const emailType = body?.emailType === "gmail" ? "gmail" : "corporate";
   const client = await getClientSession(request, env);
@@ -494,7 +916,7 @@ async function handleVerifyEmailCode(request, env) {
   }
 
   if (!targetEmail || !/^\d{6}$/.test(code)) {
-    return json({ ok: false, error: "Please enter the valid 6-digit verification code." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "invalidVerifyCode") }, 400);
   }
 
   const codeHash = await sha256Hex(code);
@@ -505,7 +927,7 @@ async function handleVerifyEmailCode(request, env) {
   ).bind(targetEmail, emailType).first();
 
   if (!row || new Date(row.expires_at).getTime() < Date.now() || !(await timingSafeEqualStr(row.code_hash, codeHash))) {
-    return json({ ok: false, error: "Invalid or expired verification code. Please check your inbox or request a new code." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "expiredVerifyCode") }, 400);
   }
 
   await completeEmailVerification(env, row);
@@ -520,22 +942,24 @@ async function handleVerifyEmailCode(request, env) {
   });
 }
 
-async function handleResendVerification(request, env) {
+async function handleResendVerification(request, env, fallbackLang) {
   const body = await readJson(request);
-  const emailType = body?.emailType === "gmail" ? "gmail" : "corporate";
   const client = await getClientSession(request, env);
+  const reqLang = resolveRequestLang(request, body, fallbackLang);
+  const emailType = body?.emailType === "gmail" ? "gmail" : "corporate";
   if (!client) {
-    return json({ ok: false, error: "Please sign in to resend verification emails." }, 401);
+    return json({ ok: false, error: apiMsg(reqLang, "signInToResend") }, 401);
   }
 
   const account = await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(client.account_id).first();
   if (!account) {
-    return json({ ok: false, error: "Account not found." }, 404);
+    return json({ ok: false, error: apiMsg(reqLang, "accountNotFound") }, 404);
   }
 
+  const lang = resolveRequestLang(request, body, account.preferred_lang || fallbackLang);
   const targetEmail = emailType === "gmail" ? account.gmail_email : account.corporate_email;
   if (!targetEmail) {
-    return json({ ok: false, error: "No email address is saved for that field yet." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "noEmailSaved") }, 400);
   }
 
   if ((emailType === "corporate" && account.corporate_email_verified === 1) ||
@@ -551,18 +975,19 @@ async function handleResendVerification(request, env) {
   ).bind(targetEmail, emailType).first();
 
   if (recent && Date.now() - new Date(recent.created_at).getTime() < 30000) {
-    return json({ ok: false, error: "A verification email was just sent. Please wait 30 seconds before requesting another." }, 429);
+    return json({ ok: false, error: apiMsg(lang, "verifyThrottle") }, 429);
   }
 
   const sent = await issueAndSendVerificationEmail(env, {
     accountId: account.id,
     email: targetEmail,
     emailType,
-    fullName: account.full_name
+    fullName: account.full_name,
+    lang
   });
 
   if (!sent) {
-    return json({ ok: false, error: "Could not send verification email right now. Please try again shortly." }, 502);
+    return json({ ok: false, error: apiMsg(lang, "verifySendFailed") }, 502);
   }
 
   return json({ ok: true, email: targetEmail, emailType });
@@ -603,13 +1028,14 @@ async function completeEmailVerification(env, tokenRow) {
 // ============================================================================
 // CLIENT PORTAL AUTH & SELF-SERVICE PROFILE
 // ============================================================================
-async function handleClientPasswordLogin(request, env) {
+async function handleClientPasswordLogin(request, env, fallbackLang) {
   const body = await readJson(request);
+  const lang = resolveRequestLang(request, body, fallbackLang);
   const email = normalizeEmail(body?.email || "");
   const password = typeof body?.password === "string" ? body.password : "";
 
   if (!isValidEmail(email) || !password) {
-    return json({ ok: false, error: "Please enter both your email address and password." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "enterEmailAndPassword") }, 400);
   }
 
   const account = await env.DB.prepare(
@@ -617,7 +1043,7 @@ async function handleClientPasswordLogin(request, env) {
   ).bind(email, email).first();
 
   if (!account || !account.password_hash || !(await verifyPassword(password, account.password_hash))) {
-    return json({ ok: false, error: "Invalid email or password. If you didn't set a password during onboarding, use the 6-digit email sign-in code below." }, 401);
+    return json({ ok: false, error: apiMsg(lang, "invalidCredentials") }, 401);
   }
 
   const now = new Date().toISOString();
@@ -634,18 +1060,21 @@ async function handleClientPasswordLogin(request, env) {
   return json({ ok: true, account: sanitizeAccount(account) }, 200, { "Set-Cookie": cookie });
 }
 
-async function handleClientRequestCode(request, env, ctx) {
+async function handleClientRequestCode(request, env, ctx, fallbackLang) {
   const body = await readJson(request);
+  const reqLang = resolveRequestLang(request, body, fallbackLang);
   const email = normalizeEmail(body?.email || "");
   if (!isValidEmail(email)) {
-    return json({ ok: false, error: "Please enter a valid email address." }, 400);
+    return json({ ok: false, error: apiMsg(reqLang, "enterValidEmail") }, 400);
   }
 
   const account = await env.DB.prepare(
-    "SELECT id, full_name, corporate_email, gmail_email FROM accounts WHERE corporate_email = ? OR gmail_email = ? LIMIT 1"
+    "SELECT * FROM accounts WHERE corporate_email = ? OR gmail_email = ? LIMIT 1"
   ).bind(email, email).first();
 
   if (account) {
+    const emailLang = resolveRequestLang(request, body, account.preferred_lang || fallbackLang);
+    const { copy } = getEmailCopy(emailLang);
     const code = generateSixDigitCode();
     const token = generateRandomToken();
     const now = new Date().toISOString();
@@ -656,20 +1085,23 @@ async function handleClientRequestCode(request, env, ctx) {
        VALUES (?, ?, ?, 'client_login', ?, ?, ?, ?)`
     ).bind(crypto.randomUUID(), account.id, email, await sha256Hex(token), await sha256Hex(code), expiresAt, now).run();
 
+    const greetingName = account.full_name || copy.defaultClientName;
+
     ctx.waitUntil(
       sendEmail(env, {
         to: email,
-        subject: `Your Sign-In Code (${code}) — A-B-Sy FABER Consulting`,
+        subject: copy.clientLogin.subject.replace("{code}", code),
         html: renderBrandedEmail({
-          eyebrow: "CLIENT PORTAL SIGN-IN",
-          title: "Your One-Time Sign-In Code",
-          greeting: `Dear ${account.full_name || "Client"},`,
+          lang: emailLang,
+          eyebrow: copy.clientLogin.eyebrow,
+          title: copy.clientLogin.title,
+          greeting: copy.greetingPrefix.replace("{name}", greetingName),
           bodyHtml: `
-            <p>Use the 6-digit verification code below to sign in to your A-B-Sy FABER Consulting onboarding account and review or update your information:</p>
+            <p>${escapeHtml(copy.clientLogin.intro)}</p>
             <div style="margin:24px 0;padding:18px;text-align:center;background:#0D1526;border:1px solid rgba(229,184,91,0.45);border-radius:8px;">
               <span style="font-size:30px;font-weight:700;letter-spacing:8px;color:#E5B85B;font-family:Georgia,serif;">${code}</span>
             </div>
-            <p style="font-size:13px;color:#CBD5E1;">This code expires in 15 minutes. If you did not request this code, you may safely ignore this message.</p>
+            <p style="font-size:13px;color:#CBD5E1;">${escapeHtml(copy.clientLogin.expiry)}</p>
           `
         })
       }).catch((err) => {
@@ -681,17 +1113,18 @@ async function handleClientRequestCode(request, env, ctx) {
   // Generic success response to prevent account enumeration
   return json({
     ok: true,
-    message: "If an account exists for that email address, a 6-digit sign-in code has been sent."
+    message: apiMsg(reqLang, "loginCodeGenericSent")
   });
 }
 
-async function handleClientVerifyLoginCode(request, env) {
+async function handleClientVerifyLoginCode(request, env, fallbackLang) {
   const body = await readJson(request);
+  const lang = resolveRequestLang(request, body, fallbackLang);
   const email = normalizeEmail(body?.email || "");
   const code = cleanStr(body?.code, 12).replace(/\s+/g, "");
 
   if (!isValidEmail(email) || !/^\d{6}$/.test(code)) {
-    return json({ ok: false, error: "Please enter your email address and the 6-digit code." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "enterEmailAndCode") }, 400);
   }
 
   const row = await env.DB.prepare(
@@ -702,7 +1135,7 @@ async function handleClientVerifyLoginCode(request, env) {
 
   const codeHash = await sha256Hex(code);
   if (!row || new Date(row.expires_at).getTime() < Date.now() || !(await timingSafeEqualStr(row.code_hash, codeHash))) {
-    return json({ ok: false, error: "Invalid or expired sign-in code." }, 401);
+    return json({ ok: false, error: apiMsg(lang, "invalidLoginCode") }, 401);
   }
 
   const now = new Date().toISOString();
@@ -710,7 +1143,7 @@ async function handleClientVerifyLoginCode(request, env) {
 
   const account = await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(row.account_id).first();
   if (!account) {
-    return json({ ok: false, error: "Account not found." }, 404);
+    return json({ ok: false, error: apiMsg(lang, "accountNotFound") }, 404);
   }
 
   // Completing an email login code also confirms ownership of that specific email address!
@@ -757,20 +1190,23 @@ async function handleGetMyAccount(request, env) {
   return json({ ok: true, authenticated: true, account: sanitizeAccount(account) });
 }
 
-async function handleUpdateMyProfile(request, env, ctx) {
+async function handleUpdateMyProfile(request, env, ctx, fallbackLang) {
   const client = await getClientSession(request, env);
+  const body = await readJson(request);
+  const reqLang = resolveRequestLang(request, body, fallbackLang);
+
   if (!client) {
-    return json({ ok: false, error: "Please sign in to update your account." }, 401);
+    return json({ ok: false, error: apiMsg(reqLang, "signInToUpdate") }, 401);
   }
 
   const existing = await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(client.account_id).first();
   if (!existing) {
-    return json({ ok: false, error: "Account not found." }, 404);
+    return json({ ok: false, error: apiMsg(reqLang, "accountNotFound") }, 404);
   }
 
-  const body = await readJson(request);
+  const lang = resolveRequestLang(request, body, existing.preferred_lang || fallbackLang);
   if (!body || typeof body !== "object") {
-    return json({ ok: false, error: "Invalid request payload." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "invalidPayload") }, 400);
   }
 
   const fullName = cleanStr(body.fullName, 160);
@@ -786,15 +1222,15 @@ async function handleUpdateMyProfile(request, env, ctx) {
   const nextNewsletterOptIn = hasNewsletterField ? (body.newsletterOptIn ? 1 : 0) : (existing.newsletter_opt_in ? 1 : 0);
 
   if (!fullName || !role || !isValidEmail(corporateEmail) || !phone || !company || !country) {
-    return json({ ok: false, error: "Full name, role, valid corporate email, phone, company, and country are required." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "requiredProfileFields") }, 400);
   }
 
   if (gmailEmail && !isValidEmail(gmailEmail)) {
-    return json({ ok: false, error: "Please enter a valid Gmail address or leave it blank." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "invalidGmail") }, 400);
   }
 
   if (newPassword && newPassword.length < 8) {
-    return json({ ok: false, error: "New password must be at least 8 characters long." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "newPasswordTooShort") }, 400);
   }
 
   const corporateChanged = corporateEmail !== existing.corporate_email;
@@ -805,7 +1241,7 @@ async function handleUpdateMyProfile(request, env, ctx) {
       "SELECT id FROM accounts WHERE corporate_email = ? AND id != ?"
     ).bind(corporateEmail, existing.id).first();
     if (conflict) {
-      return json({ ok: false, error: "Another account is already registered with that corporate email address." }, 409);
+      return json({ ok: false, error: apiMsg(lang, "corporateEmailConflict") }, 409);
     }
   }
 
@@ -858,6 +1294,8 @@ async function handleUpdateMyProfile(request, env, ctx) {
     now, existing.id
   ).run();
 
+  await persistAccountPreferredLang(env, existing.id, lang);
+
   // Keep linked onboarding_attempts up to date for admin visibility
   await env.DB.prepare(
     `UPDATE onboarding_attempts
@@ -871,7 +1309,8 @@ async function handleUpdateMyProfile(request, env, ctx) {
       accountId: existing.id,
       email: corporateEmail,
       emailType: "corporate",
-      fullName
+      fullName,
+      lang
     });
   }
   if (gmailChanged && gmailEmail && gmailEmail !== corporateEmail) {
@@ -879,7 +1318,8 @@ async function handleUpdateMyProfile(request, env, ctx) {
       accountId: existing.id,
       email: gmailEmail,
       emailType: "gmail",
-      fullName
+      fullName,
+      lang
     });
   }
 
@@ -897,13 +1337,14 @@ function getAllowedAdminEmails(env) {
     .filter(Boolean);
 }
 
-async function handleAdminPasswordLogin(request, env) {
+async function handleAdminPasswordLogin(request, env, fallbackLang) {
   const body = await readJson(request);
+  const lang = resolveRequestLang(request, body, fallbackLang);
   const password = typeof body?.password === "string" ? body.password : "";
   const configuredPassword = String(env.ADMIN_PASSWORD || "");
 
   if (!configuredPassword) {
-    return json({ ok: false, error: "Admin password login is not configured yet. Please use the 6-digit Admin Email Code login." }, 503);
+    return json({ ok: false, error: apiMsg(lang, "adminPasswordNotConfigured") }, 503);
   }
 
   const [providedDigest, expectedDigest] = await Promise.all([
@@ -912,7 +1353,7 @@ async function handleAdminPasswordLogin(request, env) {
   ]);
 
   if (!password || !(await timingSafeEqualStr(providedDigest, expectedDigest))) {
-    return json({ ok: false, error: "Invalid admin password." }, 401);
+    return json({ ok: false, error: apiMsg(lang, "invalidAdminPassword") }, 401);
   }
 
   const adminEmail = getAllowedAdminEmails(env)[0] || "gold@absyfaberconsulting.de";
@@ -927,15 +1368,17 @@ async function handleAdminPasswordLogin(request, env) {
   return json({ ok: true, email: adminEmail }, 200, { "Set-Cookie": cookie });
 }
 
-async function handleAdminRequestCode(request, env, ctx) {
+async function handleAdminRequestCode(request, env, ctx, fallbackLang) {
   const body = await readJson(request);
+  const lang = resolveRequestLang(request, body, fallbackLang);
   const allowed = getAllowedAdminEmails(env);
   const requestedEmail = normalizeEmail(body?.email || allowed[0] || "");
 
   if (!allowed.includes(requestedEmail)) {
-    return json({ ok: false, error: "That email address is not authorized for Admin Console access." }, 403);
+    return json({ ok: false, error: apiMsg(lang, "adminUnauthorizedEmail") }, 403);
   }
 
+  const { copy } = getEmailCopy(lang);
   const code = generateSixDigitCode();
   const token = generateRandomToken();
   const now = new Date().toISOString();
@@ -948,36 +1391,38 @@ async function handleAdminRequestCode(request, env, ctx) {
 
   const sent = await sendEmail(env, {
     to: requestedEmail,
-    subject: `Admin Login Code (${code}) — A-B-Sy FABER Consulting`,
+    subject: copy.adminLogin.subject.replace("{code}", code),
     html: renderBrandedEmail({
-      eyebrow: "ADMIN CONSOLE ACCESS",
-      title: "Your Admin Login Code",
-      greeting: "A-B-Sy FABER Consulting Admin Desk,",
+      lang,
+      eyebrow: copy.adminLogin.eyebrow,
+      title: copy.adminLogin.title,
+      greeting: copy.adminLogin.greeting,
       bodyHtml: `
-        <p>Enter the 6-digit code below to sign in to the Onboarding Admin Console:</p>
+        <p>${escapeHtml(copy.adminLogin.intro)}</p>
         <div style="margin:24px 0;padding:18px;text-align:center;background:#0D1526;border:1px solid rgba(229,184,91,0.45);border-radius:8px;">
           <span style="font-size:30px;font-weight:700;letter-spacing:8px;color:#E5B85B;font-family:Georgia,serif;">${code}</span>
         </div>
-        <p style="font-size:13px;color:#CBD5E1;">This code expires in 15 minutes.</p>
+        <p style="font-size:13px;color:#CBD5E1;">${escapeHtml(copy.adminLogin.expiry)}</p>
       `
     })
   });
 
   if (!sent) {
-    return json({ ok: false, error: "Unable to send the admin login code right now." }, 502);
+    return json({ ok: false, error: apiMsg(lang, "adminCodeSendFailed") }, 502);
   }
 
-  return json({ ok: true, message: `A 6-digit Admin Login Code has been sent to ${requestedEmail}.` });
+  return json({ ok: true, message: apiMsg(lang, "adminCodeSent", { email: requestedEmail }) });
 }
 
-async function handleAdminVerifyCode(request, env) {
+async function handleAdminVerifyCode(request, env, fallbackLang) {
   const body = await readJson(request);
+  const lang = resolveRequestLang(request, body, fallbackLang);
   const allowed = getAllowedAdminEmails(env);
   const email = normalizeEmail(body?.email || allowed[0] || "");
   const code = cleanStr(body?.code, 12).replace(/\s+/g, "");
 
   if (!allowed.includes(email) || !/^\d{6}$/.test(code)) {
-    return json({ ok: false, error: "Please enter an authorized admin email and 6-digit code." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "adminEnterEmailCode") }, 400);
   }
 
   const row = await env.DB.prepare(
@@ -988,7 +1433,7 @@ async function handleAdminVerifyCode(request, env) {
 
   const codeHash = await sha256Hex(code);
   if (!row || new Date(row.expires_at).getTime() < Date.now() || !(await timingSafeEqualStr(row.code_hash, codeHash))) {
-    return json({ ok: false, error: "Invalid or expired admin login code." }, 401);
+    return json({ ok: false, error: apiMsg(lang, "invalidAdminCode") }, 401);
   }
 
   await env.DB.prepare("UPDATE verification_tokens SET used_at = ? WHERE id = ?").bind(new Date().toISOString(), row.id).run();
@@ -1004,10 +1449,10 @@ async function handleAdminVerifyCode(request, env) {
   return json({ ok: true, email }, 200, { "Set-Cookie": cookie });
 }
 
-async function handleAdminOverview(request, env) {
+async function handleAdminOverview(request, env, fallbackLang) {
   const admin = await requireAdminSession(request, env);
   if (!admin) {
-    return json({ ok: false, error: "Admin authentication required." }, 401);
+    return json({ ok: false, error: apiMsg(fallbackLang, "adminAuthRequired") }, 401);
   }
 
   const [accountsRes, attemptsRes] = await Promise.all([
@@ -1037,21 +1482,22 @@ async function handleAdminOverview(request, env) {
   });
 }
 
-async function handleAdminUpdateAccount(request, env, accountId) {
+async function handleAdminUpdateAccount(request, env, accountId, fallbackLang) {
   const admin = await requireAdminSession(request, env);
+  const body = await readJson(request);
+  const lang = resolveRequestLang(request, body, fallbackLang);
   if (!admin) {
-    return json({ ok: false, error: "Admin authentication required." }, 401);
+    return json({ ok: false, error: apiMsg(lang, "adminAuthRequired") }, 401);
   }
 
-  const body = await readJson(request);
   const existing = await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(accountId).first();
   if (!existing) {
-    return json({ ok: false, error: "Account not found." }, 404);
+    return json({ ok: false, error: apiMsg(lang, "accountNotFound") }, 404);
   }
 
   const status = cleanStr(body?.status ?? existing.status, 40);
   if (!VALID_ADMIN_STATUSES.has(status)) {
-    return json({ ok: false, error: "Invalid status value." }, 400);
+    return json({ ok: false, error: apiMsg(lang, "invalidStatus") }, 400);
   }
 
   const adminNotes = cleanStr(body?.adminNotes ?? existing.admin_notes, 4000);
@@ -1066,9 +1512,9 @@ async function handleAdminUpdateAccount(request, env, accountId) {
 }
 
 // ============================================================================
-// EMAIL HELPERS (RESEND)
+// EMAIL HELPERS (RESEND — LOCALIZED IN USER'S CHOSEN LANGUAGE)
 // ============================================================================
-async function issueAndSendVerificationEmail(env, { accountId, email, emailType, fullName }) {
+async function issueAndSendVerificationEmail(env, { accountId, email, emailType, fullName, lang = "en" }) {
   const rawToken = generateRandomToken();
   const code = generateSixDigitCode();
   const now = new Date().toISOString();
@@ -1088,37 +1534,35 @@ async function issueAndSendVerificationEmail(env, { accountId, email, emailType,
     now
   ).run();
 
-  const siteUrl = env.SITE_URL || "https://faberconsulting.buildandprotect.workers.dev";
-  const verifyLink = `${siteUrl}/api/verify-email?token=${encodeURIComponent(rawToken)}`;
+  const { lang: resolvedLang, copy } = getEmailCopy(lang);
+  const siteUrl = (env.SITE_URL || "https://faberconsulting.buildandprotect.workers.dev").replace(/\/$/, "");
+  const verifyLink = `${siteUrl}/api/verify-email?token=${encodeURIComponent(rawToken)}&lang=${encodeURIComponent(resolvedLang)}`;
+  const accountUrl = `${siteUrl}${localizePath("/onboarding/account/", resolvedLang)}`;
   const isGmail = emailType === "gmail";
-
-  const subject = isGmail
-    ? `Verify Your Gmail Address (${code}) — A-B-Sy FABER Consulting`
-    : `Verify Your Corporate Email (${code}) — A-B-Sy FABER Consulting`;
-
-  const explanation = isGmail
-    ? `<p>You provided this Gmail address for Google Workspace collaboration with A-B-Sy FABER Consulting — we use your Gmail address for <strong>sharing Google Docs, scheduling calls, and calling directly using Google Meet</strong>.</p>`
-    : `<p>Your A-B-Sy FABER Consulting client onboarding account has been automatically created. Please verify your corporate email address so our advisory desk can activate your file and communicate with you securely.</p>`;
+  const tpl = isGmail ? copy.verifyGmail : copy.verifyCorporate;
+  const greetingName = fullName || copy.defaultClientName;
+  const portalLinkHtml = `<a href="${accountUrl}" style="color:#E5B85B;">${escapeHtml(accountUrl)}</a>`;
 
   return sendEmail(env, {
     to: email,
-    subject,
+    subject: tpl.subject.replace("{code}", code),
     html: renderBrandedEmail({
-      eyebrow: isGmail ? "GMAIL COLLABORATION VERIFICATION" : "CORPORATE EMAIL VERIFICATION",
-      title: isGmail ? "Verify Your Gmail Address" : "Verify Your Corporate Email Address",
-      greeting: `Dear ${fullName || "Client"},`,
+      lang: resolvedLang,
+      eyebrow: tpl.eyebrow,
+      title: tpl.title,
+      greeting: copy.greetingPrefix.replace("{name}", greetingName),
       bodyHtml: `
-        ${explanation}
+        <p>${tpl.explanation}</p>
         <p style="margin:24px 0;">
           <a href="${verifyLink}" style="display:inline-block;padding:13px 26px;background:#E5B85B;color:#0B1220;font-weight:700;text-decoration:none;border-radius:6px;font-size:15px;">
-            Verify ${isGmail ? "Gmail" : "Corporate Email"} Address →
+            ${escapeHtml(tpl.cta)}
           </a>
         </p>
-        <p style="font-size:14px;color:#CBD5E1;">Or enter this 6-digit verification code on the onboarding page or inside your Client Account:</p>
+        <p style="font-size:14px;color:#CBD5E1;">${escapeHtml(tpl.codePrompt)}</p>
         <div style="margin:18px 0;padding:16px;text-align:center;background:#0D1526;border:1px solid rgba(229,184,91,0.45);border-radius:8px;">
           <span style="font-size:28px;font-weight:700;letter-spacing:8px;color:#E5B85B;font-family:Georgia,serif;">${code}</span>
         </div>
-        <p style="font-size:13px;color:#CBD5E1;">You can sign in anytime at <a href="${siteUrl}/onboarding/account/" style="color:#E5B85B;">${siteUrl}/onboarding/account/</a> to update your contact details, Gmail address, or compliance profile.</p>
+        <p style="font-size:13px;color:#CBD5E1;">${tpl.portalNote.replace("{link}", portalLinkHtml)}</p>
       `
     })
   });
@@ -1145,10 +1589,11 @@ async function sendAdminNewOnboardingEmail(env, {
   ipCountry,
   budgetConscious,
   extraPassports,
+  preferredLang = "en",
   fields
 }) {
   const to = env.NOTIFICATION_EMAIL_TO || "onboarding@absyfaberconsulting.de";
-  const siteUrl = env.SITE_URL || "https://faberconsulting.buildandprotect.workers.dev";
+  const siteUrl = (env.SITE_URL || "https://faberconsulting.buildandprotect.workers.dev").replace(/\/$/, "");
   const isMandate = fields.personaKey === "mandate" || fields.personaKey === "intermediary";
   const isBuyerType = fields.personaKey === "buyer" || fields.personaKey === "family_office";
   const isProducer = fields.personaKey === "producer";
@@ -1164,6 +1609,7 @@ async function sendAdminNewOnboardingEmail(env, {
     ["Profile / Persona", fields.persona || "Not specified", { bold: true }],
     ["Selected Service", `${fields.recommendedTier || "Not specified"}${fields.tierPrice ? ` (${fields.tierPrice})` : ""}`, { highlight: true, bold: true }],
     ["What They Are Looking For", fields.challenge || "Direct catalog selection", { bold: true }],
+    ["Preferred Language", LANG_LABELS[normalizeLang(preferredLang) || "en"] || "English (en)", { highlight: true }],
     ["Priority / Urgent (24–48 h)", fields.urgent === "Yes" ? "YES — Urgent Priority Requested" : "No", { highlight: fields.urgent === "Yes", bold: fields.urgent === "Yes" }],
     ["Budget-Conscious Screening", budgetConscious === "Yes" ? "Yes" : ""],
     ["Extra Passport Checks Needed", extraPassports === "Yes" ? "Yes" : ""],
@@ -1256,6 +1702,7 @@ async function sendAdminNewOnboardingEmail(env, {
     replyTo: corporateEmail,
     subject: `${urgentPrefix}[Onboarding ${isNewAccount ? "New Client" : "Updated"}] ${fields.fullName} — ${fields.company} (${fields.recommendedTier})`,
     html: renderBrandedEmail({
+      lang: "en",
       eyebrow: "ADMIN NOTIFICATION · COMPLETED CLIENT ONBOARDING",
       title: isNewAccount ? "New Client Completed Onboarding" : "Client Updated Onboarding Dossier",
       greeting: "A-B-Sy FABER Consulting Advisory Desk,",
@@ -1336,14 +1783,15 @@ async function sendEmail(env, { to, replyTo, subject, html }) {
   return true;
 }
 
-function renderBrandedEmail({ eyebrow, title, greeting, bodyHtml }) {
+function renderBrandedEmail({ lang = "en", eyebrow, title, greeting, bodyHtml }) {
+  const { lang: code, copy } = getEmailCopy(lang);
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${code}">
 <body style="margin:0;padding:24px 12px;background-color:#0B1220;color:#FAF8F4;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;">
   <div style="max-width:600px;margin:0 auto;background:#131D31;border:1px solid rgba(229,184,91,0.35);border-radius:12px;overflow:hidden;">
     <div style="padding:22px 28px;background:#0B1220;border-bottom:1px solid rgba(229,184,91,0.30);">
       <div style="font-family:Georgia,'Playfair Display',serif;font-size:19px;font-weight:700;color:#F7EEDB;letter-spacing:0.04em;">A-B-Sy FABER Consulting</div>
-      <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#E5B85B;margin-top:4px;">Advisory &amp; Due Diligence · #buildandprotect</div>
+      <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#E5B85B;margin-top:4px;">${escapeHtml(copy.brandSub)}</div>
     </div>
     <div style="padding:28px;">
       <div style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#E5B85B;margin-bottom:8px;">${escapeHtml(eyebrow)}</div>
@@ -1352,7 +1800,7 @@ function renderBrandedEmail({ eyebrow, title, greeting, bodyHtml }) {
       <div style="color:#FAF8F4;font-size:15px;">${bodyHtml}</div>
     </div>
     <div style="padding:18px 28px;background:#0D1526;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#94A3B8;">
-      A-B-Sy FABER Consulting · Friedhofstraße 13, 63263 Neu-Isenburg, Germany · gold@absyfaberconsulting.de · +49 1521 8486040
+      ${escapeHtml(copy.footerLine)}
     </div>
   </div>
 </body>
@@ -1588,6 +2036,7 @@ function sanitizeAccount(row) {
     gmailEmailVerified: row.gmail_email_verified === 1,
     gmailEmailVerifiedAt: row.gmail_email_verified_at || null,
     hasPassword: Boolean(row.password_hash),
+    preferredLang: normalizeLang(row.preferred_lang) || "en",
     fullName: row.full_name,
     role: row.role,
     phone: row.phone,

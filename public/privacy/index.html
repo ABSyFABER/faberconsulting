@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" prefix="og: https://ogp.me/ns#" class="scroll-smooth">
+<html lang="en" data-i18n-page="privacy" prefix="og: https://ogp.me/ns#" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -253,6 +253,7 @@
       }
     }
   </style>
+  <script src="/i18n/i18n.js" defer></script>
 </head>
 <body class="antialiased selection:bg-gold-light/30 selection:text-navy-950">
 
@@ -280,11 +281,12 @@
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-6" aria-label="Primary Navigation">
+        <nav class="hidden md:flex items-center gap-5" aria-label="Primary Navigation">
           <a href="/" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Home</a>
           <a href="/#sellers" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">For Sellers</a>
           <a href="/onboarding/" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Onboarding</a>
           <a href="/onboarding/account/" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Client Account</a>
+          <div data-lang-switcher></div>
           <a
             href="mailto:info@absyfaberconsulting.de?subject=Privacy%20Enquiry%20%E2%80%94%20A-B-Sy%20FABER%20Consulting"
             class="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-gold-light hover:bg-gold text-navy-950 text-sm font-semibold transition-colors shadow-sm"
@@ -293,14 +295,17 @@
           </a>
         </nav>
 
-        <!-- Mobile Back Button -->
-        <a
-          href="/"
-          class="md:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold text-gold-light border border-gold-light/35 hover:bg-white/5 transition-colors"
-        >
-          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-          <span>Home</span>
-        </a>
+        <!-- Mobile Actions -->
+        <div class="md:hidden flex items-center gap-2">
+          <div data-lang-switcher></div>
+          <a
+            href="/"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold text-gold-light border border-gold-light/35 hover:bg-white/5 transition-colors"
+          >
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Home</span>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -347,6 +352,29 @@
   <!-- ==================== 3. MAIN LEGAL DOCUMENT ==================== -->
   <main class="bg-cream-50 py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <!-- Courtesy Translation Legal Notice (shown on FR, SW, IT; hidden on EN & DE) -->
+      <div
+        id="privacy-courtesy-banner"
+        data-i18n-ignore="1"
+        aria-hidden="true"
+        style="display:none;"
+        class="mb-8 rounded-xl border border-gold/45 bg-navy-950 text-slate-200 px-5 py-4 shadow-sm"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="text-sm leading-relaxed">
+            <span
+              data-courtesy-badge
+              class="inline-block mr-2 px-2.5 py-0.5 rounded bg-gold-light/15 border border-gold-light/40 text-gold-light text-xs font-semibold uppercase tracking-wider"
+            >Courtesy Translation</span>
+            <span data-courtesy-text>This translation is provided for convenience only. In the event of any discrepancy, the English and German versions prevail legally.</span>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0 text-xs font-semibold">
+            <a data-courtesy-en data-i18n-raw-href="1" href="/privacy/" class="px-3 py-1.5 rounded border border-gold-light/45 text-gold-light hover:bg-gold-light/15 transition-colors">English</a>
+            <a data-courtesy-de data-i18n-raw-href="1" href="/de/privacy/" class="px-3 py-1.5 rounded border border-gold-light/45 text-gold-light hover:bg-gold-light/15 transition-colors">Deutsch</a>
+          </div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
         <!-- Sticky Table of Contents (Desktop Sidebar) -->

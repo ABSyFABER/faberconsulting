@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-page="account">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -364,6 +364,7 @@
       .panel { padding: 20px 16px; }
     }
   </style>
+  <script src="/i18n/i18n.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -376,6 +377,7 @@
         </div>
       </a>
       <div class="header-actions">
+        <div data-lang-switcher></div>
         <a href="/onboarding/" class="btn btn-ghost btn-sm">Onboarding Wizard</a>
         <button type="button" class="btn btn-outline btn-sm hidden" id="btn-logout">Sign Out</button>
       </div>
