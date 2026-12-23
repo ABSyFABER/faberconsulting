@@ -339,6 +339,98 @@
       letter-spacing: 0.2em;
     }
 
+    .nl-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .nl-meta {
+      margin-top: 10px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--success-bg);
+      border: 1px solid rgba(94, 194, 147, 0.35);
+      color: var(--success-text);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nl-radio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 10px 0 16px;
+    }
+    .nl-radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 18, 32, 0.65);
+      border: 1px solid var(--line-subtle);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .nl-radio-card:hover:not(.is-disabled) {
+      border-color: var(--gold-border-strong);
+      background: rgba(229, 184, 91, 0.06);
+    }
+    .nl-radio-card.is-selected {
+      border-color: var(--gold-primary);
+      background: rgba(229, 184, 91, 0.11);
+      box-shadow: 0 0 0 1px rgba(229, 184, 91, 0.22);
+    }
+    .nl-radio-card.is-disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+    .nl-radio-card input[type="radio"] {
+      accent-color: var(--gold-primary);
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .nl-radio-card.is-disabled input[type="radio"] { cursor: not-allowed; }
+    .nl-radio-body { flex: 1; min-width: 0; }
+    .nl-radio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nl-consent-box {
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(229, 184, 91, 0.08);
+      border: 1px solid var(--gold-border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .nl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nl-action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
     .section-divider {
       margin: 24px 0 18px;
       padding-top: 20px;
@@ -471,6 +563,48 @@
         </p>
 
         <div class="verify-grid" id="portal-verify-grid"></div>
+      </section>
+
+      <!-- Dedicated Newsletter Panel -->
+      <section class="panel" id="panel-newsletter" aria-labelledby="newsletter-heading">
+        <div class="nl-header">
+          <div>
+            <div class="kicker">Newsletter &amp; Strategic Updates</div>
+            <h2 id="newsletter-heading" style="font-size:1.35rem; margin-bottom:6px;">A-B-Sy FABER Consulting Newsletter</h2>
+            <p style="margin:0; color:var(--text-muted); font-size:0.9rem;">
+              Opt in to receive curated updates on new strategic partnerships, market intelligence, and exclusive offers from A-B-Sy FABER Consulting.
+            </p>
+          </div>
+          <span class="pill muted" id="nl-status-pill">Not subscribed</span>
+        </div>
+
+        <div class="nl-meta hidden" id="nl-subscribed-meta">
+          <span>Subscribed since</span>
+          <strong id="nl-since-date" data-i18n-ignore></strong>
+          <span aria-hidden="true">·</span>
+          <span>Delivering to</span>
+          <strong id="nl-active-email" data-i18n-ignore></strong>
+        </div>
+
+        <div class="banner" id="newsletter-banner" role="status" style="margin-top:14px;"></div>
+
+        <div style="margin-top:16px;">
+          <div class="field-label">Choose your newsletter delivery email</div>
+          <div class="nl-radio-grid" id="nl-email-choices" role="radiogroup" aria-label="Newsletter delivery email"></div>
+        </div>
+
+        <div class="nl-consent-box">
+          Voluntary subscription based on your consent (Art. 6(1)(a) GDPR). When you opt in or switch your delivery address, we send a confirmation email to your chosen address. You may unsubscribe at any time.
+        </div>
+
+        <div class="nl-actions">
+          <div class="nl-action-btns">
+            <button type="button" class="btn btn-gold" id="btn-nl-subscribe">Opt In to Newsletter →</button>
+            <button type="button" class="btn btn-gold hidden" id="btn-nl-update-email">Save Delivery Email</button>
+            <button type="button" class="btn btn-ghost hidden" id="btn-nl-unsubscribe">Unsubscribe</button>
+          </div>
+          <span style="font-size:0.8rem; color:var(--text-slate);">Takes effect immediately — no need to submit the profile form below.</span>
+        </div>
       </section>
 
       <!-- Editable Profile Form -->
@@ -656,15 +790,6 @@
                 <input class="field-input" type="email" id="p-complianceEmail">
               </div>
             </div>
-          </div>
-
-          <div class="section-divider">
-            <h3>Newsletter Preferences</h3>
-            <p>Stay informed about new strategic partnerships and exclusive offers from A-B-Sy FABER Consulting.</p>
-            <label style="display:flex; align-items:flex-start; gap:10px; padding:13px 15px; border-radius:8px; background:rgba(229,184,91,0.08); border:1px solid var(--gold-border); cursor:pointer; font-size:0.9rem;">
-              <input type="checkbox" id="p-newsletterOptIn" style="accent-color:var(--gold-primary); width:18px; height:18px; margin-top:2px; flex-shrink:0;">
-              <span>Yes, subscribe me to the A-B-Sy FABER Consulting newsletter for updates on <strong>new strategic partnerships and offers</strong>.</span>
-            </label>
           </div>
 
           <div class="section-divider">
@@ -870,6 +995,143 @@
       });
     }
 
+    let selectedNewsletterType = "corporate";
+
+    function syncNewsletterButtons(acc) {
+      const isSub = Boolean(acc?.newsletterOptIn);
+      const savedType = acc?.newsletterEmailType === "gmail" && acc?.gmailEmail ? "gmail" : "corporate";
+      document.getElementById("btn-nl-subscribe").classList.toggle("hidden", isSub);
+      document.getElementById("btn-nl-unsubscribe").classList.toggle("hidden", !isSub);
+      document.getElementById("btn-nl-update-email").classList.toggle("hidden", !isSub || selectedNewsletterType === savedType);
+
+      document.querySelectorAll("#nl-email-choices .nl-radio-card").forEach((card) => {
+        card.classList.toggle("is-selected", card.dataset.nlChoice === selectedNewsletterType);
+      });
+    }
+
+    function renderNewsletterPanel(acc) {
+      const isSub = Boolean(acc.newsletterOptIn);
+      const hasGmail = Boolean(acc.gmailEmail);
+      selectedNewsletterType = acc.newsletterEmailType === "gmail" && hasGmail ? "gmail" : "corporate";
+
+      const statusPill = document.getElementById("nl-status-pill");
+      statusPill.textContent = isSub ? "✓ Subscribed" : "Not subscribed";
+      statusPill.className = "pill " + (isSub ? "verified" : "muted");
+
+      const metaEl = document.getElementById("nl-subscribed-meta");
+      metaEl.classList.toggle("hidden", !isSub);
+      if (isSub) {
+        document.getElementById("nl-since-date").textContent = String(acc.newsletterOptInAt || acc.updatedAt || "").slice(0, 10);
+        document.getElementById("nl-active-email").textContent = acc.newsletterEmail || acc.corporateEmail || "";
+      }
+
+      const choices = [
+        {
+          type: "corporate",
+          label: "Corporate / Business Email",
+          email: acc.corporateEmail || "",
+          verified: Boolean(acc.corporateEmailVerified),
+          disabled: false,
+          emptyNote: ""
+        },
+        {
+          type: "gmail",
+          label: "Gmail Address",
+          email: acc.gmailEmail || "",
+          verified: Boolean(acc.gmailEmailVerified),
+          disabled: !hasGmail,
+          emptyNote: "Add your Gmail address in your profile below to select it here."
+        }
+      ];
+
+      const container = document.getElementById("nl-email-choices");
+      container.innerHTML = choices.map((c) => {
+        const checked = !c.disabled && selectedNewsletterType === c.type;
+        return `
+          <label class="nl-radio-card ${checked ? "is-selected" : ""} ${c.disabled ? "is-disabled" : ""}" data-nl-choice="${c.type}">
+            <input type="radio" name="nl-delivery-email" value="${c.type}" ${checked ? "checked" : ""} ${c.disabled ? "disabled" : ""}>
+            <div class="nl-radio-body">
+              <div class="nl-radio-top">
+                <span class="verify-card-label">${esc(c.label)}</span>
+                ${c.email
+                  ? `<span class="pill ${c.verified ? "verified" : "pending"}">${c.verified ? "✓ Verified" : "Pending"}</span>`
+                  : `<span class="pill muted">Optional</span>`
+                }
+              </div>
+              ${c.email
+                ? `<div class="verify-card-email" data-i18n-ignore>${esc(c.email)}</div>`
+                : `<div class="verify-card-email" style="color:var(--text-slate);">Not provided yet</div>
+                   <div style="margin-top:4px; font-size:0.79rem; color:var(--text-slate);">${esc(c.emptyNote)}</div>`
+              }
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      container.querySelectorAll('input[name="nl-delivery-email"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (radio.disabled) return;
+          selectedNewsletterType = radio.value === "gmail" ? "gmail" : "corporate";
+          syncNewsletterButtons(currentAccount);
+        });
+      });
+
+      syncNewsletterButtons(acc);
+    }
+
+    async function saveNewsletterPreference(optIn, activeBtn, defaultLabel) {
+      const buttons = [
+        document.getElementById("btn-nl-subscribe"),
+        document.getElementById("btn-nl-update-email"),
+        document.getElementById("btn-nl-unsubscribe")
+      ];
+      buttons.forEach((b) => { if (b) b.disabled = true; });
+      if (activeBtn) activeBtn.textContent = "Saving…";
+      showBanner("newsletter-banner", "", "");
+
+      try {
+        const res = await fetch("/api/account/newsletter", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            newsletterOptIn: Boolean(optIn),
+            newsletterEmailType: selectedNewsletterType
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showBanner("newsletter-banner", "error", data.error || "Unable to update newsletter preferences.");
+        } else {
+          currentAccount = data.account;
+          renderNewsletterPanel(currentAccount);
+          if (optIn) {
+            const addr = data.deliveryEmail || currentAccount.newsletterEmail || currentAccount.corporateEmail;
+            const msg = data.confirmationEmailSent
+              ? `You are subscribed to the A-B-Sy FABER Consulting newsletter. A confirmation email has been sent to ${addr}.`
+              : `Your newsletter subscription has been saved for ${addr}.`;
+            showBanner("newsletter-banner", "success", msg);
+          } else {
+            showBanner("newsletter-banner", "info", "You have unsubscribed from the A-B-Sy FABER Consulting newsletter. You can opt back in anytime.");
+          }
+        }
+      } catch (_) {
+        showBanner("newsletter-banner", "error", "Network error while saving. Please retry.");
+      } finally {
+        buttons.forEach((b) => { if (b) b.disabled = false; });
+        if (activeBtn) activeBtn.textContent = defaultLabel;
+      }
+    }
+
+    document.getElementById("btn-nl-subscribe").addEventListener("click", () => {
+      saveNewsletterPreference(true, document.getElementById("btn-nl-subscribe"), "Opt In to Newsletter →");
+    });
+    document.getElementById("btn-nl-update-email").addEventListener("click", () => {
+      saveNewsletterPreference(true, document.getElementById("btn-nl-update-email"), "Save Delivery Email");
+    });
+    document.getElementById("btn-nl-unsubscribe").addEventListener("click", () => {
+      saveNewsletterPreference(false, document.getElementById("btn-nl-unsubscribe"), "Unsubscribe");
+    });
+
     function renderPortal(acc) {
       document.getElementById("portal-tier-name").textContent = `${acc.recommendedTier || "Client Onboarding"} ${acc.tierPrice ? "— " + acc.tierPrice : ""}`;
       document.getElementById("portal-meta-line").textContent = `Profile: ${acc.persona || "Client"} · Account created ${String(acc.createdAt || "").slice(0, 10)}`;
@@ -880,6 +1142,7 @@
       pill.className = "pill " + (acc.status === "verified" || acc.status === "approved" ? "verified" : "pending");
 
       renderVerifyCards(acc);
+      renderNewsletterPanel(acc);
 
       document.getElementById("p-fullName").value = acc.fullName || "";
       document.getElementById("p-role").value = acc.role || "Principal";
@@ -889,7 +1152,6 @@
       document.getElementById("p-company").value = acc.company || "";
       document.getElementById("p-country").value = acc.country || "";
       document.getElementById("p-pep").value = acc.pep || "I am not a PEP";
-      document.getElementById("p-newsletterOptIn").checked = Boolean(acc.newsletterOptIn);
       document.getElementById("p-newPassword").value = "";
 
       document.getElementById("pw-status-note").textContent = acc.hasPassword
@@ -1055,7 +1317,6 @@
         entityJurisdiction: document.getElementById("p-entityJurisdiction").value.trim(),
         complianceOfficer: document.getElementById("p-complianceOfficer").value.trim(),
         complianceEmail: document.getElementById("p-complianceEmail").value.trim(),
-        newsletterOptIn: document.getElementById("p-newsletterOptIn").checked,
         newPassword: document.getElementById("p-newPassword").value
       };
 

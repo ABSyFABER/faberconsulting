@@ -386,9 +386,12 @@
           <div style="font-size:0.84rem; color:var(--text-muted);" id="admin-signed-in-as"></div>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold" id="btn-sync-contacts">Sync Newsletter to Google Contacts</button>
           <button type="button" class="btn btn-outline" id="btn-export-csv">Export Active Tab (CSV)</button>
         </div>
       </div>
+
+      <div class="banner" id="admin-action-banner" role="status"></div>
 
       <!-- KPI Cards -->
       <div class="kpi-grid">
@@ -734,7 +737,7 @@
         [isMandate ? "Mandate / Introduction Scope" : "Request / Engagement Reason", a.requestNature],
         ["Institutional Entity", a.entityJurisdiction],
         ["Compliance Officer", [a.complianceOfficer, a.complianceEmail].filter(Boolean).join(" · ")],
-        ["Newsletter (Partnerships & Offers)", a.newsletterOptIn ? `Subscribed (${fmtDate(a.newsletterOptInAt)})` : "Not subscribed"],
+        ["Newsletter (Partnerships & Offers)", a.newsletterOptIn ? `Subscribed via ${a.newsletterEmailType === "gmail" ? "Gmail" : "Corporate"} (${a.newsletterEmail || a.corporateEmail}) · ${fmtDate(a.newsletterOptInAt)}` : "Not subscribed"],
         ["GDPR Consent", a.gdprConsent],
         ["Created / Last Updated", `${fmtDate(a.createdAt)} / ${fmtDate(a.updatedAt)}`]
       ].filter(([, val]) => val);
@@ -820,7 +823,7 @@
       const rows = isAcc ? overviewData.accounts : overviewData.attempts;
       if (!rows || !rows.length) return;
       const headers = isAcc
-        ? ["fullName", "role", "company", "country", "corporateEmail", "corporateEmailVerified", "gmailEmail", "gmailEmailVerified", "phone", "persona", "recommendedTier", "tierPrice", "urgent", "newsletterOptIn", "status", "adminNotes", "createdAt", "updatedAt"]
+        ? ["fullName", "role", "company", "country", "corporateEmail", "corporateEmailVerified", "gmailEmail", "gmailEmailVerified", "phone", "persona", "recommendedTier", "tierPrice", "urgent", "newsletterOptIn", "newsletterEmailType", "newsletterEmail", "status", "adminNotes", "createdAt", "updatedAt"]
         : ["status", "step_reached", "full_name", "company", "country", "corporate_email", "gmail_email", "phone", "persona", "recommended_tier", "ip_country", "created_at", "updated_at"];
 
       const csv = [
@@ -833,6 +836,34 @@
       a.href = URL.createObjectURL(blob);
       a.download = `faber-onboarding-${activeTab}-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
+    });
+
+    // Push all opted-in newsletter subscribers to Google Contacts & Cleanup Sheet
+    document.getElementById("btn-sync-contacts").addEventListener("click", async () => {
+      const btn = document.getElementById("btn-sync-contacts");
+      btn.disabled = true;
+      btn.textContent = "Syncing…";
+      showBanner("admin-action-banner", "", "");
+      try {
+        const res = await fetch("/api/admin/sync-newsletter-contacts", { method: "POST" });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showBanner("admin-action-banner", "error", data.error || "Unable to sync newsletter contacts.");
+        } else if (data.count === 0) {
+          showBanner("admin-action-banner", "info", data.message || "No opted-in newsletter subscribers to sync yet.");
+        } else {
+          const s = data.syncResult || {};
+          const detail = (typeof s.created === "number" || typeof s.updated === "number")
+            ? ` (${s.created || 0} created, ${s.updated || 0} updated in Google Contacts).`
+            : ".";
+          showBanner("admin-action-banner", "success", `Synced ${data.count} newsletter subscriber(s) to Google Contacts & Contacts Cleanup sheet${detail}`);
+        }
+      } catch (_) {
+        showBanner("admin-action-banner", "error", "Network error while syncing contacts.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sync Newsletter to Google Contacts";
+      }
     });
 
     async function loadOverview() {

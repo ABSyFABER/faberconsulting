@@ -490,6 +490,9 @@ async function handleApi(request, url, env, ctx, lang) {
   if (method === "PUT" && pathname === "/api/account/profile") {
     return handleUpdateMyProfile(request, env, ctx, lang);
   }
+  if (method === "PUT" && pathname === "/api/account/newsletter") {
+    return handleUpdateNewsletterPreference(request, env, ctx, lang);
+  }
 
   // Admin Console Auth & Endpoints
   if (method === "POST" && pathname === "/api/admin/login") {
@@ -516,6 +519,12 @@ async function handleApi(request, url, env, ctx, lang) {
     const accountId = decodeURIComponent(pathname.slice("/api/admin/accounts/".length));
     return handleAdminUpdateAccount(request, env, accountId, lang);
   }
+  if (method === "POST" && pathname === "/api/admin/sync-newsletter-contacts") {
+    return handleAdminSyncNewsletterContacts(request, env, lang);
+  }
+  if (method === "GET" && pathname === "/api/sync/newsletter-contacts") {
+    return handleGetNewsletterContactsFeed(request, env, lang);
+  }
 
   return json({ ok: false, error: apiMsg(lang, "endpointNotFound") }, 404);
 }
@@ -528,6 +537,24 @@ async function persistAccountPreferredLang(env, accountId, lang) {
   } catch (err) {
     console.warn(JSON.stringify({ event: "preferred_lang_update_skipped", error: String(err?.message || err) }));
   }
+}
+
+// Safely persist newsletter_email_type without failing if migration 0004 hasn't been applied yet
+async function persistAccountNewsletterEmailType(env, accountId, emailType) {
+  const type = emailType === "gmail" ? "gmail" : "corporate";
+  try {
+    await env.DB.prepare("UPDATE accounts SET newsletter_email_type = ? WHERE id = ?").bind(type, accountId).run();
+  } catch (err) {
+    console.warn(JSON.stringify({ event: "newsletter_email_type_update_skipped", error: String(err?.message || err) }));
+  }
+}
+
+function resolveNewsletterDelivery(row) {
+  const wantsGmail = row?.newsletter_email_type === "gmail" && Boolean(row?.gmail_email);
+  return {
+    emailType: wantsGmail ? "gmail" : "corporate",
+    email: wantsGmail ? row.gmail_email : (row?.corporate_email || "")
+  };
 }
 
 // ============================================================================
@@ -724,7 +751,7 @@ async function handleOnboardingSubmit(request, env, ctx, fallbackLang) {
       fields.oecdArmedGroups, fields.oecdChildLabour, fields.oecdForcedLabour, fields.oecdBribery, fields.oecdSmuggling,
       fields.industrySector, fields.projectCountry, fields.requestNature,
       fields.entityJurisdiction, fields.complianceOfficer, fields.complianceEmail,
-      fields.gdprConsent, fields.newsletterOptIn ? 1 : 0, fields.newsletterOptIn ? now : existing.newsletter_opt_in_at, now, accountId
+      fields.gdprConsent, fields.newsletterOptIn ? 1 : 0, fields.newsletterOptIn ? (existing.newsletter_opt_in_at || now) : null, now, accountId
     ).run();
   } else {
     isNewAccount = true;
@@ -835,12 +862,17 @@ async function handleOnboardingSubmit(request, env, ctx, fallbackLang) {
   );
 
   const savedAccount = await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(accountId).first();
+  const sanitizedSaved = sanitizeAccount(savedAccount);
+
+  if (sanitizedSaved?.newsletterOptIn) {
+    ctx.waitUntil(pushNewsletterContactsToGoogleSync(env, [sanitizedSaved], "upsert"));
+  }
 
   return json(
     {
       ok: true,
       isNewAccount,
-      account: sanitizeAccount(savedAccount),
+      account: sanitizedSaved,
       verificationSent
     },
     200,
@@ -1296,6 +1328,15 @@ async function handleUpdateMyProfile(request, env, ctx, fallbackLang) {
 
   await persistAccountPreferredLang(env, existing.id, lang);
 
+  // Sync newsletter delivery address preference if Gmail was removed or explicitly updated
+  const requestedNlType = body.newsletterEmailType === "gmail"
+    ? "gmail"
+    : (body.newsletterEmailType === "corporate" ? "corporate" : (existing.newsletter_email_type === "gmail" ? "gmail" : "corporate"));
+  const finalNlType = requestedNlType === "gmail" && gmailEmail ? "gmail" : "corporate";
+  if (finalNlType !== (existing.newsletter_email_type || "corporate") || typeof body.newsletterEmailType === "string") {
+    await persistAccountNewsletterEmailType(env, existing.id, finalNlType);
+  }
+
   // Keep linked onboarding_attempts up to date for admin visibility
   await env.DB.prepare(
     `UPDATE onboarding_attempts
@@ -1324,7 +1365,95 @@ async function handleUpdateMyProfile(request, env, ctx, fallbackLang) {
   }
 
   const updated = await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(existing.id).first();
-  return json({ ok: true, account: sanitizeAccount(updated), verificationSent });
+  const sanitizedUpdated = sanitizeAccount(updated);
+  if (sanitizedUpdated?.newsletterOptIn) {
+    ctx.waitUntil(pushNewsletterContactsToGoogleSync(env, [sanitizedUpdated], "upsert"));
+  }
+  return json({ ok: true, account: sanitizedUpdated, verificationSent });
+}
+
+async function handleUpdateNewsletterPreference(request, env, ctx, fallbackLang) {
+  const client = await getClientSession(request, env);
+  const body = await readJson(request);
+  const reqLang = resolveRequestLang(request, body, fallbackLang);
+
+  if (!client) {
+    return json({ ok: false, error: apiMsg(reqLang, "signInToUpdate") }, 401);
+  }
+
+  const existing = await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(client.account_id).first();
+  if (!existing) {
+    return json({ ok: false, error: apiMsg(reqLang, "accountNotFound") }, 404);
+  }
+
+  const lang = resolveRequestLang(request, body, existing.preferred_lang || fallbackLang);
+  if (!body || typeof body !== "object" || typeof body.newsletterOptIn !== "boolean") {
+    return json({ ok: false, error: apiMsg(lang, "invalidPayload") }, 400);
+  }
+
+  const wasOptedIn = existing.newsletter_opt_in === 1;
+  const nextOptIn = body.newsletterOptIn ? 1 : 0;
+  const prevDelivery = resolveNewsletterDelivery(existing);
+
+  let nextEmailType = prevDelivery.emailType;
+  if (body.newsletterEmailType === "gmail") {
+    if (!existing.gmail_email) {
+      if (nextOptIn === 1) {
+        return json({ ok: false, error: apiMsg(lang, "noGmailForNewsletter") }, 400);
+      }
+      nextEmailType = "corporate";
+    } else {
+      nextEmailType = "gmail";
+    }
+  } else if (body.newsletterEmailType === "corporate") {
+    nextEmailType = "corporate";
+  }
+
+  const now = new Date().toISOString();
+  const nextOptInAt = nextOptIn === 1
+    ? (wasOptedIn ? (existing.newsletter_opt_in_at || now) : now)
+    : null;
+
+  await env.DB.prepare(
+    `UPDATE accounts
+     SET newsletter_opt_in = ?, newsletter_opt_in_at = ?, updated_at = ?
+     WHERE id = ?`
+  ).bind(nextOptIn, nextOptInAt, now, existing.id).run();
+
+  await persistAccountNewsletterEmailType(env, existing.id, nextEmailType);
+  await persistAccountPreferredLang(env, existing.id, lang);
+
+  const deliveryEmail = nextEmailType === "gmail" && existing.gmail_email
+    ? existing.gmail_email
+    : existing.corporate_email;
+
+  let confirmationEmailSent = false;
+  const shouldSendConfirmation = nextOptIn === 1 && (!wasOptedIn || prevDelivery.email !== deliveryEmail);
+  if (shouldSendConfirmation && isValidEmail(deliveryEmail)) {
+    try {
+      confirmationEmailSent = await sendNewsletterConfirmationEmail(env, {
+        email: deliveryEmail,
+        fullName: existing.full_name,
+        lang
+      });
+    } catch (err) {
+      console.error(JSON.stringify({ event: "newsletter_confirm_send_failed", accountId: existing.id, error: String(err?.message || err) }));
+      confirmationEmailSent = false;
+    }
+  }
+
+  const updated = await env.DB.prepare("SELECT * FROM accounts WHERE id = ?").bind(existing.id).first();
+  const sanitizedUpdated = sanitizeAccount(updated);
+
+  // Push opt-in / delivery change / opt-out to Google Contacts & Cleanup Sheet in background
+  ctx.waitUntil(pushNewsletterContactsToGoogleSync(env, [sanitizedUpdated], "upsert"));
+
+  return json({
+    ok: true,
+    account: sanitizedUpdated,
+    confirmationEmailSent,
+    deliveryEmail
+  });
 }
 
 // ============================================================================
@@ -1512,6 +1641,205 @@ async function handleAdminUpdateAccount(request, env, accountId, fallbackLang) {
 }
 
 // ============================================================================
+// GOOGLE CONTACTS & CLEANUP SHEET NEWSLETTER SYNC
+// ============================================================================
+const NEWSLETTER_CONTACT_NOTE = "Send me A-B-Sy newsletter";
+
+function buildContactGivenName(fullName, country) {
+  const name = cleanStr(fullName, 160);
+  const ctry = cleanStr(country, 120);
+  if (!name) return ctry;
+  if (!ctry) return name;
+  const lowerName = name.toLowerCase();
+  const lowerCtry = ctry.toLowerCase();
+  if (lowerName === lowerCtry || lowerName.endsWith(" " + lowerCtry)) {
+    return name;
+  }
+  return `${name} ${ctry}`;
+}
+
+function resolveContactRoleLabel(personaKey, role) {
+  const r = String(role || "").trim().toLowerCase();
+  const p = String(personaKey || "").trim().toLowerCase();
+  if (r === "buyer") return "Gold Buyer";
+  if (r === "mandate" || r === "facilitator" || r === "seller representative") {
+    return "Gold Facilitator";
+  }
+  if (p === "mandate" || p === "intermediary" || p === "producer") {
+    return "Gold Facilitator";
+  }
+  return "Gold Buyer";
+}
+
+function formatNewsletterContactRecord(sanitizedAccount) {
+  const workEmail = normalizeEmail(sanitizedAccount.corporateEmail || "");
+  const gmailEmail = normalizeEmail(sanitizedAccount.gmailEmail || "");
+  const emails = [];
+
+  if (workEmail && workEmail !== gmailEmail) {
+    emails.push({ value: workEmail, type: "Work" });
+  }
+  if (gmailEmail) {
+    emails.push({ value: gmailEmail, type: "Gmail" });
+  }
+
+  return {
+    accountId: sanitizedAccount.id,
+    action: sanitizedAccount.newsletterOptIn ? "opt_in" : "opt_out",
+    newsletterOptIn: Boolean(sanitizedAccount.newsletterOptIn),
+    newsletterOptInAt: sanitizedAccount.newsletterOptInAt || null,
+    newsletterEmailType: sanitizedAccount.newsletterEmailType || "corporate",
+    newsletterEmail: sanitizedAccount.newsletterEmail || workEmail,
+    givenName: buildContactGivenName(sanitizedAccount.fullName, sanitizedAccount.country),
+    familyName: resolveContactRoleLabel(sanitizedAccount.personaKey, sanitizedAccount.role),
+    workEmail,
+    gmailEmail,
+    emails,
+    phone: cleanStr(sanitizedAccount.phone, 60),
+    company: cleanStr(sanitizedAccount.company, 180),
+    country: cleanStr(sanitizedAccount.country, 120),
+    role: cleanStr(sanitizedAccount.role, 80),
+    persona: cleanStr(sanitizedAccount.persona, 120),
+    note: sanitizedAccount.newsletterOptIn ? NEWSLETTER_CONTACT_NOTE : "",
+    updatedAt: sanitizedAccount.updatedAt || new Date().toISOString()
+  };
+}
+
+async function pushNewsletterContactsToGoogleSync(env, sanitizedAccounts, mode = "upsert") {
+  const webhookUrl = cleanStr(env.CONTACTS_SYNC_WEBHOOK_URL, 1000);
+  if (!webhookUrl) {
+    return { ok: false, skipped: true, reason: "CONTACTS_SYNC_WEBHOOK_URL is not configured." };
+  }
+
+  const contacts = (sanitizedAccounts || []).filter(Boolean).map(formatNewsletterContactRecord);
+  if (contacts.length === 0) {
+    return { ok: true, skipped: true, count: 0 };
+  }
+
+  try {
+    const res = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      redirect: "follow",
+      body: JSON.stringify({
+        secret: String(env.CONTACTS_SYNC_SECRET || ""),
+        mode,
+        contacts
+      })
+    });
+
+    const rawText = await res.text().catch(() => "");
+    let parsed = null;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch {
+      parsed = null;
+    }
+
+    const ok = res.ok && (!parsed || parsed.ok !== false);
+    console.log(JSON.stringify({
+      event: "contacts_sync_result",
+      ok,
+      status: res.status,
+      mode,
+      count: contacts.length
+    }));
+    return {
+      ok,
+      status: res.status,
+      count: contacts.length,
+      result: parsed || rawText.slice(0, 300)
+    };
+  } catch (err) {
+    console.error(JSON.stringify({
+      event: "contacts_sync_failed",
+      mode,
+      count: contacts.length,
+      error: String(err?.message || err)
+    }));
+    return { ok: false, count: contacts.length, error: String(err?.message || err) };
+  }
+}
+
+async function isAuthorizedSyncRequest(request, env) {
+  const configuredSecret = String(env.CONTACTS_SYNC_SECRET || "").trim();
+  const headerSecret = String(request.headers.get("X-Sync-Secret") || "").trim();
+  const authHeader = String(request.headers.get("Authorization") || "").trim();
+  const bearerSecret = authHeader.toLowerCase().startsWith("bearer ")
+    ? authHeader.slice(7).trim()
+    : "";
+  const provided = headerSecret || bearerSecret;
+
+  if (configuredSecret && provided) {
+    const [a, b] = await Promise.all([sha256Hex(provided), sha256Hex(configuredSecret)]);
+    if (await timingSafeEqualStr(a, b)) return true;
+  }
+
+  const admin = await requireAdminSession(request, env);
+  return Boolean(admin);
+}
+
+async function handleGetNewsletterContactsFeed(request, env, fallbackLang) {
+  const authorized = await isAuthorizedSyncRequest(request, env);
+  if (!authorized) {
+    return json({ ok: false, error: apiMsg(fallbackLang, "adminAuthRequired") }, 401);
+  }
+
+  const res = await env.DB.prepare(
+    "SELECT * FROM accounts WHERE newsletter_opt_in = 1 ORDER BY updated_at DESC LIMIT 1000"
+  ).all();
+
+  const contacts = (res.results || [])
+    .map(sanitizeAccount)
+    .map(formatNewsletterContactRecord);
+
+  return json({
+    ok: true,
+    count: contacts.length,
+    contacts
+  });
+}
+
+async function handleAdminSyncNewsletterContacts(request, env, fallbackLang) {
+  const admin = await requireAdminSession(request, env);
+  if (!admin) {
+    return json({ ok: false, error: apiMsg(fallbackLang, "adminAuthRequired") }, 401);
+  }
+
+  if (!cleanStr(env.CONTACTS_SYNC_WEBHOOK_URL, 1000)) {
+    return json({
+      ok: false,
+      error: "CONTACTS_SYNC_WEBHOOK_URL secret is not configured on the Worker yet."
+    }, 503);
+  }
+
+  const res = await env.DB.prepare(
+    "SELECT * FROM accounts WHERE newsletter_opt_in = 1 ORDER BY updated_at DESC LIMIT 1000"
+  ).all();
+
+  const accounts = (res.results || []).map(sanitizeAccount);
+  if (accounts.length === 0) {
+    return json({ ok: true, count: 0, message: "No opted-in newsletter subscribers to sync yet." });
+  }
+
+  const syncResult = await pushNewsletterContactsToGoogleSync(env, accounts, "batch_upsert");
+  if (!syncResult.ok) {
+    return json({
+      ok: false,
+      count: accounts.length,
+      error: syncResult.error || `Google Contacts sync webhook returned HTTP ${syncResult.status || 502}.`,
+      details: syncResult.result
+    }, 502);
+  }
+
+  return json({
+    ok: true,
+    count: accounts.length,
+    syncResult: syncResult.result
+  });
+}
+
+// ============================================================================
 // EMAIL HELPERS (RESEND — LOCALIZED IN USER'S CHOSEN LANGUAGE)
 // ============================================================================
 async function issueAndSendVerificationEmail(env, { accountId, email, emailType, fullName, lang = "en" }) {
@@ -1563,6 +1891,38 @@ async function issueAndSendVerificationEmail(env, { accountId, email, emailType,
           <span style="font-size:28px;font-weight:700;letter-spacing:8px;color:#E5B85B;font-family:Georgia,serif;">${code}</span>
         </div>
         <p style="font-size:13px;color:#CBD5E1;">${tpl.portalNote.replace("{link}", portalLinkHtml)}</p>
+      `
+    })
+  });
+}
+
+async function sendNewsletterConfirmationEmail(env, { email, fullName, lang = "en" }) {
+  const { lang: resolvedLang, copy } = getEmailCopy(lang);
+  const siteUrl = (env.SITE_URL || "https://faberconsulting.buildandprotect.workers.dev").replace(/\/$/, "");
+  const accountUrl = `${siteUrl}${localizePath("/onboarding/account/", resolvedLang)}#panel-newsletter`;
+  const tpl = copy.newsletterConfirmed;
+  const greetingName = fullName || copy.defaultClientName;
+
+  return sendEmail(env, {
+    to: email,
+    subject: tpl.subject,
+    html: renderBrandedEmail({
+      lang: resolvedLang,
+      eyebrow: tpl.eyebrow,
+      title: tpl.title,
+      greeting: copy.greetingPrefix.replace("{name}", greetingName),
+      bodyHtml: `
+        <p>${tpl.intro}</p>
+        <div style="margin:20px 0;padding:14px 18px;background:#0D1526;border:1px solid rgba(229,184,91,0.45);border-radius:8px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#E5B85B;margin-bottom:4px;">${escapeHtml(tpl.deliveryLabel)}</div>
+          <div style="font-size:15px;font-weight:600;color:#FAF8F4;word-break:break-all;">${escapeHtml(email)}</div>
+        </div>
+        <p style="font-size:13px;color:#CBD5E1;">${escapeHtml(tpl.gdprNote)}</p>
+        <p style="margin:22px 0 0;">
+          <a href="${accountUrl}" style="display:inline-block;padding:12px 22px;background:#E5B85B;color:#0B1220;font-weight:700;text-decoration:none;border-radius:6px;font-size:14px;">
+            ${escapeHtml(tpl.cta)}
+          </a>
+        </p>
       `
     })
   });
@@ -2070,6 +2430,8 @@ function sanitizeAccount(row) {
     gdprConsent: row.gdpr_consent,
     newsletterOptIn: row.newsletter_opt_in === 1,
     newsletterOptInAt: row.newsletter_opt_in_at || null,
+    newsletterEmailType: resolveNewsletterDelivery(row).emailType,
+    newsletterEmail: resolveNewsletterDelivery(row).email,
     status: row.status,
     adminNotes: row.admin_notes || "",
     source: row.source,

@@ -166,7 +166,8 @@ const API_MESSAGES = {
     adminEnterEmailCode: "Please enter an authorized admin email and 6-digit code.",
     invalidAdminCode: "Invalid or expired admin login code.",
     adminAuthRequired: "Admin authentication required.",
-    invalidStatus: "Invalid status value."
+    invalidStatus: "Invalid status value.",
+    noGmailForNewsletter: "Please add a Gmail address to your profile before choosing Gmail for the newsletter."
   },
   fr: {
     internalError: "Une erreur interne du serveur s’est produite. Veuillez réessayer.",
@@ -203,7 +204,8 @@ const API_MESSAGES = {
     adminEnterEmailCode: "Veuillez saisir une adresse e-mail administrateur autorisée et le code à 6 chiffres.",
     invalidAdminCode: "Code de connexion administrateur invalide ou expiré.",
     adminAuthRequired: "Authentification administrateur requise.",
-    invalidStatus: "Valeur de statut invalide."
+    invalidStatus: "Valeur de statut invalide.",
+    noGmailForNewsletter: "Veuillez ajouter une adresse Gmail dans votre profil avant de choisir Gmail pour la lettre d’information."
   },
   sw: {
     internalError: "Hitilafu ya ndani ya seva imetokea. Tafadhali jaribu tena.",
@@ -240,7 +242,8 @@ const API_MESSAGES = {
     adminEnterEmailCode: "Tafadhali weka barua pepe ya msimamizi iliyoidhinishwa na msimbo wa tarakimu 6.",
     invalidAdminCode: "Msimbo wa kuingia wa msimamizi si sahihi au muda wake umeisha.",
     adminAuthRequired: "Uthibitishaji wa msimamizi unahitajika.",
-    invalidStatus: "Thamani ya hali si sahihi."
+    invalidStatus: "Thamani ya hali si sahihi.",
+    noGmailForNewsletter: "Tafadhali ongeza anwani ya Gmail kwenye wasifu wako kabla ya kuchagua Gmail kwa jarida."
   },
   de: {
     internalError: "Ein interner Serverfehler ist aufgetreten. Bitte versuchen Sie es erneut.",
@@ -277,7 +280,8 @@ const API_MESSAGES = {
     adminEnterEmailCode: "Bitte geben Sie eine autorisierte Admin-E-Mail-Adresse und den 6-stelligen Code ein.",
     invalidAdminCode: "Ungültiger oder abgelaufener Admin-Anmeldecode.",
     adminAuthRequired: "Admin-Authentifizierung erforderlich.",
-    invalidStatus: "Ungültiger Statuswert."
+    invalidStatus: "Ungültiger Statuswert.",
+    noGmailForNewsletter: "Bitte hinterlegen Sie zuerst eine Gmail-Adresse in Ihrem Profil, bevor Sie Gmail für den Newsletter auswählen."
   },
   it: {
     internalError: "Si è verificato un errore interno del server. Riprovi tra poco.",
@@ -314,7 +318,8 @@ const API_MESSAGES = {
     adminEnterEmailCode: "Inserisca un indirizzo e-mail amministratore autorizzato e il codice a 6 cifre.",
     invalidAdminCode: "Codice di accesso amministratore non valido o scaduto.",
     adminAuthRequired: "Autenticazione amministratore richiesta.",
-    invalidStatus: "Valore di stato non valido."
+    invalidStatus: "Valore di stato non valido.",
+    noGmailForNewsletter: "Aggiunga un indirizzo Gmail al Suo profilo prima di selezionare Gmail per la newsletter."
   }
 };
 
@@ -369,6 +374,15 @@ const EMAIL_COPY = {
       greeting: "A-B-Sy FABER Consulting Admin Desk,",
       intro: "Enter the 6-digit code below to sign in to the Onboarding Admin Console:",
       expiry: "This code expires in 15 minutes."
+    },
+    newsletterConfirmed: {
+      subject: "Newsletter Subscription Confirmed — A-B-Sy FABER Consulting",
+      eyebrow: "NEWSLETTER SUBSCRIPTION",
+      title: "You Are Subscribed to the A-B-Sy FABER Consulting Newsletter",
+      intro: "Thank you for opting in to the A-B-Sy FABER Consulting newsletter. You will receive curated updates on <strong>new strategic partnerships, market intelligence, and exclusive offers</strong>.",
+      deliveryLabel: "Active delivery address",
+      gdprNote: "Your subscription is based on your voluntary consent (Art. 6(1)(a) GDPR). You may change your delivery email address or unsubscribe at any time inside your Client Account.",
+      cta: "Manage Newsletter Preferences →"
     }
   },
   fr: {
@@ -408,6 +422,15 @@ const EMAIL_COPY = {
       greeting: "Bureau Administrateur A-B-Sy FABER Consulting,",
       intro: "Saisissez le code à 6 chiffres ci-dessous pour vous connecter à la Console Administrateur d’intégration :",
       expiry: "Ce code expire dans 15 minutes."
+    },
+    newsletterConfirmed: {
+      subject: "Inscription à la lettre d’information confirmée — A-B-Sy FABER Consulting",
+      eyebrow: "LETTRE D’INFORMATION",
+      title: "Vous êtes inscrit à la lettre d’information d’A-B-Sy FABER Consulting",
+      intro: "Merci pour votre inscription à la lettre d’information d’A-B-Sy FABER Consulting. Vous recevrez des actualités sélectionnées sur nos <strong>nouveaux partenariats stratégiques, analyses de marché et offres exclusives</strong>.",
+      deliveryLabel: "Adresse de réception active",
+      gdprNote: "Votre inscription repose sur votre consentement volontaire (art. 6(1)(a) RGPD). Vous pouvez modifier votre adresse de réception ou vous désinscrire à tout moment depuis votre Compte Client.",
+      cta: "Gérer mes préférences de lettre d’information →"
     }
   },
   sw: {
@@ -447,6 +470,15 @@ const EMAIL_COPY = {
       greeting: "Dawati la Usimamizi la A-B-Sy FABER Consulting,",
       intro: "Ingiza msimbo wa tarakimu 6 hapa chini ili kuingia kwenye Dashibodi ya Msimamizi wa Usajili:",
       expiry: "Msimbo huu unaisha muda baada ya dakika 15."
+    },
+    newsletterConfirmed: {
+      subject: "Usajili wa Jarida Umethibitishwa — A-B-Sy FABER Consulting",
+      eyebrow: "USAJILI WA JARIDA",
+      title: "Umesajiliwa kwenye Jarida la A-B-Sy FABER Consulting",
+      intro: "Asante kwa kujiunga na jarida la A-B-Sy FABER Consulting. Utapokea taarifa zilizochaguliwa kuhusu <strong>ushirikiano mpya wa kimkakati, uchambuzi wa soko, na ofa za kipekee</strong>.",
+      deliveryLabel: "Anwani inayopokea jarida",
+      gdprNote: "Usajili wako unategemea ridhaa yako ya hiari (Kif. 6(1)(a) cha GDPR). Unaweza kubadilisha anwani yako ya kupokea barua pepe au kujiondoa wakati wowote ndani ya Akaunti yako ya Mteja.",
+      cta: "Simamia Mapendeleo ya Jarida →"
     }
   },
   de: {
@@ -486,6 +518,15 @@ const EMAIL_COPY = {
       greeting: "A-B-Sy FABER Consulting Admin-Desk,",
       intro: "Geben Sie den folgenden 6-stelligen Code ein, um sich in der Onboarding-Admin-Konsole anzumelden:",
       expiry: "Dieser Code ist 15 Minuten gültig."
+    },
+    newsletterConfirmed: {
+      subject: "Newsletter-Anmeldung bestätigt — A-B-Sy FABER Consulting",
+      eyebrow: "NEWSLETTER-ABONNEMENT",
+      title: "Sie sind für den Newsletter von A-B-Sy FABER Consulting angemeldet",
+      intro: "Vielen Dank für Ihre Anmeldung zum Newsletter von A-B-Sy FABER Consulting. Sie erhalten kuratierte Informationen über <strong>neue strategische Partnerschaften, Marktanalysen und exklusive Angebote</strong>.",
+      deliveryLabel: "Aktive Empfangsadresse",
+      gdprNote: "Ihr Abonnement erfolgt auf Grundlage Ihrer freiwilligen Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können Ihre Empfangsadresse jederzeit in Ihrem Kundenkonto ändern oder den Newsletter abbestellen.",
+      cta: "Newsletter-Einstellungen verwalten →"
     }
   },
   it: {
@@ -525,6 +566,15 @@ const EMAIL_COPY = {
       greeting: "Desk Amministratore A-B-Sy FABER Consulting,",
       intro: "Inserisca il codice a 6 cifre qui sotto per accedere alla Console Amministratore di Onboarding:",
       expiry: "Questo codice scade tra 15 minuti."
+    },
+    newsletterConfirmed: {
+      subject: "Iscrizione alla newsletter confermata — A-B-Sy FABER Consulting",
+      eyebrow: "ISCRIZIONE NEWSLETTER",
+      title: "È iscritto alla newsletter di A-B-Sy FABER Consulting",
+      intro: "Grazie per aver scelto di ricevere la newsletter di A-B-Sy FABER Consulting. Riceverà aggiornamenti selezionati su <strong>nuove partnership strategiche, analisi di mercato e offerte esclusive</strong>.",
+      deliveryLabel: "Indirizzo di ricezione attivo",
+      gdprNote: "La Sua iscrizione si basa sul Suo consenso volontario (Art. 6(1)(a) GDPR). Può modificare l’indirizzo di ricezione o revocare l’iscrizione in qualsiasi momento dal Suo Account Cliente.",
+      cta: "Gestisci preferenze newsletter →"
     }
   }
 };

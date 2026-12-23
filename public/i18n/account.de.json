@@ -183,11 +183,31 @@
     "Please enter your email and the 6-digit code.": "Bitte geben Sie Ihre E-Mail-Adresse und den 6-stelligen Code ein.",
     "Please enter both email and password.": "Bitte geben Sie sowohl E-Mail-Adresse als auch Passwort ein.",
     "Could not save changes.": "Änderungen konnten nicht gespeichert werden.",
-    "Your account details have been updated.": "Ihre Kontodaten wurden aktualisiert."
+    "Your account details have been updated.": "Ihre Kontodaten wurden aktualisiert.",
+    "Newsletter & Strategic Updates": "Newsletter & strategische Updates",
+    "A-B-Sy FABER Consulting Newsletter": "A-B-Sy FABER Consulting Newsletter",
+    "Opt in to receive curated updates on new strategic partnerships, market intelligence, and exclusive offers from A-B-Sy FABER Consulting.": "Melden Sie sich an, um kuratierte Informationen zu neuen strategischen Partnerschaften, Marktanalysen und exklusiven Angeboten von A-B-Sy FABER Consulting zu erhalten.",
+    "Not subscribed": "Nicht abonniert",
+    "✓ Subscribed": "✓ Abonniert",
+    "Subscribed since": "Abonniert seit",
+    "Delivering to": "Versand an",
+    "Choose your newsletter delivery email": "Wählen Sie Ihre E-Mail-Adresse für den Newsletter-Empfang",
+    "Newsletter delivery email": "E-Mail-Adresse für den Newsletter-Empfang",
+    "Gmail Address": "Gmail-Adresse",
+    "Add your Gmail address in your profile below to select it here.": "Hinterlegen Sie unten in Ihrem Profil eine Gmail-Adresse, um sie hier auszuwählen.",
+    "Voluntary subscription based on your consent (Art. 6(1)(a) GDPR). When you opt in or switch your delivery address, we send a confirmation email to your chosen address. You may unsubscribe at any time.": "Freiwilliges Abonnement auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Bei Ihrer Anmeldung oder einem Wechsel der Empfangsadresse senden wir eine Bestätigungs-E-Mail an die gewählte Adresse. Sie können sich jederzeit abmelden.",
+    "Opt In to Newsletter →": "Newsletter abonnieren →",
+    "Save Delivery Email": "Empfangsadresse speichern",
+    "Unsubscribe": "Abbestellen",
+    "Takes effect immediately — no need to submit the profile form below.": "Wird sofort wirksam — das Profilformular unten muss nicht erneut abgesendet werden.",
+    "Unable to update newsletter preferences.": "Newsletter-Einstellungen konnten nicht aktualisiert werden.",
+    "You have unsubscribed from the A-B-Sy FABER Consulting newsletter. You can opt back in anytime.": "Sie haben den Newsletter von A-B-Sy FABER Consulting abbestellt. Sie können sich jederzeit wieder anmelden."
   },
   "p": [
     ["^Profile: (.+) · Account created ([0-9-]+)$", "Profil: $1 · Konto erstellt am $2"],
     ["^Your account details have been updated \\((.+)\\)\\.$", "Ihre Kontodaten wurden aktualisiert ($1)."],
-    ["^(Gmail|Corporate email) verified successfully!$", "$1 erfolgreich verifiziert!"]
+    ["^(Gmail|Corporate email) verified successfully!$", "$1 erfolgreich verifiziert!"],
+    ["^You are subscribed to the A-B-Sy FABER Consulting newsletter\\. A confirmation email has been sent to (.+)\\.$", "Sie sind für den Newsletter von A-B-Sy FABER Consulting angemeldet. Eine Bestätigungs-E-Mail wurde an $1 gesendet."],
+    ["^Your newsletter subscription has been saved for (.+)\\.$", "Ihr Newsletter-Abonnement wurde für $1 gespeichert."]
   ]
 }

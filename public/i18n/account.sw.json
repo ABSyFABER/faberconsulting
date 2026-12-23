@@ -183,11 +183,31 @@
     "Please enter your email and the 6-digit code.": "Tafadhali weka barua pepe yako na msimbo wa tarakimu 6.",
     "Please enter both email and password.": "Tafadhali weka barua pepe na nywila vyote viwili.",
     "Could not save changes.": "Imeshindwa kuhifadhi mabadiliko.",
-    "Your account details have been updated.": "Taarifa za akaunti yako zimesasishwa."
+    "Your account details have been updated.": "Taarifa za akaunti yako zimesasishwa.",
+    "Newsletter & Strategic Updates": "Jarida na Taarifa za Kimkakati",
+    "A-B-Sy FABER Consulting Newsletter": "Jarida la A-B-Sy FABER Consulting",
+    "Opt in to receive curated updates on new strategic partnerships, market intelligence, and exclusive offers from A-B-Sy FABER Consulting.": "Jiunge ili kupokea taarifa zilizochaguliwa kuhusu ushirikiano mpya wa kimkakati, uchambuzi wa soko, na ofa za kipekee kutoka A-B-Sy FABER Consulting.",
+    "Not subscribed": "Hujasajiliwa",
+    "✓ Subscribed": "✓ Umesajiliwa",
+    "Subscribed since": "Umesajiliwa tangu",
+    "Delivering to": "Inatumwa kwa",
+    "Choose your newsletter delivery email": "Chagua anwani ya barua pepe ya kupokea jarida",
+    "Newsletter delivery email": "Anwani ya barua pepe ya kupokea jarida",
+    "Gmail Address": "Anwani ya Gmail",
+    "Add your Gmail address in your profile below to select it here.": "Ongeza anwani yako ya Gmail kwenye wasifu wako hapa chini ili kuichagua hapa.",
+    "Voluntary subscription based on your consent (Art. 6(1)(a) GDPR). When you opt in or switch your delivery address, we send a confirmation email to your chosen address. You may unsubscribe at any time.": "Usajili wa hiari unaotegemea ridhaa yako (Kif. 6(1)(a) cha GDPR). Unapojiunga au kubadilisha anwani yako ya kupokea, tunatuma barua pepe ya uthibitisho kwenye anwani uliyochagua. Unaweza kujiondoa wakati wowote.",
+    "Opt In to Newsletter →": "Jiunge na Jarida →",
+    "Save Delivery Email": "Hifadhi Anwani ya Kupokea",
+    "Unsubscribe": "Jiondoe",
+    "Takes effect immediately — no need to submit the profile form below.": "Huanza kutumika mara moja — hakuna haja ya kuwasilisha fomu ya wasifu iliyo hapa chini.",
+    "Unable to update newsletter preferences.": "Imeshindwa kusasisha mapendeleo ya jarida.",
+    "You have unsubscribed from the A-B-Sy FABER Consulting newsletter. You can opt back in anytime.": "Umejiondoa kwenye jarida la A-B-Sy FABER Consulting. Unaweza kujiunga tena wakati wowote."
   },
   "p": [
     ["^Profile: (.+) · Account created ([0-9-]+)$", "Wasifu: $1 · Akaunti iliundwa $2"],
     ["^Your account details have been updated \\((.+)\\)\\.$", "Taarifa za akaunti yako zimesasishwa ($1)."],
-    ["^(Gmail|Corporate email) verified successfully!$", "$1 imethibitishwa kwa mafanikio!"]
+    ["^(Gmail|Corporate email) verified successfully!$", "$1 imethibitishwa kwa mafanikio!"],
+    ["^You are subscribed to the A-B-Sy FABER Consulting newsletter\\. A confirmation email has been sent to (.+)\\.$", "Umesajiliwa kwenye jarida la A-B-Sy FABER Consulting. Barua pepe ya uthibitisho imetumwa kwa $1."],
+    ["^Your newsletter subscription has been saved for (.+)\\.$", "Usajili wako wa jarida umehifadhiwa kwa $1."]
   ]
 }

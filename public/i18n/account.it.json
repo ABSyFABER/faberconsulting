@@ -189,11 +189,31 @@
     "Mandate or facilitator": "Mandatario o facilitatore",
     "Producer, cooperative, refinery, or testing facility": "Produttore, cooperativa, raffineria o laboratorio di analisi",
     "Industrial company / manufacturer / project developer": "Azienda industriale / produttore / sviluppatore di progetti",
-    "Institutional buyer (bank-grade compliance needs)": "Acquirente istituzionale (requisiti di compliance di livello bancario)"
+    "Institutional buyer (bank-grade compliance needs)": "Acquirente istituzionale (requisiti di compliance di livello bancario)",
+    "Newsletter & Strategic Updates": "Newsletter e aggiornamenti strategici",
+    "A-B-Sy FABER Consulting Newsletter": "Newsletter A-B-Sy FABER Consulting",
+    "Opt in to receive curated updates on new strategic partnerships, market intelligence, and exclusive offers from A-B-Sy FABER Consulting.": "Si iscriva per ricevere aggiornamenti selezionati su nuove partnership strategiche, analisi di mercato e offerte esclusive di A-B-Sy FABER Consulting.",
+    "Not subscribed": "Non iscritto",
+    "✓ Subscribed": "✓ Iscritto",
+    "Subscribed since": "Iscritto dal",
+    "Delivering to": "Invio a",
+    "Choose your newsletter delivery email": "Scelga l’indirizzo email per ricevere la newsletter",
+    "Newsletter delivery email": "Indirizzo email per la newsletter",
+    "Gmail Address": "Indirizzo Gmail",
+    "Add your Gmail address in your profile below to select it here.": "Aggiunga il Suo indirizzo Gmail nel profilo sottostante per selezionarlo qui.",
+    "Voluntary subscription based on your consent (Art. 6(1)(a) GDPR). When you opt in or switch your delivery address, we send a confirmation email to your chosen address. You may unsubscribe at any time.": "Iscrizione volontaria basata sul Suo consenso (Art. 6(1)(a) GDPR). Al momento dell’iscrizione o del cambio di indirizzo di ricezione inviamo un’email di conferma all’indirizzo scelto. Può revocare l’iscrizione in qualsiasi momento.",
+    "Opt In to Newsletter →": "Iscriviti alla Newsletter →",
+    "Save Delivery Email": "Salva indirizzo di ricezione",
+    "Unsubscribe": "Annulla iscrizione",
+    "Takes effect immediately — no need to submit the profile form below.": "Ha effetto immediato — non è necessario inviare il modulo profilo sottostante.",
+    "Unable to update newsletter preferences.": "Impossibile aggiornare le preferenze della newsletter.",
+    "You have unsubscribed from the A-B-Sy FABER Consulting newsletter. You can opt back in anytime.": "Ha annullato l’iscrizione alla newsletter di A-B-Sy FABER Consulting. Può iscriversi nuovamente in qualsiasi momento."
   },
   "p": [
     ["^Profile: (.+) · Account created ([0-9-]+)$", "Profilo: $1 · Account creato il $2"],
     ["^Your account details have been updated \\((.+)\\)\\.$", "I dati del Suo account sono stati aggiornati ($1)."],
-    ["^(Gmail|Corporate email) verified successfully!$", "$1 verificata con successo!"]
+    ["^(Gmail|Corporate email) verified successfully!$", "$1 verificata con successo!"],
+    ["^You are subscribed to the A-B-Sy FABER Consulting newsletter\\. A confirmation email has been sent to (.+)\\.$", "È iscritto alla newsletter di A-B-Sy FABER Consulting. Un’email di conferma è stata inviata a $1."],
+    ["^Your newsletter subscription has been saved for (.+)\\.$", "La Sua iscrizione alla newsletter è stata salvata per $1."]
   ]
 }
